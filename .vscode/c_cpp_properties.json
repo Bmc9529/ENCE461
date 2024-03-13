@@ -2,7 +2,7 @@
     "configurations": [
         {
             "name": "hat",
-            "intelliSenseMode": "linux-gcc-arm",
+            "intelliSenseMode": "gcc-arm",
             "compilerPath": "",
             "defines": [
                 "BOARD=hat",
