@@ -5,6 +5,7 @@
         "*.h": "c"
     },
     "C_Cpp.errorSquiggles": "disabled",
+    "C_Cpp.intelliSenseEngine": "default",
     "clangd.enable": false,
     "makefile.configureOnOpen": false
 }
