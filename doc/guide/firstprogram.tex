@@ -1,9 +1,9 @@
 \chapter{First program}
 \label{first-program}
 
-Before reading this chapter, make sure you have read the sections
-relevant to your operating system in the
-\hyperref[software]{toolchain chapter} (chapter~\ref{software}) first.
+If you plan to use VS Code, make sure you have read the
+\hyperref[vs-code]{VS Code instructions} (section~\ref{vs-code}) before
+reading this chapter.
 
 Your first program to test your board should only flash an LED (the
 hello world equivalent for embedded systems). The key to testing new
@@ -58,9 +58,6 @@ Once you have a working toolchain and the source code installed:
 \item Program the SAM4s, see \hyperref[programming]{programming}.
 \end{enumerate}
 
-These instructions are for command line. To use VS Code, have a look at
-the \hyperref[IDE]{IDE} section in the \hyperref[software]{toolchain chapter}.
-
 \begin{figure}
 \input{figs/openocd.schtex}
 \caption{How OpenOCD interacts with the debugger and the SAM4S.}
@@ -104,7 +101,9 @@ $ cd wacky-racers
 $ openocd -f src/mat91lib/sam4s/scripts/sam4s_stlink.cfg
 \end{minted}
 
-All going well, the last line output from \program{OpenOCD} should be:
+Or, if using VS Code, run the \code{Launch OpenOCD} task from the build
+menu (\code{Ctrl+Shift+B}). All going well, the last line output from
+\program{OpenOCD} should be:
 
 \begin{verbatim}
 Info : sam4.cpu: hardware has 6 breakpoints, 4 watchpoints
@@ -205,6 +204,13 @@ and then just use:
 \begin{minted}{bash}
 $ make
 \end{minted}
+
+As always, you can also run this command from VS Code: with
+\code{ledflash1.c} open in the editor, press
+\code{Ctrl+Shift+B} and select the \code{Build} task. The
+\code{BOARD} variable is set by changing the build configuration to
+\code{racer} or \code{hat} in the bottom right corner (see
+section~\ref{vs-code}).
 
 \section{Booting from flash memory}
 \label{booting-from-flash-memory}
