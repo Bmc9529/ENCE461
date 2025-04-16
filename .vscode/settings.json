@@ -3,5 +3,8 @@
     "makeNumJobs": "2",
     "files.associations": {
         "*.h": "c"
-    }
+    },
+    "C_Cpp.errorSquiggles": "disabled",
+    "clangd.enable": false,
+    "makefile.configureOnOpen": false
 }
