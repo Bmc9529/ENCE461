@@ -4,6 +4,7 @@
     "files.associations": {
         "*.h": "c"
     },
+    "files.eol": "\n",
     "C_Cpp.errorSquiggles": "disabled",
     "C_Cpp.intelliSenseEngine": "default",
     "clangd.enable": false,
