@@ -96,7 +96,7 @@
             ]
         },
         {
-            "label": "Debug",
+            "label": "Debug (command line)",
             "type": "shell",
             "command": "make -j ${config:makeNumJobs} debug",
             "windows": {
