@@ -21,6 +21,7 @@
 \usetikzlibrary{arrows}
 
 \newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\refsec}[1]{\mbox{Section~\ref{sec:#1}}}
 
 \newcommand{\fredyemail}{\url{mailto:fredy.youssif@canterbury.ac.nz}}
 \newcommand{\scottemail}{\url{mailto:scott.lloyd@.canterbury.ac.nz}}
@@ -270,8 +271,8 @@ The marks breakdown (max. 0x64) is:
 \item[Radio control]
 
   Demonstrate sending commands from the Wacky Hat to the Wacky Racer
-  and vice-versa over a radio link. This includes the racer being controllable 
-  by hat board orientation and the hat board visibly/audibly reacting to the 
+  and vice-versa over a radio link. This includes the racer being controllable
+  by hat board orientation and the hat board visibly/audibly reacting to the
   racer bumper being hit.
 
 %  Demonstrate sending commands from the Wacky Hat to the Wacky Racer
@@ -291,6 +292,7 @@ COVID).
 \vfill\pagebreak
 
 \subsection{Functionality assessment}
+\label{sec:functionality}
 
 Functionality requirements:
 %
@@ -376,7 +378,7 @@ This is assessed after the competition.  The categories are:
 
   \item Read the System Design section in the \theguide.
 
-  \item Attempt Altium schematic tutorial.
+  \item Attempt Altium schematic tutorial.  The tutorial is on Learn.
 
   \end{itemize}
 
@@ -393,7 +395,6 @@ This is assessed after the competition.  The categories are:
 
   \begin{itemize}
 
-    %  \item Sign-up for a SMT lab induction
   \item Submit your Altium schematic for review.
 
   \item Watch review feedback session.
@@ -405,7 +406,7 @@ This is assessed after the competition.  The categories are:
 \item [Week~4]\mbox{}\\[-0.4cm]
 
   \begin{itemize}
-  \item Attempt Altium PCB tutorial.
+  \item Attempt Altium PCB tutorial.  The tutorial is on Learn.
 
   \item Start your PCB layout.
   \end{itemize}
@@ -425,14 +426,20 @@ This is assessed after the competition.  The categories are:
 \item [Break]\mbox{}\\[-0.4cm]
 
   \begin{itemize}
-  \item Watch SMT lab induction video.
-  \item Populate and test PCB.
+  \item Watch SMT lab induction video on Learn.
+
+  \item Book slot to use SMT lab.
+
+  \item Populate PCB in SMT lab.
+
+  \item Perform initial tests.
   \end{itemize}
 
 \item [Week-7]\mbox{}\\[-0.4cm]
 
   \begin{itemize}
-  \item Write blinky program.
+  \item Write blinky program.  Do not underestimate the effort needed
+    to get a toolchain working if you don't use the ECE computers.
   \end{itemize}
 
 \item [Week~8]\mbox{}\\[-0.4cm]
@@ -458,7 +465,7 @@ This is assessed after the competition.  The categories are:
 \item [Week~11]\mbox{}\\[-0.4cm]
 
   \begin{itemize}
-  \item Demonstrate full functionality.
+  \item Demonstrate full functionality, see \refsec{functionality}.
 
   \item Prepare your costumes and dastardly stuff!
   \end{itemize}
@@ -467,9 +474,13 @@ This is assessed after the competition.  The categories are:
 
   \begin{itemize}
   \item Practice control of your wacky racer.
+
   \item Attend wacky race.
+
   \item Submit PCB for inspection (box in SMT lab).
+
   \item Return chassis, batteries, and ST-link programmers to Diego.
+
   \item Submit individual critique to Learn.
   \end{itemize}
 
