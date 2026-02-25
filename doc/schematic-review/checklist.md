@@ -7,12 +7,14 @@
 * \[ ] Short circuit protection for MCU pio pins going to external headers
 * \[ ] Battery voltage monitoring
 * \[ ] The analogue inputs to the MCU do not exceed 3.3 V
-* \[ ] LEDs for debugging
-* \[ ] Jumpers for mode configuration (radio channel select)
+* \[ ] LEDs for debugging (red and green)
+* \[ ] pins for LED tape
+* \[ ] Jumpers for mode configuration (at least 4 radio channel selectors)
 * \[ ] test points
 * \[ ] Ground test points
 * \[ ] USB signals are not swapped
 * \[ ] USB has series termination resistors (27 ohm)
+* \[ ] usb set up for debug
 * \[ ] Power supply filtering for radio (recommend ferrite bead or resistor in series with powerrail with parallel capacitor)
 * \[ ] The radio needs to be connected to SPI pins (MISO/PA12, MOSI/PA13, SCK/PA14)
 * \[ ] Radio IRQ connected to MCU PIO pin
@@ -25,6 +27,7 @@
 * \[ ] Avoid PB4–PB5 for general I/O (they default to JTAG pins on reset but can be reconfigured in software)
 * \[ ] Have external pull-down resistors to ensure chips are disabled on power-up
 * \[ ] Have a few spare PIO pins connected to pads for last minute mods
+* \[ ] serial wire debug connection set up
 
 
 
@@ -42,3 +45,4 @@
 * \[ ] MOSFET(s) for actuator (if use p-channel MOSFET need transistor to provide sufficient gate voltage to turn MOSFET off)
 * \[ ] H-bridge driven by four PWM signals (it is best to use PWMHx, note PWMLx and PWMHx are complementary)
 * \[ ] H-bridge AISEN and BISEN pins connected to ground (unless using current control)
+* \[ ] bump sensor connection set up
