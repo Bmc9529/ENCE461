@@ -1,0 +1,122 @@
+# Generated on : "https://splitbrain.github.io/pinoutleaf/"
+title: "SAM4S"
+
+# dimensions counted in pins
+width: 18
+height: 18
+
+# special pins
+types:
+  control:
+    label: "System Control"
+    bgcolor: "#ffaaaa"
+    fgcolor: "#000000"
+  debug:
+    label: "Debug"
+    bgcolor: "#ff88ff"
+    fgcolor: "#ffffff"
+  led:
+    label: "Onboard LED"
+    bgcolor: "#ffff00"
+    fgcolor: "#0"
+  usart:
+    label: "USART"
+    bgcolor: "#0"
+    fgcolor: "#ffffff"
+  i2c_default:
+    label: "I2C default"
+    bgcolor: "#00aabb"
+    fgcolor: "#ffffff"
+  spi_default:
+    label: "SPI default"
+    bgcolor: "#9900ff"
+    fgcolor: "#ffffff"
+  usb:
+    label: "USB"
+    bgcolor: "#9900ff"
+    fgcolor: "#ffffff"
+  pwm:
+    bgcolor: "#FFDFFE"
+    label: "PWM"
+  
+
+pins:
+  left:
+    - [ ]
+    - [ "1 ", "ADVREF:power" ]
+    - [ "2 ", "GND:gnd" ]
+    - [ "3 ", "PB0:gpio", "AD4:analog", "PWMH0:pwm"]
+    - [ "4 ", "PB1:gpio", "AD5:analog", "PWMH1:pwm" ]
+    - [ "5 ", "PB2:gpio", "AD6:analog", "URXD1:uart", "NPCS2:spi" ]
+    - [ "6 ", "PB3:gpio", "AD7:analog", "UTXD1:uart" ]
+    - [ "7 ", "VDDIN:power" ]
+    - [ "8 ", "VDDOUT:power" ]
+    - [ "9 ", "PA17:gpio", "AD0:analog", "PWMH3:pwm" ]
+    - [ "10", "PA18:gpio", "AD1:analog" ]
+    - [ "11", "PA21:gpio", "AD8:analog", "RXD1:usart" ]
+    - [ "12", "VDDCORE:power" ]
+    - [ "13", "PA19:gpio", "AD2:analog", "PWML0:pwm" ]
+    - [ "14", "PA22:gpio", "AD9:analog", "TXD1:usart", "NPCS3:spi" ]
+    - [ "15", "PA23:gpio", "SCK1:usart", "PWMH0:pwm" ]
+    - [ "16", "PA20:gpio", "AD3:analog", "PWML1:pwm" ]
+    - [ ]
+    
+  bottom:
+      - [ ]
+      - [ "17", "GND:gnd" ]
+      - [ "18", "VDDIO:power" ]
+      - [ "19", "PA16:gpio", "PWML2:pwm" ]
+      - [ "20", "PA15:gpio", "PWML3:pwm" ]
+      - [ "21", "PA14:gpio", "PWMH3:pwm", "SPCK:spi" ]
+      - [ "22", "PA13:gpio", "PWMH2:pwm", "MOSI:spi" ]
+      - [ "23", "PA24:gpio", "PWMH1:pwm", "RTS1:usart" ]
+      - [ "24", "VDDCORE:power" ]
+      - [ "25", "PA25:gpio", "PWMH2:pwm", "CTS1:usart" ]
+      - [ "26", "PA26:gpio", "DCD1:usart" ]
+      - [ "27", "PA12:gpio", "PWMH1:pwm", "MISO:spi" ]
+      - [ "28", "PA11:gpio", "PWMH0:pwm", "NPCS0:spi" ]
+      - [ "29", "PA10:gpio", "UTXD0:uart", "NPCS2:spi" ]
+      - [ "30", "PA9:gpio", "URXD0:uart", "NPCS1:spi", "PWMFI0:pwm" ]
+      - [ "31", "PA8:gpio", "CTS0:usart", "ADTRG:analog" ]
+      - [ "32", "PA7:gpio", "RTS0:usart", "PWMH3:pwm" ]
+      - [ ]
+
+  right:
+    - [ ]
+    - [ "33", "PB4:gpio", "TWD1:i2c","PWMH2:pwm", "TDI:debug" ]
+    - [ "34", "PA6:gpio", "TXD0:usart" ]
+    - [ "35", "PA5:gpio", "RXD0:usart", "NPCS3:spi" ]
+    - [ "36", "PA4:gpio", "TWCK0:i2c" ]
+    - [ "37", "PA27:gpio", "DTR1:usart" ]
+    - [ "38", "PA28:gpio", "DSR1:usart" ]
+    - [ "39", "NRST:control" ]
+    - [ "40", "TST:debug" ]
+    - [ "41", "PA29:gpio", "RI1:usart" ]
+    - [ "42", "PA30:gpio", "PWML2:pwm", "NPCS2:spi" ]
+    - [ "43", "PA3:gpio", "TWD0:i2c", "NPCS3:spi" ]
+    - [ "44", "PA2:gpio", "PWMH2:pwm", "SCK0:uart"]
+    - [ "45", "VDDIO:power" ]
+    - [ "46", "GND:power" ]
+    - [ "47", "PA1:gpio", "PWMH1:pwm" ]
+    - [ "48", "PA0:gpio", "PWMH0:pwm" ]
+    - [ ]
+    
+  top:
+    - [ ]
+    - [ "49", "PB5:gpio", "TWCK1:i2c", "PWML0:pwm", "TSWO:debug" ]
+    - [ "50", "JTAGSEL:debug" ]
+    - [ "51", "PB6:gpio", "SWDIO:debug" ]
+    - [ "52", "PA31:gpio", "NPCS1:spi" ]
+    - [ "53", "PB7:gpio", "SWCLK:debug" ]
+    - [ "54", "VDDCORE:power" ]
+    - [ "55", "ERASE:control" ]
+    - [ "56", "DDM:usb" ]
+    - [ "57", "DDP:usb" ]
+    - [ "58", "VDDIO:power" ]
+    - [ "59", "PB13:gpio", "PWML2:pwm" ]
+    - [ "60", "GND:gnd" ]
+    - [ "61", "PB8:gpio", "XOUT:control" ]
+    - [ "62", "PB9:gpio", "XIN:control" ]
+    - [ "63", "PB14:gpio", "NPCS1:spi", "PWMH3:pwm" ]
+    - [ "64", "VDDPLL:power" ]
+    - [ ]
