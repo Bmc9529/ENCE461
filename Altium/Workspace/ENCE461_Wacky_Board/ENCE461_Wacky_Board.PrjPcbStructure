@@ -1,3 +1,3 @@
-Record=TopLevelDocument|FileName=MCU.SchDoc|SheetNumber=3
-Record=NoMainPathDocument|SourceDocument=MCU.SchDoc|FileName=Periphrals.SchDoc|SheetNumber=2
-Record=NoMainPathDocument|SourceDocument=MCU.SchDoc|FileName=Power.SchDoc|SheetNumber=1
+Record=TopLevelDocument|FileName=MCU.SchDoc|SheetNumber=1
+Record=NoMainPathDocument|SourceDocument=MCU.SchDoc|FileName=Periphrals.SchDoc|SheetNumber=3
+Record=NoMainPathDocument|SourceDocument=MCU.SchDoc|FileName=Power.SchDoc|SheetNumber=3
