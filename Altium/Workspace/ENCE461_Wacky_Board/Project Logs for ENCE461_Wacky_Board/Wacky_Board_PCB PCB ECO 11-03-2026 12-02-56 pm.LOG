@@ -1,0 +1,4 @@
+Change Component Designator: OldDesignator=J? NewDesignator=J1
+Change Component Designator: OldDesignator=J? NewDesignator=J2
+Change Component Designator: OldDesignator=P? NewDesignator=P8
+Added Member To Class: ClassName=Periphrals Member=Component J1 ED120/2DS
