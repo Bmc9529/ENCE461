@@ -1,0 +1,81 @@
+Removed Pin From Net: NetName=NRF_CE Pin=TP20-1
+Removed Pin From Net: NetName=NRF_NCS Pin=TP21-1
+Removed Pin From Net: NetName=NRF_SCK Pin=TP22-1
+Removed Pin From Net: NetName=NRF_MOSI Pin=TP23-1
+Removed Pin From Net: NetName=NRF_MISO Pin=TP25-1
+Removed Pin From Net: NetName=NRF_IRQ Pin=TP26-1
+Removed Pin From Net: NetName=nRST Pin=TP33-1
+Removed Pin From Net: NetName=SLEEP Pin=TP34-1
+Removed Member From Class: ClassName=MCU Member=TP20
+Removed Member From Class: ClassName=MCU Member=TP21
+Removed Member From Class: ClassName=MCU Member=TP22
+Removed Member From Class: ClassName=MCU Member=TP23
+Removed Member From Class: ClassName=MCU Member=TP25
+Removed Member From Class: ClassName=MCU Member=TP26
+Removed Member From Class: ClassName=MCU Member=TP33
+Removed Member From Class: ClassName=MCU Member=TP34
+Change Component Comment : Designator=TP56 Old Comment=TP New Comment=TP_3V3
+Change Component Comment : Designator=TP55 Old Comment=TP New Comment=TP_3V3_ACC_5V
+Change Component Comment : Designator=TP52 Old Comment=TP New Comment=TP_3V3_MCU
+Change Component Comment : Designator=TP51 Old Comment=TP New Comment=TP_3V3_MCU_5V
+Change Component Comment : Designator=TP54 Old Comment=TP New Comment=TP_3V3_NRF
+Change Component Comment : Designator=TP53 Old Comment=TP New Comment=TP_3V3_NRF_5V
+Change Component Comment : Designator=TP5 Old Comment=TP New Comment=TP_5V_BUCK_OUT
+Change Component Comment : Designator=TP47 Old Comment=TP New Comment=TP_AD2
+Change Component Comment : Designator=TP48 Old Comment=TP New Comment=TP_AD7
+Change Component Comment : Designator=TP7 Old Comment=TP New Comment=TP_BAT_GND
+Change Component Comment : Designator=TP8 Old Comment=TP New Comment=TP_BAT_MOSFET_GATE
+Change Component Comment : Designator=TP6 Old Comment=TP New Comment=TP_BUCK_GND
+Change Component Comment : Designator=TP50 Old Comment=TP New Comment=TP_BUZZER
+Change Component Comment : Designator=TP17 Old Comment=TP New Comment=TP_D_N
+Change Component Comment : Designator=TP14 Old Comment=TP New Comment=TP_D_P
+Change Component Comment : Designator=TP12 Old Comment=TP New Comment=TP_ERASE
+Change Component Comment : Designator=TP16 Old Comment=TP New Comment=TP_FERRITE_BEAD
+Change Component Comment : Designator=TP35 Old Comment=TP New Comment=TP_FRQ_SEL1
+Change Component Comment : Designator=TP38 Old Comment=TP New Comment=TP_FRQ_SEL2
+Change Component Comment : Designator=TP40 Old Comment=TP New Comment=TP_FRQ_SEL3
+Change Component Comment : Designator=TP43 Old Comment=TP New Comment=TP_FRQ_SEL4
+Change Component Comment : Designator=TP9 Old Comment=TP New Comment=TP_GND_PP
+Change Component Comment : Designator=TP19 Old Comment=TP New Comment=TP_GND_SAM_POWER
+Change Component Comment : Designator=TP31 Old Comment=TP New Comment=TP_LED_G
+Change Component Comment : Designator=TP32 Old Comment=TP New Comment=TP_LED_R
+Change Component Comment : Designator=TP42 Old Comment=TP New Comment=TP_NRF_CE
+Change Component Comment : Designator=TP44 Old Comment=TP New Comment=TP_NRF_IRQ
+Change Component Comment : Designator=TP41 Old Comment=TP New Comment=TP_NRF_MISO
+Change Component Comment : Designator=TP39 Old Comment=TP New Comment=TP_NRF_MOSI
+Change Component Comment : Designator=TP36 Old Comment=TP New Comment=TP_NRF_NCS
+Change Component Comment : Designator=TP37 Old Comment=TP New Comment=TP_NRF_SCK
+Change Component Comment : Designator=TP10 Old Comment=TP New Comment=TP_NRST
+Change Component Comment : Designator=TP49 Old Comment=TP New Comment=TP_PWMH0
+Change Component Comment : Designator=TP45 Old Comment=TP New Comment=TP_RGB_3V3_MCU
+Change Component Comment : Designator=TP46 Old Comment=TP New Comment=TP_RGB_5V
+Change Component Comment : Designator=TP15 Old Comment=TP New Comment=TP_SAM_ADVREF
+Change Component Comment : Designator=TP13 Old Comment=TP New Comment=TP_SAM_VDDCORE
+Change Component Comment : Designator=TP29 Old Comment=TP New Comment=TP_SCL
+Change Component Comment : Designator=TP30 Old Comment=TP New Comment=TP_SDA
+Change Component Comment : Designator=TP11 Old Comment=TP New Comment=TP_SLEEP
+Change Component Comment : Designator=TP27 Old Comment=TP New Comment=TP_SWCLK
+Change Component Comment : Designator=TP28 Old Comment=TP New Comment=TP_SWDIO
+Change Component Comment : Designator=TP4 Old Comment=TP New Comment=TP_VBAT_BUCK_VIN
+Change Component Comment : Designator=TP2 Old Comment=TP New Comment=TP_VBATFUSED
+Change Component Comment : Designator=TP3 Old Comment=TP New Comment=TP_VBATT
+Change Component Comment : Designator=TP1 Old Comment=TP New Comment=TP_VBATUNFUSED
+Change Component Comment : Designator=TP18 Old Comment=TP New Comment=TP_XIN
+Change Component Comment : Designator=TP24 Old Comment=TP New Comment=TP_XOUT
+Added Component: Designator=TP57(TP_1206)
+Add component (AddParameter): Name = "Manufacturer"; Value = "Harwin Inc"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer Part Number"; Value = "S1751-46R"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer PN"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Mounting Type"; Value = "Surface Mount"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Price"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Storage Location"; Value = "ProtoPlace"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier"; Value = "ECE Dept"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier 1"; Value = "Digi-Key"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier 2"; Value = "Farnell"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Part Number 1"; Value = "952-1478-2-ND"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Part Number 2"; Value = "1826282"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Type"; Value = "PC Test Point"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "TP"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Verify"; Value = ""; VariantName = "[No Variations]"
+Added Pin To Net: NetName=USB_DETECT Pin=TP57-1
+Added Member To Class: ClassName=MCU Member=Component TP57 TP_USB_DETECT
