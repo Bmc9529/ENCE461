@@ -1,0 +1,12 @@
+Removed Pin From Net: NetName=NRF_NCS Pin=TP36-1
+Removed Pin From Net: NetName=NRF_SCK Pin=TP37-1
+Removed Pin From Net: NetName=NRF_MOSI Pin=TP39-1
+Removed Pin From Net: NetName=NRF_MISO Pin=TP41-1
+Removed Pin From Net: NetName=NRF_CE Pin=TP42-1
+Removed Pin From Net: NetName=NRF_IRQ Pin=TP44-1
+Removed Member From Class: ClassName=Peripharals Member=TP36
+Removed Member From Class: ClassName=Peripharals Member=TP37
+Removed Member From Class: ClassName=Peripharals Member=TP39
+Removed Member From Class: ClassName=Peripharals Member=TP41
+Removed Member From Class: ClassName=Peripharals Member=TP42
+Removed Member From Class: ClassName=Peripharals Member=TP44

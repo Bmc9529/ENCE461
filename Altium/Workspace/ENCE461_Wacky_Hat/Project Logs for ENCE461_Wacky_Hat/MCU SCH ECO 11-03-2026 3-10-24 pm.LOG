@@ -1,0 +1,10 @@
+Remove Pin=P9-3 From Net=PWMH1
+Remove Pin=P10-3 From Net=PWMH2
+Change Component Footprint: Designator=P2 Old Footprint=HDR1X3 New Footprint=HDR1X8
+Change Component Comment: Designator=R32 Old Comment==Value New Comment=4K7
+Change Component Comment: Designator=R33 Old Comment==Value New Comment=4K7
+Change Component Comment: Designator=P2 Old Comment=JA_PIN_Header 3 New Comment=JA_PIN_Header 8
+Change Pin Designator/Name:  Old Designator=P2-1 Old Name=1 New Designator =3 New Name=3
+Change Pin Designator/Name:  Old Designator=P2-3 Old Name=3 New Designator =1 New Name=1
+Change Pin Designator/Name:  Old Designator=U1A-3 Old Name=PB0/PWMH0/AD4 New Designator =PB4/PWMH2/TDI New Name=33
+Change Pin Designator/Name:  Old Designator=U1A-33 Old Name=PB4/PWMH2/TDI New Designator =PB0/PWMH0/AD4 New Name=3
