@@ -1,0 +1,10 @@
+Change Component Footprint: Designator=R17 Old Footprint=RESC1608L New Footprint=RESC1608N
+Change Component Comment : Designator=TP5 Old Comment=5V New Comment=TP
+Change Component Comment : Designator=TP7 Old Comment=GND New Comment=TP
+Change Component Comment : Designator=TP9 Old Comment=GND New Comment=TP
+Change Component Comment : Designator=TP10 Old Comment=GND New Comment=TP
+Change Component Comment : Designator=TP3 Old Comment=VBat New Comment=TP
+Change Component Comment : Designator=TP2 Old Comment=VBF New Comment=TP
+Change Component Comment : Designator=TP1 Old Comment=VBUF New Comment=TP
+Change Component Comment : Designator=TP8 Old Comment=Vg New Comment=TP
+Added Member To Class: ClassName=Periphrals Member=Component J2 ED120/2DS
