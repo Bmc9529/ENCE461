@@ -1,0 +1,49 @@
+Removed Pin From Net: NetName=SW Pin=H6-1
+Removed Pin From Net: NetName=GND Pin=H6-2
+Removed Pin From Net: NetName=DRV_MTR_A+ Pin=H7-1
+Removed Pin From Net: NetName=DRV_MTR_A- Pin=H7-2
+Removed Pin From Net: NetName=DRV_MTR_B+ Pin=H8-1
+Removed Pin From Net: NetName=DRV_MTR_B- Pin=H8-2
+Removed Member From Class: ClassName=Periphrals Member=H6
+Removed Member From Class: ClassName=Periphrals Member=H7
+Removed Member From Class: ClassName=Periphrals Member=H8
+Change Component Comment : Designator=TP16 Old Comment=3v3_A New Comment=TP
+Change Component Comment : Designator=TP12 Old Comment=3V3_M New Comment=TP
+Change Component Comment : Designator=TP14 Old Comment=3V3_R New Comment=TP
+Change Component Comment : Designator=TP5 Old Comment=5V New Comment=TP
+Change Component Comment : Designator=TP11 Old Comment=5V New Comment=TP
+Change Component Comment : Designator=TP13 Old Comment=5V New Comment=TP
+Change Component Comment : Designator=TP15 Old Comment=5V New Comment=TP
+Change Component Comment : Designator=TP7 Old Comment=GND New Comment=TP
+Change Component Comment : Designator=TP9 Old Comment=GND New Comment=TP
+Change Component Comment : Designator=TP10 Old Comment=GND New Comment=TP
+Change Component Comment : Designator=TP3 Old Comment=VB New Comment=TP
+Change Component Comment : Designator=TP4 Old Comment=VB New Comment=TP
+Change Component Comment : Designator=TP2 Old Comment=VBF New Comment=TP
+Change Component Comment : Designator=TP1 Old Comment=VBUF New Comment=TP
+Change Component Comment : Designator=TP8 Old Comment=Vg New Comment=TP
+Added Component: Designator=J?(CONN_ED1202DS_OST)
+Add component (AddParameter): Name = "Copyright"; Value = "Copyright (C) 2025 Ultra Librarian. All rights reserved."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer_Name"; Value = "On Shore Technology"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer_Part_Number"; Value = "ED120/2DS"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "RefDes"; Value = "RefDes"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Type"; Value = "Type"; VariantName = "[No Variations]"
+Added Component: Designator=J?(CONN_ED1202DS_OST)
+Add component (AddParameter): Name = "Copyright"; Value = "Copyright (C) 2025 Ultra Librarian. All rights reserved."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer_Name"; Value = "On Shore Technology"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer_Part_Number"; Value = "ED120/2DS"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "RefDes"; Value = "RefDes"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Type"; Value = "Type"; VariantName = "[No Variations]"
+Added Component: Designator=P?(HDR1X2)
+Add component (AddParameter): Name = "LatestRevisionDate"; Value = "17-Jul-2002"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LatestRevisionNote"; Value = "Re-released for DXP Platform."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Limited"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=DRV_MTR_A+ Pin=J?-1
+Added Pin To Net: NetName=DRV_MTR_B+ Pin=J?-1
+Added Pin To Net: NetName=DRV_MTR_A- Pin=J?-2
+Added Pin To Net: NetName=DRV_MTR_B- Pin=J?-2
+Added Pin To Net: NetName=SW Pin=P?-1
+Added Pin To Net: NetName=GND Pin=P?-2
+Added Member To Class: ClassName=Periphrals Member=Component J? ED120/2DS
+Added Member To Class: ClassName=Periphrals Member=Component J? ED120/2DS
+Added Member To Class: ClassName=Periphrals Member=Component P? JA_PIN_Header 2
