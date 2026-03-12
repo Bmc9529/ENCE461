@@ -1,0 +1,11 @@
+Removed Pin From Net: NetName=3V3_NRF Pin=L3-2
+Removed Pin From Net: NetName=3V3_ACC Pin=R16-2
+Change Component Designator: OldDesignator=R16 NewDesignator=R15
+Added Pin To Net: NetName=3V3_ACC Pin=C32-2
+Added Pin To Net: NetName=3V3_NRF Pin=R15-1
+Added Pin To Net: NetName=3V3_ACC Pin=TP12-1
+Added Pin To Net: NetName=3V3_ACC Pin=U7-5
+Change Net Name : Old Net Name=3V3_NRF New Net Name=NetC22_2
+Added Pin To Net: NetName=3V3_NRF Pin=L3-2
+Added Pin To Net: NetName=3V3_NRF Pin=R15-2
+Added Net: Name=3V3_NRF

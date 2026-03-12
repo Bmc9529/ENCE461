@@ -1,0 +1,12 @@
+Removed Pin From Net: NetName=NetC22_2 Pin=R15-1
+Removed Member From Class: ClassName=Power Member=R15
+Change Component Comment : Designator=TP15 Old Comment=AF New Comment=MTRAF
+Change Component Comment : Designator=TP16 Old Comment=AR New Comment=MTRAR
+Change Component Comment : Designator=TP18 Old Comment=BF New Comment=MTRBF
+Change Component Comment : Designator=TP19 Old Comment=BR New Comment=MTRBR
+Change Component Designator: OldDesignator=I2C NewDesignator=P4
+Change Component Designator: OldDesignator=SW NewDesignator=P8
+Added Pin To Net: NetName=NetC22_2 Pin=L3-2
+Change Net Name : Old Net Name=NetC22_2 New Net Name=3V3_NRF
+Added Member To Class: ClassName=MCU Member=Component DL1 Green
+Added Member To Class: ClassName=Periphrals Member=Component H5 3 Pin Molex KK Hdr

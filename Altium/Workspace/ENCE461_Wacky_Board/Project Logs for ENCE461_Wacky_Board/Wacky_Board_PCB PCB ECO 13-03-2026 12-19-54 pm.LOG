@@ -1,0 +1,18 @@
+Removed Pin From Net: NetName=NetC22_2 Pin=R15-1
+Removed Pin From Net: NetName=3V3_NRF Pin=R15-2
+Removed Pin From Net: NetName=3V3_ACC Pin=R16-2
+Change Component Comment : Designator=TP15 Old Comment=AF New Comment=MTRAF
+Change Component Comment : Designator=TP16 Old Comment=AR New Comment=MTRAR
+Change Component Comment : Designator=TP18 Old Comment=BF New Comment=MTRBF
+Change Component Comment : Designator=TP19 Old Comment=BR New Comment=MTRBR
+Change Component Designator: OldDesignator=I2C NewDesignator=P4
+Change Component Designator: OldDesignator=R16 NewDesignator=R15
+Change Component Designator: OldDesignator=SW NewDesignator=P8
+Added Pin To Net: NetName=3V3_ACC Pin=C32-2
+Added Pin To Net: NetName=NetC22_2 Pin=R15-1
+Added Pin To Net: NetName=3V3_NRF Pin=R15-2
+Added Pin To Net: NetName=3V3_ACC Pin=TP12-1
+Added Pin To Net: NetName=3V3_ACC Pin=U7-5
+Added Member To Class: ClassName=Periphrals Member=Component P4 JA_PIN_Header 4
+Added Member To Class: ClassName=Periphrals Member=Component P8 JA_PIN_Header 2
+Added Member To Class: ClassName=Power Member=Component R15 0R
