@@ -1,0 +1,10 @@
+Removed Pin From Net: NetName=3V3_MCU Pin=S3-5
+Removed Pin From Net: NetName=3V3_MCU Pin=S3-6
+Removed Pin From Net: NetName=3V3_MCU Pin=S3-7
+Removed Pin From Net: NetName=3V3_MCU Pin=S3-8
+Added Pin To Net: NetName=GND Pin=S3-5
+Added Pin To Net: NetName=GND Pin=S3-6
+Added Pin To Net: NetName=GND Pin=S3-7
+Added Pin To Net: NetName=GND Pin=S3-8
+Added Member To Class: ClassName=MCU Member=Component DL1 Green
+Added Member To Class: ClassName=Periphrals Member=Component H5 3 Pin Molex KK Hdr
