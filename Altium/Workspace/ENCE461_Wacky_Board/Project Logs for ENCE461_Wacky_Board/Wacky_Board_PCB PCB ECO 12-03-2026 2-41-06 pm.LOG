@@ -1,0 +1,8 @@
+Added Component: Designator=TP15(THT_TP)
+Added Pin To Net: NetName=DRV_MTR_AF Pin=TP15-1
+Added Member To Class: ClassName=Power Member=Component TP12 3V3
+Added Member To Class: ClassName=Periphrals Member=Component TP15 MTRAF
+Added Member To Class: ClassName=Periphrals Member=Component TP16 MTRAR
+Added Member To Class: ClassName=Periphrals Member=Component TP17 RGB
+Added Member To Class: ClassName=Periphrals Member=Component TP18 MTRBF
+Added Member To Class: ClassName=Periphrals Member=Component TP19 MTRBR

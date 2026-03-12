@@ -1,0 +1,24 @@
+Added Component: Designator=TP6(THT_TP)
+Added Component: Designator=TP11(THT_TP)
+Added Component: Designator=TP12(THT_TP)
+Added Component: Designator=TP15(THT_TP)
+Added Component: Designator=TP16(THT_TP)
+Added Component: Designator=TP17(THT_TP)
+Added Component: Designator=TP18(THT_TP)
+Added Component: Designator=TP19(THT_TP)
+Added Pin To Net: NetName=NetC25_2 Pin=TP6-1
+Added Pin To Net: NetName=5V Pin=TP11-1
+Added Pin To Net: NetName=NetC32_2 Pin=TP12-1
+Added Pin To Net: NetName=DRV_MTR_AF Pin=TP15-1
+Added Pin To Net: NetName=DRV_MTR_AR Pin=TP16-1
+Added Pin To Net: NetName=RGB Pin=TP17-1
+Added Pin To Net: NetName=DRV_MTR_BF Pin=TP18-1
+Added Pin To Net: NetName=DRV_MTR_BR Pin=TP19-1
+Added Member To Class: ClassName=Power Member=Component TP6 3V3
+Added Member To Class: ClassName=Power Member=Component TP11 5V
+Added Member To Class: ClassName=Power Member=Component TP12 3V3
+Added Member To Class: ClassName=Periphrals Member=Component TP15 MTRAF
+Added Member To Class: ClassName=Periphrals Member=Component TP16 MTRAR
+Added Member To Class: ClassName=Periphrals Member=Component TP17 RGB
+Added Member To Class: ClassName=Periphrals Member=Component TP18 MTRBF
+Added Member To Class: ClassName=Periphrals Member=Component TP19 MTRBR
