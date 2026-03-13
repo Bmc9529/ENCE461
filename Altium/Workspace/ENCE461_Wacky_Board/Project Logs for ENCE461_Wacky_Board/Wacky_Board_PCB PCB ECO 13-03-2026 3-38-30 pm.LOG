@@ -1,0 +1,14 @@
+Removed Pin From Net: NetName=VBATT Pin=C36-1
+Removed Pin From Net: NetName=GND Pin=C36-2
+Removed Pin From Net: NetName=VBATT Pin=P2-1
+Removed Pin From Net: NetName=5V Pin=P2-2
+Removed Pin From Net: NetName=3V3_ACC Pin=P2-3
+Removed Pin From Net: NetName=GND Pin=P2-4
+Removed Member From Class: ClassName=Power Member=C36
+Change Component Footprint: Designator=P2 Old Footprint=HDR1X4 New Footprint=HDR1X3
+Change Component Comment : Designator=P2 Old Comment=JA_PIN_Header 4 New Comment=JA_PIN_Header 3
+Change Component Designator: OldDesignator=P2 NewDesignator=P?
+Added Pin To Net: NetName=5V Pin=P?-1
+Added Pin To Net: NetName=3V3_ACC Pin=P?-2
+Added Pin To Net: NetName=GND Pin=P?-3
+Added Member To Class: ClassName=Power Member=Component R15 0R
