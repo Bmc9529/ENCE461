@@ -1,0 +1,6 @@
+Removed Pin From Net: NetName=3V3_ACC Pin=P3-2
+Removed Pin From Net: NetName=RXD1 Pin=P3-3
+Removed Pin From Net: NetName=TXD1 Pin=P3-4
+Removed Pin From Net: NetName=SCK1 Pin=P3-5
+Removed Pin From Net: NetName=GND Pin=P3-6
+Removed Member From Class: ClassName=Periphrals Member=P3
