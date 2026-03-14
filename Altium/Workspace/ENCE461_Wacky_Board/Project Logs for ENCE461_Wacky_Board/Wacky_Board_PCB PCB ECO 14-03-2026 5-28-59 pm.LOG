@@ -1,0 +1,5 @@
+Removed Pin From Net: NetName=DRV_NSLEEP Pin=U1-5
+Removed Pin From Net: NetName=SLEEP Pin=U1-42
+Added Pin To Net: NetName=SLEEP Pin=U1-5
+Added Pin To Net: NetName=DRV_NSLEEP Pin=U1-38
+Added Member To Class: ClassName=Periphrals Member=Component P4 JA_PIN_Header 4

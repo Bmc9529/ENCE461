@@ -1,0 +1,4 @@
+Removed Pin From Net: NetName=SLEEP Pin=U1-5
+Removed Pin From Net: NetName=REG_EN2 Pin=U1-41
+Added Pin To Net: NetName=REG_EN2 Pin=U1-5
+Added Pin To Net: NetName=SLEEP Pin=U1-42

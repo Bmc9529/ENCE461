@@ -1,0 +1,15 @@
+Removed Pin From Net: NetName=DRV_MTR_BR Pin=U1-16
+Removed Pin From Net: NetName=FRQ_SEL1 Pin=U1-34
+Removed Pin From Net: NetName=FRQ_SEL2 Pin=U1-35
+Removed Pin From Net: NetName=FRQ_SEL3 Pin=U1-37
+Removed Pin From Net: NetName=FRQ_SEL4 Pin=U1-38
+Removed Pin From Net: NetName=DRV_MTR_AR Pin=U1-49
+Added Pin To Net: NetName=FRQ_SEL4 Pin=U1-13
+Added Pin To Net: NetName=FRQ_SEL3 Pin=U1-14
+Added Pin To Net: NetName=FRQ_SEL2 Pin=U1-15
+Added Pin To Net: NetName=FRQ_SEL1 Pin=U1-16
+Added Pin To Net: NetName=DRV_MTR_BR Pin=U1-47
+Added Pin To Net: NetName=DRV_MTR_AR Pin=U1-48
+Added Pin To Net: NetName=AD1 Pin=P6-2
+Added Pin To Net: NetName=AD1 Pin=U1-10
+Added Net: Name=AD1
