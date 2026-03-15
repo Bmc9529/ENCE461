@@ -1,7 +1,7 @@
 Protel Design System Design Rule Check
 PCB File : C:\Users\bmc200\OneDrive - University of Canterbury\ENCE461\wacky-racers-group-06\Altium\Workspace\ENCE461_Wacky_Board\Wacky_Board_PCB.PcbDoc
 Date     : 16/03/2026
-Time     : 11:05:21 am
+Time     : 11:11:01 am
 
 Processing Rule : Clearance Constraint (Gap=0.2mm) (All),(All)
 Rule Violations :0
@@ -218,6 +218,9 @@ GND
    Violation between Silk To Silk Clearance Constraint: (0.2534mm (9.9753mil) < 0.254mm (10mil)) Between Text "P2" (61.818mm,75.546mm) on Top Overlay And Track (63.246mm,76.708mm)(63.246mm,84.328mm) on Top Overlay Silk Text to Silk Clearance [0.253mm]
    Violation between Silk To Silk Clearance Constraint: (0.187mm < 0.254mm) Between Text "P3" (60.548mm,5.696mm) on Top Overlay And Track (59.944mm,6.858mm)(62.484mm,6.858mm) on Top Overlay Silk Text to Silk Clearance [0.187mm]
    Violation between Silk To Silk Clearance Constraint: (0.187mm < 0.254mm) Between Text "P4" (30.068mm,73.006mm) on Top Overlay And Track (29.464mm,74.168mm)(32.004mm,74.168mm) on Top Overlay Silk Text to Silk Clearance [0.187mm]
+   Violation between Silk To Silk Clearance Constraint: (0.187mm < 0.254mm) Between Text "P6" (39.974mm,80.626mm) on Top Overlay And Track (34.036mm,81.788mm)(41.656mm,81.788mm) on Top Overlay Silk Text to Silk Clearance [0.187mm]
+   Violation between Silk To Silk Clearance Constraint: (0.2mm < 0.254mm) Between Text "P7" (42.006mm,80.626mm) on Top Overlay And Track (41.91mm,81.788mm)(41.91mm,84.328mm) on Top Overlay Silk Text to Silk Clearance [0.2mm]
+   Violation between Silk To Silk Clearance Constraint: (0.187mm < 0.254mm) Between Text "P7" (42.006mm,80.626mm) on Top Overlay And Track (41.91mm,81.788mm)(49.53mm,81.788mm) on Top Overlay Silk Text to Silk Clearance [0.187mm]
    Violation between Silk To Silk Clearance Constraint: (0.187mm < 0.254mm) Between Text "P8" (27.02mm,78.086mm) on Top Overlay And Track (26.416mm,79.248mm)(28.956mm,79.248mm) on Top Overlay Silk Text to Silk Clearance [0.187mm]
    Violation between Silk To Silk Clearance Constraint: (0.211mm < 0.254mm) Between Text "Q1" (16.485mm,18.396mm) on Top Overlay And Track (16.318mm,18.01mm)(17.068mm,18.01mm) on Top Overlay Silk Text to Silk Clearance [0.211mm]
    Violation between Silk To Silk Clearance Constraint: (0.092mm < 0.254mm) Between Text "R1" (41.631mm,57.925mm) on Top Overlay And Track (42.672mm,55.118mm)(42.672mm,57.658mm) on Top Overlay Silk Text to Silk Clearance [0.092mm]
@@ -227,7 +230,7 @@ GND
    Violation between Silk To Silk Clearance Constraint: (0.225mm < 0.254mm) Between Text "S2" (61.818mm,23.73mm) on Top Overlay And Track (55.42mm,24.108mm)(61.42mm,24.108mm) on Top Overlay Silk Text to Silk Clearance [0.225mm]
    Violation between Silk To Silk Clearance Constraint: (0.196mm < 0.254mm) Between Text "S2" (61.818mm,23.73mm) on Top Overlay And Track (61.42mm,24.108mm)(61.42mm,24.608mm) on Top Overlay Silk Text to Silk Clearance [0.196mm]
    Violation between Silk To Silk Clearance Constraint: (0.096mm < 0.254mm) Between Text "SLEEP" (56.538mm,23.01mm) on Top Overlay And Track (55.42mm,24.108mm)(61.42mm,24.108mm) on Top Overlay Silk Text to Silk Clearance [0.096mm]
-Rule Violations :44
+Rule Violations :47
 
 Processing Rule : Net Antennae (Tolerance=1mm) (All)
 Rule Violations :0
@@ -241,8 +244,6 @@ POWER
 PLANES
 UNDER
 OR NEARBY" (2.382mm,72.585mm) on Top Overlay 
-   Violation between Board Outline Clearance(Outline Edge): (Collision < 0.5mm) Between Board Edge And Text "P6" (35.91mm,84.944mm) on Top Overlay 
-   Violation between Board Outline Clearance(Outline Edge): (Collision < 0.5mm) Between Board Edge And Text "P7" (41.954mm,85.085mm) on Top Overlay 
    Violation between Board Outline Clearance(Outline Edge): (0.461mm < 0.5mm) Between Board Edge And Track (0.588mm,0.716mm)(0.588mm,13.716mm) on Top Overlay 
    Violation between Board Outline Clearance(Outline Edge): (0.461mm < 0.5mm) Between Board Edge And Track (0.588mm,0.716mm)(5.588mm,0.716mm) on Top Overlay 
    Violation between Board Outline Clearance(Outline Edge): (0.461mm < 0.5mm) Between Board Edge And Track (0.588mm,13.716mm)(1.363mm,13.716mm) on Top Overlay 
@@ -258,12 +259,12 @@ OR NEARBY" (2.382mm,72.585mm) on Top Overlay
    Violation between Board Outline Clearance(Outline Edge): (0.372mm < 0.5mm) Between Board Edge And Track (54.328mm,53.34mm)(63.528mm,53.34mm) on Top Overlay 
    Violation between Board Outline Clearance(Outline Edge): (Collision < 0.5mm) Between Board Edge And Track (55.956mm,-2.333mm)(55.956mm,6.913mm) on Top Overlay 
    Violation between Board Outline Clearance(Outline Edge): (0.372mm < 0.5mm) Between Board Edge And Track (63.528mm,33.02mm)(63.528mm,53.34mm) on Top Overlay 
-Rule Violations :20
+Rule Violations :18
 
 Processing Rule : Height Constraint (Min=0mm) (Max=50.8mm) (Prefered=12.7mm) (All)
 Rule Violations :0
 
 
-Violations Detected : 188
+Violations Detected : 189
 Waived Violations : 0
 Time Elapsed        : 00:00:02
