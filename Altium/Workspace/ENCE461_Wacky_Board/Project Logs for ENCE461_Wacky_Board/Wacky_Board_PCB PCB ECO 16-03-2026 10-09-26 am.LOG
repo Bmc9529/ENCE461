@@ -1,0 +1,6 @@
+Added Component: Designator=TP20(THT_TP)
+Added Component: Designator=TP21(THT_TP)
+Added Pin To Net: NetName=GND Pin=TP20-1
+Added Pin To Net: NetName=GND Pin=TP21-1
+Added Member To Class: ClassName=Power Member=Component TP20 3V3
+Added Member To Class: ClassName=Power Member=Component TP21 3V3
