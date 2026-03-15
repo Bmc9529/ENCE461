@@ -261,7 +261,9 @@ output and so a voltage divider is not required in the feedback
 circuit.
 
 Do not connect the PGOOD pin directly to the input voltage.  This is
-an open-drain output!
+an open-drain output and thus will short the power supply.  Instead,
+use a pull-up resistor with a test point to monitor PGOOD.
+
 
 \subsection{Voltage regulators}\label{voltage-regulators}
 
