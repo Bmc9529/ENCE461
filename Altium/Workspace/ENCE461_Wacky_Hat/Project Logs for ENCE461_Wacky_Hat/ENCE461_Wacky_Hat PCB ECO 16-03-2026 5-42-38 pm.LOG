@@ -1,0 +1,11 @@
+Removed Pin From Net: NetName=NRF_NCS Pin=y-20
+Removed Pin From Net: NetName=NRF_IRQ Pin=y-28
+Change Component Comment : Designator=P6 Old Comment=TWD_Header New Comment=JA_PIN_Header 4
+Change Component Comment : Designator=P5 Old Comment=USART_HEADER New Comment=JA_PIN_Header 6
+Change Component Designator: OldDesignator=S1_nRST NewDesignator=S1
+Change Component Designator: OldDesignator=S2_SLEEP NewDesignator=S2
+Change Component Designator: OldDesignator=y NewDesignator=U1
+Added Pin To Net: NetName=NRF_IRQ Pin=U1-20
+Added Pin To Net: NetName=NRF_NCS Pin=U1-28
+Added Member To Class: ClassName=MCU Member=Component H2 Header 5X2 Vert
+Added Member To Class: ClassName=Power Member=Component L2 IND 5.2UH 6A
