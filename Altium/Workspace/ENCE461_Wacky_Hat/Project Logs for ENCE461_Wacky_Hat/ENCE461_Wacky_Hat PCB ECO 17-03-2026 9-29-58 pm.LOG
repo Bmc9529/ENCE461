@@ -1,0 +1,14 @@
+Change Component Comment : Designator=TP56 Old Comment=TP_3V3 New Comment=3V3 ACC OUT
+Change Component Comment : Designator=TP55 Old Comment=TP_3V3_ACC_5V New Comment=5V ACC IN
+Change Component Comment : Designator=TP52 Old Comment=TP_3V3_MCU New Comment=3V3_MCU out
+Change Component Comment : Designator=TP51 Old Comment=TP_3V3_MCU_5V New Comment=5V MCU in
+Change Component Comment : Designator=TP54 Old Comment=TP_3V3_NRF New Comment=3V3 NRF OUT
+Change Component Comment : Designator=TP53 Old Comment=TP_3V3_NRF_5V New Comment=NRF 5V In
+Change Component Comment : Designator=TP5 Old Comment=TP_5V_BUCK_OUT New Comment=5V_BUCK_OUT
+Change Component Comment : Designator=TP6 Old Comment=TP_BUCK_GND New Comment=BUCK_GND
+Change Component Comment : Designator=TP9 Old Comment=TP_GND_PP New Comment=GND_PP
+Change Component Comment : Designator=TP4 Old Comment=TP_VBAT_BUCK_VIN New Comment=BUCK_VIN
+Change Component Comment : Designator=TP2 Old Comment=TP_VBATFUSED New Comment=VBATFUSE
+Change Component Comment : Designator=TP3 Old Comment=TP_VBATT New Comment=VBATT
+Change Component Comment : Designator=TP1 Old Comment=TP_VBATUNFUSED New Comment=VBat No fuse
+Added Member To Class: ClassName=Power Member=Component TP55 5V ACC IN

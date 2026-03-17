@@ -1,0 +1,31 @@
+Change Component Comment : Designator=P4 Old Comment=JA_PIN_Header 3 New Comment=3P2
+Change Component Comment : Designator=P3 Old Comment=JA_PIN_Header 3 New Comment=ANLG 3P1
+Change Component Comment : Designator=P6 Old Comment=JA_PIN_Header 4 New Comment=4P1
+Change Component Comment : Designator=P5 Old Comment=JA_PIN_Header 6 New Comment=6P1
+Change Component Comment : Designator=TP47 Old Comment=TP_AD2 New Comment=ANLG 3P1 TP
+Change Component Comment : Designator=TP48 Old Comment=TP_AD7 New Comment=ANLG_3P2_TP
+Change Component Comment : Designator=TP17 Old Comment=TP_D_N New Comment=D_N
+Change Component Comment : Designator=TP14 Old Comment=TP_D_P New Comment=_D_P
+Change Component Comment : Designator=TP12 Old Comment=TP_ERASE New Comment=ERASE
+Change Component Comment : Designator=TP16 Old Comment=TP_FERRITE_BEAD New Comment=F BEAD
+Change Component Comment : Designator=TP35 Old Comment=TP_FRQ_SEL1 New Comment=FRQ_SEL1
+Change Component Comment : Designator=TP38 Old Comment=TP_FRQ_SEL2 New Comment=FRQ_SEL2
+Change Component Comment : Designator=TP40 Old Comment=TP_FRQ_SEL3 New Comment=FRQ_SEL3
+Change Component Comment : Designator=TP43 Old Comment=TP_FRQ_SEL4 New Comment=FRQ_SEL4
+Change Component Comment : Designator=TP19 Old Comment=TP_GND_SAM_POWER New Comment=SAM GND
+Change Component Comment : Designator=TP31 Old Comment=TP_LED_G New Comment=LED_G
+Change Component Comment : Designator=TP32 Old Comment=TP_LED_R New Comment=LED_R
+Change Component Comment : Designator=TP10 Old Comment=TP_NRST New Comment=NRST
+Change Component Comment : Designator=TP49 Old Comment=TP_PWMH0 New Comment=PWMH0
+Change Component Comment : Designator=TP45 Old Comment=TP_RGB_3V3_MCU New Comment=RGB_IN
+Change Component Comment : Designator=TP46 Old Comment=TP_RGB_5V New Comment=RGB_5V
+Change Component Comment : Designator=TP15 Old Comment=TP_SAM_ADVREF New Comment=ADVREF
+Change Component Comment : Designator=TP29 Old Comment=TP_SCL New Comment=SCL
+Change Component Comment : Designator=TP30 Old Comment=TP_SDA New Comment=SDA
+Change Component Comment : Designator=TP11 Old Comment=TP_SLEEP New Comment=SLEEP
+Change Component Comment : Designator=TP27 Old Comment=TP_SWCLK New Comment=SWCLK
+Change Component Comment : Designator=TP28 Old Comment=TP_SWDIO New Comment=SWDIO
+Change Component Comment : Designator=TP57 Old Comment=TP_USB_DETECT New Comment=USB_DETECT
+Change Component Comment : Designator=TP20 Old Comment=TP_VBAT_3V3 New Comment=VBAT_3V3
+Change Component Comment : Designator=TP18 Old Comment=TP_XIN New Comment=XIN
+Change Component Comment : Designator=TP24 Old Comment=TP_XOUT New Comment=XOUT
