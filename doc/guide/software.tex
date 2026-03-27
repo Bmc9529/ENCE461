@@ -278,34 +278,6 @@ you want to use a more modern debugging interface, open the source file
 that you want to debug in the editor and press \code{F5} to launch a
 debug session.
 
-You may find that VS Code shows red squiggles underneath some macro names and
-include statements (\reffig{intellisense-error-screenshot}) saying that the file
-cannot be found or that the macro is undefined. This is typically \emph{not} an
-actual compilation error, rather a side-effect of the way the project is
-configured in VS Code (unfortunately there isn't a good way to get the code
-analyser working with the current project structure). As long as your code
-compiles without errors when built via the build menu, then you can safely
-ignore these. If you want to disable the squiggles, add the following to your
-\code{.vscode/settings.json} file:
-\begin{minted}{diff}
-     "makeNumJobs": "2",
-     "files.associations": {
-         "*.h": "c"
--    }
-+    },
-+    "C_Cpp.errorSquiggles": "disabled",
-+    "clangd.enable": false,
-+    "makefile.configureOnOpen": false
- }
-\end{minted}
-
-\begin{figure}[htb]
-\centering
-\includegraphics{figs/intellisense-error.png}
-\caption{Example of false errors reported by VS Code's code analyser.}
-\label{fig:intellisense-error-screenshot}
-\end{figure}
-
 On Windows, the provided VS Code configuration assumes the toolchain is
 located at \file{C:\textbackslash{}ence461}; this can be configured by
 changing the value of the \code{windowsToolchainEnvCmd} field in
