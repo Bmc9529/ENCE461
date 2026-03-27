@@ -89,52 +89,6 @@ cloning your project to OneDrive, as unfortunately the filesystem on the
 Linux installations on the lab machines is very slow.
 
 
-\subsection{Toolchain for Linux}
-
-First, if using Ubuntu or Mint, ensure the latest versions are
-downloaded:
-%
-\begin{minted}{bash}
-$ sudo apt update && sudo apt upgrade
-\end{minted}
-
-Then, install the compiler:
-%
-\begin{minted}{bash}
-$ sudo apt install gcc-arm-none-eabi
-\end{minted}
-
-Install the C and C++ libraries:
-%
-\begin{minted}{bash}
-$ sudo apt install libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib
-\end{minted}
-
-Install the debugger, GDB:
-%
-\begin{minted}{bash}
-$ sudo apt install gdb-multiarch
-\end{minted}
-
-Install OpenOCD:
-%
-\begin{minted}{bash}
-$ sudo apt install openocd
-\end{minted}
-
-\subsection{Toolchain for macOS}
-
-For macOS machines that have \href{https://brew.sh}{homebrew}
-installed, you can use the following command:
-
-\begin{minted}{bash}
-$ brew install openocd git
-$ brew install --cask gcc-arm-embedded
-\end{minted}
-
-(On older versions of homebrew, the second command is
-\verb|brew cask install gcc-arm-embedded|.)
-
 \subsection{Toolchain for Windows}
 
 A disclaimer: getting the toolchain to work on your personal Windows machine
@@ -206,6 +160,53 @@ download and install the \emph{32-bit} version of
 \href{https://www.python.org/downloads/release/python-2718/}{Python 2.7}.
 
 Finally, install the ST-Link driver as described previously.
+
+\subsection{Toolchain for Linux}
+
+First, if using Ubuntu or Mint, ensure the latest versions are
+downloaded:
+%
+\begin{minted}{bash}
+$ sudo apt update && sudo apt upgrade
+\end{minted}
+
+Then, install the compiler:
+%
+\begin{minted}{bash}
+$ sudo apt install gcc-arm-none-eabi
+\end{minted}
+
+Install the C and C++ libraries:
+%
+\begin{minted}{bash}
+$ sudo apt install libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib
+\end{minted}
+
+Install the debugger, GDB:
+%
+\begin{minted}{bash}
+$ sudo apt install gdb-multiarch
+\end{minted}
+
+Install OpenOCD:
+%
+\begin{minted}{bash}
+$ sudo apt install openocd
+\end{minted}
+
+\subsection{Toolchain for macOS}
+
+For macOS machines that have \href{https://brew.sh}{homebrew}
+installed, you can use the following command:
+
+\begin{minted}{bash}
+$ brew install openocd git
+$ brew install --cask gcc-arm-embedded
+\end{minted}
+
+(On older versions of homebrew, the second command is
+\verb|brew cask install gcc-arm-embedded|.)
+
 
 \section{Visual Studio Code}
 \label{vs-code}
