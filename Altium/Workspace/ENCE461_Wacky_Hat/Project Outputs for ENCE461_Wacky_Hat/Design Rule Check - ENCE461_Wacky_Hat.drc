@@ -1,0 +1,135 @@
+Protel Design System Design Rule Check
+PCB File : P:\wacky-racers-group-06\Altium\Workspace\ENCE461_Wacky_Hat\ENCE461_Wacky_Hat.PcbDoc
+Date     : 18/03/2026
+Time     : 9:37:01 am
+
+Processing Rule : Clearance Constraint (Gap=0.2mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=0.254mm) (InNamedPolygon('GND')),(All)
+Rule Violations :0
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+Rule Violations :0
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.2mm) (Max=2mm) (Preferred=0.3mm) (All)
+Rule Violations :0
+
+Processing Rule : SMD To Corner (Distance=0.25mm) (All)
+Rule Violations :0
+
+Processing Rule : SMD To Plane Constraint (Distance=5mm) (All)
+   Violation between SMD To Plane Constraint: Pad C19-2(217.7mm,74.4mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad C3-1(209.2mm,61.1mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad C31-1(213.3mm,79.8mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad C32-1(211.6mm,74.4mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad C33-1(218.8mm,80.5mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad C34-1(191.2mm,124.5mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Between Pad C34-2(191.2mm,123.1mm) on Top Layer And Via (197.8mm,124.4mm) from Top Layer to Bottom Layer Actual Distance = 8.419mm
+   Violation between SMD To Plane Constraint: Pad C38-2(190.1mm,121.5mm) on Bottom Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad C39-1(184.8mm,112mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad C41-1(212.9mm,83mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad C41-2(214.3mm,83mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad C8-1(205.1mm,108.5mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad DL1-2(195.4mm,118.9mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Between Pad H3-3(196.96mm,56.8mm) on Multi-Layer And Pad TP6-1(191.8mm,57.5mm) on Bottom Layer Actual Distance = 5.207mm
+   Violation between SMD To Plane Constraint: Pad R18-1(217.35mm,101.5mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad R24-2(220.3mm,100.3mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad R31-1(220.7mm,103.35mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Between Pad R3-2(207.7mm,50.9mm) on Top Layer And Via (219.6mm,63.9mm) from Top Layer to Bottom Layer Actual Distance = 20.891mm
+   Violation between SMD To Plane Constraint: Pad R41-1(222.9mm,108.7mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad TP51-1(190.9mm,118.4mm) on Bottom Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad U1-7(197.85mm,108.525mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad U2-1(186.65mm,118.55mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad U2-3(184.75mm,118.55mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad U4-2(168.686mm,110mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad U5-1(217.7mm,71.35mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad U5-2(217.7mm,70.4mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad U5-5(220.1mm,70.4mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad U6-4(209.5mm,77.025mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad U6-5(210.3mm,77.025mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad U6-6(211.1mm,77.025mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Between Pad U6-7(211.825mm,78.75mm) on Top Layer And Via (205.001mm,72.401mm) from Top Layer to Bottom Layer Actual Distance = 11.508mm
+   Violation between SMD To Plane Constraint: Pad U7-1(188.45mm,123.45mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad U7-2(188.45mm,124.4mm) on Top Layer Actual Distance = 2539.975mm
+   Violation between SMD To Plane Constraint: Pad U8-1(213.35mm,62.45mm) on Top Layer Actual Distance = 2539.975mm
+Rule Violations :34
+
+Processing Rule : SMD Neck-Down Constraint (Percent=50%) (Disabled)(All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Direct Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)
+Rule Violations :0
+
+Processing Rule : Minimum Annular Ring (Minimum=0.1mm) (All)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=0.3mm) (Max=10mm) (All)
+Rule Violations :0
+
+Processing Rule : Hole To Hole Clearance (Gap=0.254mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.102mm) (All),(All)
+   Violation between Minimum Solder Mask Sliver Constraint: (0.097mm < 0.102mm) Between Pad U5-1(217.7mm,71.35mm) on Top Layer And Pad U5-2(217.7mm,70.4mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.097mm < 0.102mm) Between Pad U5-2(217.7mm,70.4mm) on Top Layer And Pad U5-3(217.7mm,69.45mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.097mm < 0.102mm) Between Pad U5-4(220.1mm,69.45mm) on Top Layer And Pad U5-5(220.1mm,70.4mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.097mm < 0.102mm) Between Pad U5-5(220.1mm,70.4mm) on Top Layer And Pad U5-6(220.1mm,71.35mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.102mm) Between Pad U6-1(207.1mm,77.025mm) on Top Layer And Pad U6-14(206.375mm,78.75mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.102mm) Between Pad U6-1(207.1mm,77.025mm) on Top Layer And Pad U6-2(207.9mm,77.025mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.102mm) Between Pad U6-10(209.5mm,80.475mm) on Top Layer And Pad U6-11(208.7mm,80.475mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.102mm) Between Pad U6-10(209.5mm,80.475mm) on Top Layer And Pad U6-9(210.3mm,80.475mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.102mm) Between Pad U6-11(208.7mm,80.475mm) on Top Layer And Pad U6-12(207.9mm,80.475mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.102mm) Between Pad U6-12(207.9mm,80.475mm) on Top Layer And Pad U6-13(207.1mm,80.475mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.102mm) Between Pad U6-13(207.1mm,80.475mm) on Top Layer And Pad U6-14(206.375mm,78.75mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.102mm) Between Pad U6-2(207.9mm,77.025mm) on Top Layer And Pad U6-3(208.7mm,77.025mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.102mm) Between Pad U6-3(208.7mm,77.025mm) on Top Layer And Pad U6-4(209.5mm,77.025mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.102mm) Between Pad U6-4(209.5mm,77.025mm) on Top Layer And Pad U6-5(210.3mm,77.025mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.102mm) Between Pad U6-5(210.3mm,77.025mm) on Top Layer And Pad U6-6(211.1mm,77.025mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.102mm) Between Pad U6-6(211.1mm,77.025mm) on Top Layer And Pad U6-7(211.825mm,78.75mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.102mm) Between Pad U6-7(211.825mm,78.75mm) on Top Layer And Pad U6-8(211.1mm,80.475mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.102mm) Between Pad U6-8(211.1mm,80.475mm) on Top Layer And Pad U6-9(210.3mm,80.475mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]
+Rule Violations :18
+
+Processing Rule : Silk To Solder Mask (Clearance=0.2mm) (IsPad),(All)
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 0.2mm) Between Arc (206.6mm,76.699mm) on Top Overlay And Pad U6-1(207.1mm,77.025mm) on Top Layer [Top Overlay] to [Top Solder] clearance [0mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 0.2mm) Between Pad H1-1(220.62mm,89.85mm) on Multi-Layer And Text "D2" (219.613mm,89.442mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.09mm < 0.2mm) Between Pad H1-1(220.62mm,89.85mm) on Multi-Layer And Track (218.93mm,89.6mm)(218.93mm,98.75mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.027mm < 0.2mm) Between Pad H1-1(220.62mm,89.85mm) on Multi-Layer And Track (218.93mm,89.6mm)(219.045mm,89.6mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.027mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.027mm < 0.2mm) Between Pad H1-1(220.62mm,89.85mm) on Multi-Layer And Track (222.195mm,89.6mm)(222.775mm,89.6mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.027mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.09mm < 0.2mm) Between Pad H1-2(220.62mm,98.5mm) on Multi-Layer And Track (218.93mm,89.6mm)(218.93mm,98.75mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.027mm < 0.2mm) Between Pad H1-2(220.62mm,98.5mm) on Multi-Layer And Track (218.93mm,98.75mm)(219.045mm,98.75mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.027mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.027mm < 0.2mm) Between Pad H1-2(220.62mm,98.5mm) on Multi-Layer And Track (222.195mm,98.75mm)(222.775mm,98.75mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.027mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.16mm < 0.2mm) Between Pad H1-3(224mm,89.85mm) on Multi-Layer And Track (222.195mm,89.6mm)(222.775mm,89.6mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.16mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.064mm < 0.2mm) Between Pad H1-4(224mm,98.5mm) on Multi-Layer And Track (222.195mm,98.75mm)(222.775mm,98.75mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.064mm]
+Rule Violations :10
+
+Processing Rule : Silk to Silk (Clearance=0.254mm) (All),(All)
+   Violation between Silk To Silk Clearance Constraint: (Collision < 0.254mm) Between Text "
+NO GND/
+POWER
+PLANES
+UNDER
+OR NEARBY" (167.6mm,112.8mm) on Top Overlay And Track (165.814mm,119.3mm)(177.814mm,119.3mm) on Top Overlay Silk Text to Silk Clearance [0mm]
+   Violation between Silk To Silk Clearance Constraint: (0.117mm < 0.254mm) Between Text "U4" (178.134mm,125.8mm) on Top Overlay And Track (177.814mm,109.3mm)(177.814mm,127.3mm) on Top Overlay Silk Text to Silk Clearance [0.117mm]
+Rule Violations :2
+
+Processing Rule : Net Antennae (Tolerance=1mm) (All)
+Rule Violations :0
+
+Processing Rule : Board Clearance Constraint (Gap=0mm) (All)
+Rule Violations :0
+
+Processing Rule : Height Constraint (Min=0mm) (Max=50.8mm) (Prefered=12.7mm) (All)
+Rule Violations :0
+
+
+Violations Detected : 64
+Waived Violations : 0
+Time Elapsed        : 00:00:02
