@@ -28,28 +28,68 @@
 //#define USB_VBUS_PIO PA5_PIO
 #define USB_CURRENT_MA 500
 
+
 /* LEDs  */
-#define LED_ERROR_PIO PA20_PIO
-#define LED_STATUS_PIO PA23_PIO
+#define LED_ERROR_PIO PA8_PIO
+#define LED_STATUS_PIO PA6_PIO
 #define LED_ACTIVE 0
 
+
 /* General  */
-#define APPENDAGE_PIO PA1_PIO
-#define SERVO_PWM_PIO PA2_PIO
+#define ANALOG_AD7 PB_3
+#define ANALOG_AD8 PA21_PIO
+#define VBAT_SENSE PA17_PIO
+#define USB_DETECT PB13_PIO
+
+#define BUMPER_SW PA16_PIO
+
+#define REG_RADIO_EN PA9_PIO
+#define REG_ACC_EN PB2_PIO
+
+#define PWMH3 PA7_PIO
+#define PWHM2 PA2_PIO
+
+
 
 /* Button  */
-#define BUTTON_PIO PA16_PIO
+#define BUTTON_PIO PA30_PIO // Sleep Button
+
 
 /* H-bridges   */
-#define MOTOR_LEFT_PWM_PIO PA11_PIO
-#define MOTOR_RIGHT_PWM_PIO PA7_PIO
+#define MOTOR_LEFT_R_PWM_PIO PA0_PIO
+#define MOTOR_LEFT_F_PWM_PIO PB0_PIO
+#define MOTOR_RIGHT_R_PWM_PIO PA1_PIO
+#define MOTOR_RIGHT_F_PWM_PIO PB1_PIO
+
+#define MOTOR_NSLEEP PA28_PIO
+
+
 
 /* Radio  */
-#define RADIO_CS_PIO PA10_PIO
-#define RADIO_CE_PIO PA9_PIO
+#define RADIO_CS_PIO PA11_PIO // Technically NCS
+#define RADIO_CE_PIO PA10_PIO
 #define RADIO_IRQ_PIO PA15_PIO
 
+// #define RADIO_SCK_PIO PA14_PIO
+// #define RADIO_MOSI_PIO PA13_PIO
+// #define RADIO_MISO_PIO PA12_PIO
+
+#define RADIO_FREQ_1 PA20_PIO
+#define RADIO_FREQ_2 PA23_PIO
+#define RADIO_FREQ_3 PA22_PIO
+#define RADIO_FREQ_4 PA19_PIO
+
+
+
+
+/* I2C - I2C0*/
+// #define SCL PA4_PIO
+// #define SDA PA3_PIO
+
+
+
+
 /* LED tape  */
-#define LEDTAPE_PIO PA16_PIO
+#define LEDTAPE_PIO PB4_PIO
 
 #endif /* TARGET_H  */

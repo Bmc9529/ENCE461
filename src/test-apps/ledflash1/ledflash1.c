@@ -15,7 +15,6 @@
 /* Define LED flash rate in Hz.  */
 #define LED_FLASH_RATE 2
 
-
 int
 main (void)
 {
