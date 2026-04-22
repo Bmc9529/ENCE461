@@ -29,31 +29,77 @@
 //#define USB_VBUS_PIO PA5_PIO
 #define USB_CURRENT_MA 500
 
+#define USB_DP PB11_PIO
+#define USB_DN PB10_PIO
+
 /* ADC  */
-#define BATTERY_ADC_CHANNEL ADC_CHANNEL_7
-#define JOYSTICK_X_ADC_CHANNEL ADC_CHANNEL_6
-#define JOYSTICK_Y_ADC_CHANNEL ADC_CHANNEL_5
+#define BATTERY_ADC_CHANNEL ADC_CHANNEL_0
+
+#define AD_2 ADC_CHANNEL_2 
+#define AD_7 ADC_CHANNEL_7 
+
 
 /* IMU  */
-#define IMU_INT_PIO PA0_PIO
+#define GYRO_INT_1 PA31_PIO
+#define GYRO_INT_2 PA28_PIO
+
+#define I2C_SCL_1 PA4_PIO
+#define I2C_SDA_1 PA3_PIO
+
+/* MCU */
+#define SYS_CLK_XIN PB9_PIO
+#define SYS_CLK_XOUT PB8_PIO
+
 
 /* LEDs  */
-#define LED_ERROR_PIO PA20_PIO
-#define LED_STATUS_PIO PA23_PIO
-
-/* General  */
-#define APPENDAGE_PIO PA1_PIO
-#define SERVO_PWM_PIO PA2_PIO
+#define LED_ERROR_R_PIO PA24_PIO
+#define LED_STATUS_G_PIO PA25_PIO
 
 /* Button  */
-#define BUTTON_PIO PA16_PIO
+#define SLEEP PA30_PIO
 
 /* Radio  */
-#define RADIO_CS_PIO PA10_PIO
-#define RADIO_CE_PIO PA9_PIO
-#define RADIO_IRQ_PIO PA15_PIO
+#define NRF_IRQ PA15_PIO
+#define NRF_SCK PA14_PIO
+#define NRF_MOSI PA13_PIO
+#define NRF_MISO PA12_PIO
+#define NRF_NCS PA11_PIO
+#define NRF_CE PA10_PIO
+
+#define FRQ_SEL_1 PA6_PIO
+#define FRQ_SEL_2 PA5_PIO
+#define FRQ_SEL_3 PA27_PIO
+#define FRQ_SEL_4 PA26_PIO
+
+/* BUZZER */
+#define PWM_H_0 PA0_PIO
+
+/* I2C HEADER */
+#define I2C_SDA_2 PB0_PIO
+#define I2C_SCL_2 PB5_PIO
+
+/* USART HEADER */
+#define UART_CLK_1 PA23_PIO
+#define UART_TXD_1 PA22_PIO
+#define UART_RXD_1 PA21_PIO
 
 /* LED tape  */
-#define LEDTAPE_PIO PA16_PIO
+#define RGB_DATA PB4_PIO 
+
+/* REGULATOR ENABLE */
+#define REG_EN_1 PA9_PIO
+#define REG_EN_2 PA29_PIO
+
+/* PWM */
+#define PWM_H_2 PA2_PIO
+#define PWM_H_1 PA1_PIO
+
+
+/* SWD */
+#define SWD_IO PB6_PIO
+#define SWD_CLK PB7_PIO
+
+
+
 
 #endif /* TARGET_H  */
