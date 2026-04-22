@@ -219,6 +219,14 @@ mcu_xtal_mainck_start (void)
     PMC->CKGR_MOR = (PMC->CKGR_MOR & ~CKGR_MOR_MOSCXTBY) |
         CKGR_MOR_KEY (0x37) | CKGR_MOR_MOSCXTEN |
         CKGR_MOR_MOSCXTST (MCU_MAINCK_COUNT) | CKGR_MOR_MOSCSEL;
+
+    /* Wait for switchover to XTAL oscillator */
+    while (! (PMC->PMC_SR & PMC_SR_MOSCSELS))
+        continue;
+
+    /* Wait for main clock frequency to be measured */
+    while (! (PMC->CKGR_MCFR & CKGR_MCFR_MAINFRDY))
+        continue;
 }
 
 
@@ -244,16 +252,6 @@ mcu_fast_rc_mainck_start (void)
 
     /* Select RC oscillator for MAINCK.  */
     PMC->CKGR_MOR = CKGR_MOR_KEY (0x37) | (PMC->CKGR_MOR & ~CKGR_MOR_MOSCSEL);
-}
-
-
-static void
-mcu_fast_rc_mainck_stop (void)
-{
-    /* Disable fast RC oscillator.  Be careful with read-modify-writes
-       to the CKGR_MOR register since reading of the key field does not
-       return zero.  */
-    PMC->CKGR_MOR = CKGR_MOR_KEY (0x37) | (PMC->CKGR_MOR & ~CKGR_MOR_MOSCRCEN);
 }
 
 
@@ -335,6 +333,8 @@ mcu_clock_init (void)
        a multiple of 48 MHz required for the USB clock.  This
        restriction can be relaxed using PLLB for the USB.  The UDP
        driver determines the correct prescale for the USB.
+
+       See datasheet Section 29.14 'Programming sequence' (p. 522).
     */
 
 #if 0
@@ -348,6 +348,18 @@ mcu_clock_init (void)
         mcu_clock_error (11);
 #endif
 
+    /* Select MAINCK for MCK. This should already be selected on hardware
+       reset but is not guaranteed to be selected on software reset
+       if the chip was reset after selecting the PLL as the clock
+       source. */
+    if (mcu_mck_css_get () != PMC_MCKR_CSS_MAIN_CLK)
+    {
+        PMC->PMC_MCKR = (PMC->PMC_MCKR & ~PMC_MCKR_CSS_Msk)
+            | (PMC_MCKR_CSS_MAIN_CLK << PMC_MCKR_CSS_Pos);
+        mcu_mck_ready_wait (1);
+    }
+
+
 #ifdef MCU_12MHZ_RC_OSC
     /* Start fast RC oscillator and select as MAINCK.  */
     mcu_fast_rc_mainck_start ();
@@ -355,22 +367,12 @@ mcu_clock_init (void)
     /* Start XTAL oscillator and select as MAINCK.  */
     mcu_xtal_mainck_start ();
 
-    /* TODO: check if XTAL oscillator fails to start; say if XTAL not
-       connected and switch to RC oscillator instead.  */
-
-    mcu_fast_rc_mainck_stop ();
+    /* Check main clock frequency is non-zero. TODO: should check the
+       value matches the expected frequency. Also if 0, could switch
+       back to fast RC oscillator. See p. 522 of datasheet. */
+    if (CKGR_MCFR_MAINF(PMC->CKGR_MCFR) == 0)
+        mcu_clock_error(0);
 #endif
-
-    /* Set prescaler.  */
-    if (MCU_MCK_PRESCALER_VALUE)
-    {
-        PMC->PMC_MCKR = (PMC->PMC_MCKR & ~PMC_MCKR_PRES_Msk) | (MCU_MCK_PRESCALER_VALUE << 4);
-
-        mcu_mck_ready_wait (2);
-    }
-
-    /* Disable PLLA if it is running and reset fields.  */
-    PMC->CKGR_PLLAR = CKGR_PLLAR_ONE | CKGR_PLLAR_MULA (0);
 
     DELAY_US (1);
 
@@ -382,9 +384,6 @@ mcu_clock_init (void)
         | CKGR_PLLAR_PLLACOUNT (MCU_PLLA_COUNT) | CKGR_PLLAR_ONE;
 
 #ifdef MCU_PLLB_MUL
-    /* Disable PLLB if it is running and reset fields.  */
-    PMC->CKGR_PLLBR = CKGR_PLLBR_MULB (0);
-
     /* Configure and start PLLB.  The PLLB start delay is MCU_PLLB_COUNT
        SLCK cycles.  */
     PMC->CKGR_PLLBR = CKGR_PLLBR_MULB (MCU_PLLB_MUL - 1)
@@ -406,11 +405,21 @@ mcu_clock_init (void)
 
     mcu_flash_wait_states_set (MCU_FLASH_WAIT_STATES);
 
-    /* Switch to PLLA_CLK for MCK.  */
+    /* Set prescaler. Needs to be written before programming CSS
+       with MCKRDY checks in between (see p. 523 in datasheet) */
+    PMC->PMC_MCKR = (PMC->PMC_MCKR & ~PMC_MCKR_PRES_Msk)
+        | (MCU_MCK_PRESCALER_VALUE << PMC_MCKR_PRES_Pos);
+
+    mcu_mck_ready_wait (2);
+
+    /* Switch to PLLA_CLK for MCK.
+       TODO: do we need to change PLLA divisor (PLLADIV2)? */
     PMC->PMC_MCKR = (PMC->PMC_MCKR & ~PMC_MCKR_CSS_Msk)
-        | PMC_MCKR_CSS_PLLA_CLK;
+        | (PMC_MCKR_CSS_PLLA_CLK << PMC_MCKR_CSS_Pos);
+
     mcu_mck_ready_wait (3);
 
+    /* Check the register was written correctly. */
     if (mcu_mck_css_get () != PMC_MCKR_CSS_PLLA_CLK)
         mcu_clock_error (12);
 

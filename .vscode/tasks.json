@@ -5,7 +5,7 @@
             "label": "Build",
             "type": "shell",
             "windows": {
-                "command": "${config:windowsToolchainEnvCmd} && make -j ${config:makeNumJobs}",
+                "command": "${config:windowsToolchainEnvCmd} && make -j",
                 "options": {
                     "shell": {
                         "executable": "cmd.exe",
@@ -13,7 +13,7 @@
                     }
                 }
             },
-            "command": "make -j ${config:makeNumJobs}",
+            "command": "make -j",
             "options": {
                 "cwd": "${fileDirname}",
                 "env": {
@@ -29,7 +29,7 @@
             "label": "Bootflash",
             "type": "shell",
             "windows": {
-                "command": "${config:windowsToolchainEnvCmd} && make -j ${config:makeNumJobs} bootflash",
+                "command": "${config:windowsToolchainEnvCmd} && make -j bootflash",
                 "options": {
                     "shell": {
                         "executable": "cmd.exe",
@@ -37,7 +37,7 @@
                     }
                 }
             },
-            "command": "make -j ${config:makeNumJobs} bootflash",
+            "command": "make -j bootflash",
             "options": {
                 "cwd": "${fileDirname}",
                 "env": {
@@ -74,9 +74,9 @@
         {
             "label": "Program",
             "type": "shell",
-            "command": "make -j ${config:makeNumJobs} program",
+            "command": "make -j program",
             "windows": {
-                "command": "${config:windowsToolchainEnvCmd} && make -j ${config:makeNumJobs} program",
+                "command": "${config:windowsToolchainEnvCmd} && make -j program",
                 "options": {
                     "shell": {
                         "executable": "cmd.exe",
@@ -98,9 +98,9 @@
         {
             "label": "Debug (command line)",
             "type": "shell",
-            "command": "make -j ${config:makeNumJobs} debug",
+            "command": "make -j debug",
             "windows": {
-                "command": "${config:windowsToolchainEnvCmd} && make -j ${config:makeNumJobs} debug",
+                "command": "${config:windowsToolchainEnvCmd} && make -j debug",
                 "options": {
                     "shell": {
                         "executable": "cmd.exe",
