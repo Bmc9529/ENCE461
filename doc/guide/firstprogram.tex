@@ -239,12 +239,15 @@ this command.
 
 \section{Programming}\label{programming}
 
-You can store your program in the flash memory of the SAM4S using:
-\begin{minted}{bash}
-$ make BOARD=[board] program
-\end{minted}
-Or run the \code{Program} task in VS Code via the tasks menu
-(\code{Ctrl+Shift+B}).
+\begin{description}
+  \item[Command line:] from the test app directory, run:
+  \begin{minted}{bash}
+  $ make BOARD=[board] program
+  \end{minted}
+
+  \item[VS Code:] with the test app open in the editor, press
+  \code{Ctrl+Shift+B} and run the \code{Program} task.
+\end{description}
 
 When this finishes, one of your LEDs should flash. If so, congrats! If
 not, see \protect\hyperref[troubleshooting]{troubleshooting}.
