@@ -40,12 +40,9 @@ member needs to clone it. This makes a local copy of your project on
 your computer.
 
 If you are using an ECE computer, it is advised that you clone the
-project to the \code{P:} drive or a removable USB drive. The latter
-will make git operations and compilation 100 times faster than using
-the networked file system; however, we have had some issues on some of
-the lab PCs with getting OpenOCD to work with a flash drive, so if you
-have similar difficulties try copying the project to the \code{P:} or
-\code{C:} drives instead.
+project to your OneDrive instead of the \file{P:} drive (i.e. the `My
+Documents' folder). This will make git operations and compilation
+100 times faster than using the \file{P:} drive.
 
 There are two ways to clone the project. If you are impatient and do not
 mind having to enter a username and password for every git pull and push
@@ -77,61 +74,20 @@ $ git clone https://eng-git.canterbury.ac.nz/groupleader-userid/wacky-racers.git
 The toolchain comprises the compiler, linker, debugger, C-libraries,
 and OpenOCD.
 
-The toolchain is installed on computers in the ESL and CAE. It should
-run under both Linux and Windows.  If there is a problem ask the
-technical staff.
-
 The toolchain can be downloaded for Windows, Linux, and macOS from
 \url{https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads}. For
 Linux and macOS, however, it is better to install the toolchain using your
 system's package manager: see the instructions in the following subsections.
 
+The remainder of this section provides instructions for installing the
+toolchain on your personal computer. If you are using the computers in
+the ESL and CAE, then the toolchain is already installed on both Windows
+and Linux.  If there is a problem ask the technical staff.
 
-\subsection{Toolchain for Linux}
+\textbf{Note:} if using the ECE machines, I recommend using Windows and
+cloning your project to OneDrive, as unfortunately the filesystem on the
+Linux installations on the lab machines is very slow.
 
-First, if using Ubuntu or Mint, ensure the latest versions are
-downloaded:
-%
-\begin{minted}{bash}
-$ sudo apt update && sudo apt upgrade
-\end{minted}
-
-Then, install the compiler:
-%
-\begin{minted}{bash}
-$ sudo apt install gcc-arm-none-eabi
-\end{minted}
-
-Install the C and C++ libraries:
-%
-\begin{minted}{bash}
-$ sudo apt install libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib
-\end{minted}
-
-Install the debugger, GDB:
-%
-\begin{minted}{bash}
-$ sudo apt install gdb-multiarch
-\end{minted}
-
-Install OpenOCD:
-%
-\begin{minted}{bash}
-$ sudo apt install openocd
-\end{minted}
-
-\subsection{Toolchain for macOS}
-
-For macOS machines that have \href{https://brew.sh}{homebrew}
-installed, you can use the following command:
-
-\begin{minted}{bash}
-$ brew install openocd git
-$ brew install --cask gcc-arm-embedded
-\end{minted}
-
-(On older versions of homebrew, the second command is
-\verb|brew cask install gcc-arm-embedded|.)
 
 \subsection{Toolchain for Windows}
 
@@ -205,6 +161,53 @@ download and install the \emph{32-bit} version of
 
 Finally, install the ST-Link driver as described previously.
 
+\subsection{Toolchain for Linux}
+
+First, if using Ubuntu or Mint, ensure the latest versions are
+downloaded:
+%
+\begin{minted}{bash}
+$ sudo apt update && sudo apt upgrade
+\end{minted}
+
+Then, install the compiler:
+%
+\begin{minted}{bash}
+$ sudo apt install gcc-arm-none-eabi
+\end{minted}
+
+Install the C and C++ libraries:
+%
+\begin{minted}{bash}
+$ sudo apt install libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib
+\end{minted}
+
+Install the debugger, GDB:
+%
+\begin{minted}{bash}
+$ sudo apt install gdb-multiarch
+\end{minted}
+
+Install OpenOCD:
+%
+\begin{minted}{bash}
+$ sudo apt install openocd
+\end{minted}
+
+\subsection{Toolchain for macOS}
+
+For macOS machines that have \href{https://brew.sh}{homebrew}
+installed, you can use the following command:
+
+\begin{minted}{bash}
+$ brew install openocd git
+$ brew install --cask gcc-arm-embedded
+\end{minted}
+
+(On older versions of homebrew, the second command is
+\verb|brew cask install gcc-arm-embedded|.)
+
+
 \section{Visual Studio Code}
 \label{vs-code}
 
@@ -245,7 +248,9 @@ either \code{hat} or \code{racer} (\reffig{vscode-config}).
 
 The various \code{make} commands for building, flashing, and debugging
 can be run from the VS Code UI via the build menu (\code{Ctrl+Shift+B}).
-For example, to build and upload a program to your board:
+Refer to the `First program' section (Section~\ref{first-program}) to
+work out the correct sequence of commands. For example, to build and
+upload a program to your board:
 \begin{enumerate}
   \item First ensure that you have set the correct build configuration
   (\code{hat} or \code{racer}, see above).
@@ -274,34 +279,6 @@ Note that the \code{Debug} build task runs the command line debugger. If
 you want to use a more modern debugging interface, open the source file
 that you want to debug in the editor and press \code{F5} to launch a
 debug session.
-
-You may find that VS Code shows red squiggles underneath some macro names and
-include statements (\reffig{intellisense-error-screenshot}) saying that the file
-cannot be found or that the macro is undefined. This is typically \emph{not} an
-actual compilation error, rather a side-effect of the way the project is
-configured in VS Code (unfortunately there isn't a good way to get the code
-analyser working with the current project structure). As long as your code
-compiles without errors when built via the build menu, then you can safely
-ignore these. If you want to disable the squiggles, add the following to your
-\code{.vscode/settings.json} file:
-\begin{minted}{diff}
-     "makeNumJobs": "2",
-     "files.associations": {
-         "*.h": "c"
--    }
-+    },
-+    "C_Cpp.errorSquiggles": "disabled",
-+    "clangd.enable": false,
-+    "makefile.configureOnOpen": false
- }
-\end{minted}
-
-\begin{figure}[htb]
-\centering
-\includegraphics{figs/intellisense-error.png}
-\caption{Example of false errors reported by VS Code's code analyser.}
-\label{fig:intellisense-error-screenshot}
-\end{figure}
 
 On Windows, the provided VS Code configuration assumes the toolchain is
 located at \file{C:\textbackslash{}ence461}; this can be configured by

@@ -182,7 +182,7 @@ example:
 %
 \begin{minted}{bash}
 $ cd src/test-apps/ledflash1
-$ BOARD=racer make
+$ make BOARD=racer
 \end{minted}
 
 If all goes well, you should see at the end:
@@ -204,6 +204,7 @@ and then just use:
 \begin{minted}{bash}
 $ make
 \end{minted}
+(If using Windows Command Prompt, replace \code{export} with \code{set}.)
 
 As always, you can also run this command from VS Code: with
 \code{ledflash1.c} open in the editor, press
@@ -259,7 +260,7 @@ A board description can be selected with the \code{BOARD} environment
 variable.  This can be defined for each command, for example,
 %
 \begin{minted}{bash}
-$ BOARD=racer make program
+$ make BOARD=racer program
 \end{minted}
 
 
