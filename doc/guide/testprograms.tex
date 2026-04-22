@@ -47,13 +47,8 @@ This can be achieved by redirecting stdio using the \wikiref{USB
 
 \inputminted{C}{../../src/test-apps/usb_serial_test1/usb_serial_test1.c}
 
-To get this program to work you need to compile it and program the
-SAM4S using:
-%
-\begin{minted}{bash}
-$ cd wacky-racers/src/test-apps/usb_serial_test1
-$ make program
-\end{minted}
+To get this program to work you need to compile it and program the SAM4S (see
+Section~\ref{programming}~\protect\hyperref[programming]{Programming}).
 
 You then need to connect your computer to the USB connector on your PCB.
 If you are running Linux, run:
@@ -80,11 +75,11 @@ You can now run a \wikiref{Serial_terminal_applications}{serial
 $ gtkterm -p /dev/ttyACM0
 \end{minted}
 
-On the Windows machines in the ESL you can use Tera Term. On opening the
-application, select the correct \code{COM} port from the \code{Serial}
-dropdown. If there are multiple \code{COM} ports listed and you can't
-tell which one belongs to the USB serial device, unplug the USB and
-observe which \code{COM} port number is added to the dropdown menu when
+On the Windows machines in the ESL you can use Tera Term or the VS Code Serial
+Monitor extension. On opening the application, select the correct \code{COM}
+port from the \code{Serial} dropdown. If there are multiple \code{COM} ports
+listed and you can't tell which one belongs to the USB serial device, unplug the
+USB and observe which \code{COM} port number is added to the dropdown menu when
 you reinsert it.
 
 All going well, this will repeatedly print `Hello world'.
@@ -108,11 +103,16 @@ development machine, you need to enable local echo and use newlines as
 line endings in your serial terminal program. This is configured on
 the aforementioned terminal programs as follows.
 \begin{description}
-  \item[Tera Term] Open the \verb|Setup > Terminal...|
+  \item[Tera Term (Windows)] Open the \verb|Setup > Terminal...|
   menu, check \verb|Local echo|, and set the \verb|New-line| setting
   to \verb|LF| for transmit and receive. See \reffig{tera-term-setup}.
 
-  \item[gtkterm] In the \verb|Configuration| dropdown menu, make sure
+  \item[VS Code Serial Monitor (all OSes)] Install the Microsoft \textit{Serial
+  Monitor} extension, ensure the \code{Line Ending} dropdown is set to \code{LF}
+  and click \code{Start Monitoring}. You can send data to the device by entering
+  it in the text box at the bottom and clicking the \code{Send Ctrl-C} button.
+
+  \item[gtkterm (Linux)] In the \verb|Configuration| dropdown menu, make sure
   \verb|Local echo| and \verb|CR LF auto| are checked.
 \end{description}
 
