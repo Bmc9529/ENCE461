@@ -9,12 +9,13 @@
 #include "delay.h"
 #include "panic.h"
 
-#define PWM1_PIO PA1_PIO
-#define PWM2_PIO PA2_PIO
+#define PWM1_PIO MOTOR_LEFT_F_PWM_PIO
+#define PWM2_PIO MOTOR_RIGHT_F_PWM_PIO
 
 // If you are using PWM to drive a motor you will need
 // to choose a lower frequency!
-#define PWM_FREQ_HZ 100e3
+//50khz max?
+#define PWM_FREQ_HZ 10e3
 
 static const pwm_cfg_t pwm1_cfg =
 {
