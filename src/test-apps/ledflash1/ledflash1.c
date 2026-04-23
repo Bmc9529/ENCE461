@@ -22,7 +22,7 @@ main (void)
 
     /* Configure STATUS LED PIO as output and set high.  The LED should
        turn on if wired active-high.  */
-    pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_HIGH);
+    pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_LOW);
 
     pacer_init (PACER_RATE);
 
