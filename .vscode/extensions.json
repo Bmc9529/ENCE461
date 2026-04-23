@@ -1,7 +1,8 @@
 {
     "recommendations": [
         "ms-vscode.cpptools",
-        "webfreak.debug",
-        "rioj7.command-variable"
+        "ms-vscode.vscode-serial-monitor",
+        "rioj7.command-variable",
+        "webfreak.debug"
     ]
 }
