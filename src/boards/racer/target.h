@@ -33,7 +33,7 @@
 // PIO_OUTPUT_LOW is on for the LEDs, High is off.
 #define LED_ERROR_PIO PA8_PIO
 #define LED_STATUS_PIO PA6_PIO
-#define LED_ACTIVE 0
+#define LED_ACTIVE 0 // Since we are active low
 
 
 /* General  */

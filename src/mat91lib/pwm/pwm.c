@@ -77,11 +77,17 @@ static const pinmap_t pwm_pins[] =
 
 
 
-/** Shutdown clock to PWM peripheral.  */
+/** Shutdown clock to PWM peripheral. 
+ * Disable all PWM peripheral clock. It doesnt turn off the perihperal, so 
+    if it was high before, it will stay high, so call pwm_channels_stop.
+ * 
+ */
 void
 pwm_shutdown (void)
 {
-    /* Disable PWM peripheral clock.  */
+    /* Disable all PWM peripheral clock. It doesnt turn off the perihperal, so 
+    if it was high before, it will stay high, so call pwm_channels_stop.
+    */
     mcu_pmc_disable (ID_PWM);
 }
 
