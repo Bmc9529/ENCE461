@@ -79,7 +79,7 @@ static const pinmap_t pwm_pins[] =
 
 /** Shutdown clock to PWM peripheral. 
  * Disable all PWM peripheral clock. It doesnt turn off the perihperal, so 
-    if it was high before, it will stay high, so call pwm_channels_stop.
+ * if it was high before, it will stay high, so call pwm_channels_stop.
  * 
  */
 void
@@ -107,6 +107,7 @@ pwm_prescale_set (pwm_t pwm, uint8_t prescale)
 pwm_period_t
 pwm_period_set (pwm_t pwm, pwm_period_t period)
 {
+    
     pwm_channel_mask_t mask;
     uint8_t prescale;
 
@@ -299,7 +300,7 @@ pwm_init (const pwm_cfg_t *cfg)
     pwm_period_t duty;
 
     /* Find PWM channel matching selected PIO.  */
-    pin = 0;
+    pin = 0; // Points to 0 so we can check if it was set in the loop below
     for (i = 0; i < PWM_PINS_NUM; i++)
     {
         pin = &pwm_pins[i];
@@ -330,11 +331,11 @@ pwm_init (const pwm_cfg_t *cfg)
        and CLKB. */
 
     period = cfg->period;
-    if (cfg->frequency)
+    if (cfg->frequency) // frequency overrides period
         period = PWM_PERIOD_DIVISOR (cfg->frequency);
 
     duty = cfg->duty;
-    if (cfg->duty_ppt)
+    if (cfg->duty_ppt) // duty_ppt overrides duty
         duty = period * cfg->duty_ppt / 1000;
 
     pwm_config (pwm, period, duty, cfg->align, cfg->polarity);
