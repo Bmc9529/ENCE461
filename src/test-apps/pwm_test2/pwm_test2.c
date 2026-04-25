@@ -9,8 +9,6 @@
 #include "delay.h"
 #include "panic.h"
 
-#define PWM2_PIO MOTOR_RIGHT_F_PWM_PIO
-
 // If you are using PWM to drive a motor you will need
 // to choose a lower frequency!
 //50khz max?
@@ -26,6 +24,7 @@ static const pwm_cfg_t pwm_left_forward_cfg =
     .stop_state = PIO_OUTPUT_LOW // Not for low pwm or 0 duty, purely for when you pwm_channel_stop 
 };
 
+
 static const pwm_cfg_t pwm_left_reverse_cfg =
 {
     .pio = MOTOR_LEFT_R_PWM_PIO,
@@ -36,15 +35,15 @@ static const pwm_cfg_t pwm_left_reverse_cfg =
     .stop_state = PIO_OUTPUT_LOW // Not for low pwm or 0 duty, purely for when you pwm_channel_stop 
 };
 
-static const pwm_cfg_t pwm_right =
-{
-    .pio = PWM2_PIO,
-    .period = PWM_PERIOD_DIVISOR (PWM_FREQ_HZ),
-    .duty = PWM_DUTY_DIVISOR (PWM_FREQ_HZ, 50),
-    .align = PWM_ALIGN_LEFT,
-    .polarity = PWM_POLARITY_HIGH,
-    .stop_state = PIO_OUTPUT_LOW
-};
+// static const pwm_cfg_t pwm_right_cfg =
+// {
+//     .pio = MOTOR_RIGHT_F_PWM_PIO,
+//     .period = PWM_PERIOD_DIVISOR (PWM_FREQ_HZ),
+//     .duty = PWM_DUTY_DIVISOR (PWM_FREQ_HZ, 50),
+//     .align = PWM_ALIGN_LEFT,
+//     .polarity = PWM_POLARITY_HIGH,
+//     .stop_state = PIO_OUTPUT_LOW
+// };
 
 
 static pwm_t
@@ -79,7 +78,7 @@ int
 main (void)
 {
     pwm_t pwm_left;
-    pwm_t pwm_right;
+    // pwm_t pwm_right;
     bool reverse = false;
 
 
@@ -90,11 +89,12 @@ main (void)
     if (! pwm_left)
         panic (LED_ERROR_PIO, 1);
 
-    pwm_right = pwm_init (&pwm_right);
-    if (! pwm_right)
-        panic (LED_ERROR_PIO, 2);
+    // pwm_right = pwm_init (&pwm_right_cfg);
+    // if (! pwm_right)
+    //     panic (LED_ERROR_PIO, 2);
 
-    pwm_channels_start (pwm_channel_mask (pwm_left) | pwm_channel_mask (pwm_right)); // You have to use channel mask for one channel
+    // pwm_channels_start (pwm_channel_mask (pwm_left) | pwm_channel_mask (pwm_right)); // You have to use channel mask for one channel
+    pwm_channels_start (pwm_channel_mask (pwm_left));
 
     while (1)
     {
