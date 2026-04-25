@@ -36,7 +36,7 @@ static const pwm_cfg_t pwm_left_reverse_cfg =
     .stop_state = PIO_OUTPUT_LOW // Not for low pwm or 0 duty, purely for when you pwm_channel_stop 
 };
 
-static const pwm_cfg_t pwm2_cfg =
+static const pwm_cfg_t pwm_right =
 {
     .pio = PWM2_PIO,
     .period = PWM_PERIOD_DIVISOR (PWM_FREQ_HZ),
@@ -79,8 +79,8 @@ int
 main (void)
 {
     pwm_t pwm_left;
-    pwm_t pwm2;
-    bool reverse = 0;
+    pwm_t pwm_right;
+    bool reverse = false;
 
 
     pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_HIGH);
@@ -90,11 +90,11 @@ main (void)
     if (! pwm_left)
         panic (LED_ERROR_PIO, 1);
 
-    pwm2 = pwm_init (&pwm2_cfg);
-    if (! pwm2)
+    pwm_right = pwm_init (&pwm_right);
+    if (! pwm_right)
         panic (LED_ERROR_PIO, 2);
 
-    pwm_channels_start (pwm_channel_mask (pwm_left) | pwm_channel_mask (pwm2)); // You have to use channel mask for one channel
+    pwm_channels_start (pwm_channel_mask (pwm_left) | pwm_channel_mask (pwm_right)); // You have to use channel mask for one channel
 
     while (1)
     {
