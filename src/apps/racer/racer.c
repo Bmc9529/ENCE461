@@ -11,6 +11,7 @@
 #include "pwm.h"
 #include "panic.h"
 
+#include "gpio_control.h"
 
 #define PACER_RATE 1000
 #define LED_FLASH_RATE 1
@@ -76,7 +77,7 @@ static void process_command (void) {
     side = toupper ((unsigned char) side);
     dir = toupper ((unsigned char) dir);
 
-    if (duty > 100 || duty < 0) {
+    if (duty > 100) { // Since duty is usigned it cant be < 0, so only check upper bound
         printf ("Duty cycle must be between 0 and 100\n");
         prompt_command ();
         return;
@@ -147,44 +148,49 @@ static pwm_t left_motor_pwm_select (pwm_t pwm_left, bool reverse) {
 
 
 int main (void) {
-    bool reverse = false;
+    // bool reverse = false;
 
-    int flash_ticks = 0;
-    int i;
+    // int flash_ticks = 0;
+    // int i;
 
-    pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_LOW);
-    pio_output_set (LED_STATUS_PIO, LED_ACTIVE);
+    // pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_LOW);
+    // pio_output_set (LED_STATUS_PIO, LED_ACTIVE);
 
-    pio_config_set (LED_ERROR_PIO, PIO_OUTPUT_LOW);
-    pio_output_set (LED_ERROR_PIO, ! LED_ACTIVE);
+    // pio_config_set (LED_ERROR_PIO, PIO_OUTPUT_LOW);
+    // pio_output_set (LED_ERROR_PIO, ! LED_ACTIVE);
 
-    pwm_left = pwm_init (&pwm_left_forward_cfg);
-    if (! pwm_left)
-        panic (LED_ERROR_PIO, 1);
+    // pwm_left = pwm_init (&pwm_left_forward_cfg);
+    // if (! pwm_left)
+    //     panic (LED_ERROR_PIO, 1);
 
-    pwm_right = pwm_init (&pwm_right_cfg);
-    if (! pwm_right)
-        panic (LED_ERROR_PIO, 2);
+    // pwm_right = pwm_init (&pwm_right_cfg);
+    // if (! pwm_right)
+    //     panic (LED_ERROR_PIO, 2);
 
-    pwm_channels_start (pwm_channel_mask (pwm_left) | pwm_channel_mask (pwm_right)); // You have to use channel mask for one channel
+    // pwm_channels_start (pwm_channel_mask (pwm_left) | pwm_channel_mask (pwm_right)); // You have to use channel mask for one channel
 
-    // Redirect stdio to USB serial
-    usb_serial_stdio_init ();
+    // // Redirect stdio to USB serial
+    // usb_serial_stdio_init ();
 
-    prompt_command ();
+    // prompt_command ();
 
-    pacer_init (PACER_RATE);
+    // pacer_init (PACER_RATE);
+    led_init();
 
     while (1) {
-        pacer_wait ();
+        set_green_led(true);
+        delay_ms(1000);
+        set_green_led(false);
+        delay_ms(3000);
+        // pacer_wait ();
 
-        flash_ticks++;
-        if (flash_ticks >= PACER_RATE / (LED_FLASH_RATE * 2)) {
-            flash_ticks = 0;
+        // flash_ticks++;
+        // if (flash_ticks >= PACER_RATE / (LED_FLASH_RATE * 2)) {
+        //     flash_ticks = 0;
 
-            pio_output_toggle (LED_STATUS_PIO);
+        //     pio_output_toggle (LED_STATUS_PIO);
 
-            process_command ();
-        }
+        //     process_command ();
+        // }
     }
 }
