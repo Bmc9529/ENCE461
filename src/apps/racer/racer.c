@@ -175,13 +175,11 @@ int main (void) {
     // prompt_command ();
 
     // pacer_init (PACER_RATE);
-    led_init();
+    ugc_led_init();
 
     while (1) {
-        set_green_led(true);
+        ugc_toggle_green_led();
         delay_ms(1000);
-        set_green_led(false);
-        delay_ms(3000);
         // pacer_wait ();
 
         // flash_ticks++;

@@ -9,6 +9,8 @@
 
 #include <stdint.h>
 
+#include "gpio_control.h" // Remember to add the UTILITIES = gpio_control line to the Makefile
+
 /* Define PACER rate in Hz.  The minimum is 6 Hz for a 96 MHz CPU clock.  */
 #define PACER_RATE 200
 
@@ -22,9 +24,10 @@ main (void)
 
     /* Configure STATUS LED PIO as output and set high.  The LED should
        turn on if wired active-high.  */
-    pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_LOW);
+    // pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_LOW);
 
     pacer_init (PACER_RATE);
+    ugc_led_init();
 
     while (1)
     {
@@ -38,7 +41,7 @@ main (void)
             ticks = 0;
 
             /* Toggle LED.  */
-            pio_output_toggle (LED_STATUS_PIO);
+            ugc_toggle_green_led();
         }
     }
 }
