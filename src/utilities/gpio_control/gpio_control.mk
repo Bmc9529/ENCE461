@@ -1,0 +1,6 @@
+GPIO_CONTROL_DIR = $(UTILITIES_DIR)/gpio_control
+
+VPATH += $(GPIO_CONTROL_DIR)
+INCLUDES += -I$(GPIO_CONTROL_DIR)
+
+SRC += gpio_control.c

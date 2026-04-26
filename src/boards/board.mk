@@ -17,5 +17,15 @@ ifndef BOARD
 $(error BOARD not defined.  This needs to be explicitly set in the Makefile or defined as an environment variable.  For example, BOARD=motor make.  The value needs to be defined as one of the sub-directories in the boards directory.  In these directories are a file (target.h) for defining the crystal frequency, PLL parameters, and PIO pins, and (board.mk) for defining the MCU type and compilation options)
 endif
 
+
 include ../../boards/$(BOARD)/board.mk
+
+ifndef UTILITIES_DIR
+UTILITIES_DIR = $(MMCULIB_DIR)/../utilities
+endif
+
+ifneq ($(strip $(UTILITIES)),)
+include $(UTILITIES_DIR)/utilities.mk
+endif
+
 include $(MMCULIB_DIR)/mmculib.mk

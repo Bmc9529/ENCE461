@@ -1,0 +1,6 @@
+MOTOR_LAYER_DIR = $(UTILITIES_DIR)/motor_layer
+
+VPATH += $(MOTOR_LAYER_DIR)
+INCLUDES += -I$(MOTOR_LAYER_DIR)
+
+SRC += motor_layer.c
