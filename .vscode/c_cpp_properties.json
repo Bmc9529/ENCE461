@@ -3,7 +3,7 @@
         {
             "name": "hat",
             "intelliSenseMode": "gcc-arm",
-            "compilerPath": "",
+            "compilerPath": "C:/ence461/tool-chain/gcc-arm-none-eabi-9-2019-q4/bin/arm-none-eabi-gcc.exe",
             "defines": [
                 "BOARD=hat",
                 "MCU=SAM4S8B",
@@ -14,13 +14,14 @@
                 "${workspaceFolder}/src/boards/hat",
                 "${workspaceFolder}/src/mat91lib/sam4s/**",
                 "${workspaceFolder}/src/mat91lib/**",
-                "${workspaceFolder}/src/mmculib/**"
+                "${workspaceFolder}/src/mmculib/**",
+                "${workspaceFolder}/src/utilities/**"
             ]
         },
         {
             "name": "racer",
             "intelliSenseMode": "gcc-arm",
-            "compilerPath": "",
+            "compilerPath": "C:/ence461/tool-chain/gcc-arm-none-eabi-9-2019-q4/bin/arm-none-eabi-gcc.exe",
             "defines": [
                 "BOARD=racer",
                 "MCU=SAM4S8B",
@@ -31,7 +32,8 @@
                 "${workspaceFolder}/src/boards/racer",
                 "${workspaceFolder}/src/mat91lib/sam4s/**",
                 "${workspaceFolder}/src/mat91lib/**",
-                "${workspaceFolder}/src/mmculib/**"
+                "${workspaceFolder}/src/mmculib/**",
+                "${workspaceFolder}/src/utilities/**"
             ]
         }
     ],
