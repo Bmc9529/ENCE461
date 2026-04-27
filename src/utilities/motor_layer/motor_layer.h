@@ -20,7 +20,7 @@ void uml_motors_stop(void);
 void uml_set_motor(bool left, bool forward, unsigned duty_percent);
 
 /* Stops the PWM signals and sends sleep command to motor driver IC */
-void uml_motors_sleep(void);
+void uml_motors_sleep(bool sleep);
 
 
 #endif /* MOTOR_LAYER_H  */

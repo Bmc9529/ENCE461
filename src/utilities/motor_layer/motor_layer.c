@@ -69,6 +69,10 @@ void uml_motors_init(void) {
     pwm_right = pwm_init (&pwm_right_forward_cfg);
     if (! pwm_right)
         panic (LED_ERROR_PIO, 2);
+
+    pio_config_set(MOTOR_LEFT_R_PWM_PIO, PIO_OUTPUT_LOW);
+    pio_config_set(MOTOR_RIGHT_R_PWM_PIO, PIO_OUTPUT_LOW);
+    pio_config_set(MOTOR_NSLEEP, PIO_OUTPUT_HIGH); // Send wake command to motor driver IC
 }
 
 void uml_motors_start(void) {
@@ -88,6 +92,9 @@ void uml_motors_stop(void) {
 void uml_set_motor(bool left, bool forward, unsigned duty_percent) {
     const pwm_cfg_t *cfg;
 
+    duty_percent = duty_percent > 100 ? 100 : duty_percent; // Cap duty cycle at 100%
+    duty_percent *= 10; // Scale duty cycle to 0-1000 for duty_ppt
+    
     if (left) {
         if (forward != left_forward) {
             /* Stop PWM first so old pin goes to stop_state before rebind.  */
@@ -103,7 +110,7 @@ void uml_set_motor(bool left, bool forward, unsigned duty_percent) {
 
             pwm_left = pwm_init (cfg);
             if (! pwm_left)
-                panic (LED_ERROR_PIO, 10 + reverse);
+                panic (LED_ERROR_PIO, 10 + forward);
 
             pwm_duty_ppt_set(pwm_left, duty_percent);
             pwm_start (pwm_left);
@@ -129,7 +136,7 @@ void uml_set_motor(bool left, bool forward, unsigned duty_percent) {
 
             pwm_right = pwm_init (cfg);
             if (! pwm_right)
-                panic (LED_ERROR_PIO, 10 + reverse);
+                panic (LED_ERROR_PIO, 10 + forward);
 
             pwm_duty_ppt_set(pwm_right, duty_percent);
             pwm_start (pwm_right);
