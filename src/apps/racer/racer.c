@@ -17,13 +17,17 @@
 #define PACER_RATE 1000
 #define LED_FLASH_RATE 1
 
-// If you are using PWM to drive a motor you will need
-// to choose a lower frequency!
-#define PWM_FREQ_HZ 10e3  //50khz max?
+/* Things to asked
+- Compilier path .vscode
+- Makefiles, how to use them if my utilities is good
+- dynamic pwm pin swapping
+- Duty cycle not changing with re init
+- Ask about fflush
+*/
 
 
 static void prompt_command (void) {
-    printf ("Enter SDXXX eg LF82> ");
+    printf ("\r\nEnter SDXXX eg LF82> ");
     fflush (stdout);
 }
 
@@ -71,9 +75,11 @@ static void process_command (void) {
     case 'R':
         switch (dir) {
         case 'F':
+            uml_set_motor(false, true, duty);
             // Right motor forward: drive right forward output and apply duty to right PWM.
             break;
         case 'R':
+            uml_set_motor(false, false, duty);
             // Right motor reverse: drive right reverse output and apply duty to right PWM.
             break;
         default:

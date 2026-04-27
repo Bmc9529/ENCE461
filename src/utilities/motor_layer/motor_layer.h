@@ -8,6 +8,8 @@
 #ifndef MOTOR_LAYER_H
 #define MOTOR_LAYER_H
 
+#include <stdbool.h>
+
 /* a call to start the motors will still be needed */
 void uml_motors_init(void);
 

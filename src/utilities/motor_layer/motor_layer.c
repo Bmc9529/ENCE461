@@ -6,19 +6,16 @@
         *   initials (e.g. ugc for utilities gpio control) followed by the function name. 
 */
 
+#include "motor_layer.h"
 #include "pwm.h"
 #include "pio.h"
-#include "motor_layer.h"
-
-
 #include "delay.h"
-#include "panic.h"
 
+#include "panic.h"
 
 // If you are using PWM to drive a motor you will need
 // to choose a lower frequency!
 #define PWM_FREQ_HZ 10e3  //50khz max?
-
 
 static const pwm_cfg_t pwm_left_forward_cfg = {
     .pio = MOTOR_LEFT_F_PWM_PIO,
@@ -48,7 +45,7 @@ static const pwm_cfg_t pwm_right_forward_cfg = {
 };
 
 static const pwm_cfg_t pwm_right_reverse_cfg = {
-    .pio = MOTOR_RIGHT_F_PWM_PIO,
+    .pio = MOTOR_RIGHT_R_PWM_PIO,
     .period = PWM_PERIOD_DIVISOR (PWM_FREQ_HZ),
     .duty = PWM_DUTY_DIVISOR (PWM_FREQ_HZ, 0),
     .align = PWM_ALIGN_LEFT,
