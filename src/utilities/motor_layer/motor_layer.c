@@ -1,0 +1,157 @@
+/** @file   gpio_control.h
+    @author Ben McKeown
+    @date   26/4/2026
+    @brief  abstracts basic motor pwm control.
+        *   Function names follow u for utilities followed by the module 
+        *   initials (e.g. ugc for utilities gpio control) followed by the function name. 
+*/
+
+#include "pwm.h"
+#include "pio.h"
+#include "motor_layer.h"
+
+
+#include "delay.h"
+#include "panic.h"
+
+
+// If you are using PWM to drive a motor you will need
+// to choose a lower frequency!
+#define PWM_FREQ_HZ 10e3  //50khz max?
+
+
+static const pwm_cfg_t pwm_left_forward_cfg = {
+    .pio = MOTOR_LEFT_F_PWM_PIO,
+    .period = PWM_PERIOD_DIVISOR (PWM_FREQ_HZ),
+    .duty = PWM_DUTY_DIVISOR (PWM_FREQ_HZ, 0),
+    .align = PWM_ALIGN_LEFT, // PWM_ALIGN_CENTRE halves the frequency
+    .polarity = PWM_POLARITY_HIGH,
+    .stop_state = PIO_OUTPUT_LOW // Not for low pwm or 0 duty, purely for when you pwm_channel_stop 
+};
+
+static const pwm_cfg_t pwm_left_reverse_cfg = {
+    .pio = MOTOR_LEFT_R_PWM_PIO,
+    .period = PWM_PERIOD_DIVISOR (PWM_FREQ_HZ),
+    .duty = PWM_DUTY_DIVISOR (PWM_FREQ_HZ, 0),
+    .align = PWM_ALIGN_LEFT, // PWM_ALIGN_CENTRE halves the frequency
+    .polarity = PWM_POLARITY_HIGH,
+    .stop_state = PIO_OUTPUT_LOW 
+};
+
+static const pwm_cfg_t pwm_right_forward_cfg = {
+    .pio = MOTOR_RIGHT_F_PWM_PIO,
+    .period = PWM_PERIOD_DIVISOR (PWM_FREQ_HZ),
+    .duty = PWM_DUTY_DIVISOR (PWM_FREQ_HZ, 0),
+    .align = PWM_ALIGN_LEFT,
+    .polarity = PWM_POLARITY_HIGH,
+    .stop_state = PIO_OUTPUT_LOW
+};
+
+static const pwm_cfg_t pwm_right_reverse_cfg = {
+    .pio = MOTOR_RIGHT_F_PWM_PIO,
+    .period = PWM_PERIOD_DIVISOR (PWM_FREQ_HZ),
+    .duty = PWM_DUTY_DIVISOR (PWM_FREQ_HZ, 0),
+    .align = PWM_ALIGN_LEFT,
+    .polarity = PWM_POLARITY_HIGH,
+    .stop_state = PIO_OUTPUT_LOW
+};
+
+static pwm_t pwm_left, pwm_right = {0}; // Initialise to null so we can check if they have been init.
+bool left_forward, right_forward = true; // Keep track of the direction so we can rebind to the correct pwm_cfg when changing duty cycle.
+
+
+/* a call to start the motors will still be needed */
+void uml_motors_init(void) {
+    pwm_left = pwm_init (&pwm_left_forward_cfg);
+    if (! pwm_left)
+        panic (LED_ERROR_PIO, 1);
+
+    pwm_right = pwm_init (&pwm_right_forward_cfg);
+    if (! pwm_right)
+        panic (LED_ERROR_PIO, 2);
+}
+
+void uml_motors_start(void) {
+    // You still have to use channel mask for one channel, otherwise pwm_start()
+    pwm_channels_start (pwm_channel_mask (pwm_left) | pwm_channel_mask (pwm_right)); 
+}
+
+/* Disengages the PWM pins and forces them low*/
+void uml_motors_stop(void) {
+    // Sets duty to 0 before stopping so that on start the motors dont continue.
+    pwm_duty_ppt_set(pwm_left, 0);
+    pwm_duty_ppt_set(pwm_right, 0);
+    pwm_channels_stop (pwm_channel_mask (pwm_left) | pwm_channel_mask (pwm_right)); 
+}
+
+/* Sets the left and right motor to forward or reverse and sets the duty cycle 0-100 */
+void uml_set_motor(bool left, bool forward, unsigned duty_percent) {
+    const pwm_cfg_t *cfg;
+
+    if (left) {
+        if (forward != left_forward) {
+            /* Stop PWM first so old pin goes to stop_state before rebind.  */
+            pwm_stop (pwm_left);
+
+            if (forward) {
+                pio_config_set (MOTOR_LEFT_R_PWM_PIO, PIO_OUTPUT_LOW);
+                cfg = &pwm_left_forward_cfg;
+            } else {
+                pio_config_set (MOTOR_LEFT_F_PWM_PIO, PIO_OUTPUT_LOW);
+                cfg = &pwm_left_reverse_cfg;
+            }
+
+            pwm_left = pwm_init (cfg);
+            if (! pwm_left)
+                panic (LED_ERROR_PIO, 10 + reverse);
+
+            pwm_duty_ppt_set(pwm_left, duty_percent);
+            pwm_start (pwm_left);
+
+            left_forward = forward;
+        } else {
+            pwm_duty_ppt_set(pwm_left, duty_percent);
+        }
+
+    } else {
+
+        if (forward != right_forward) {
+            /* Stop PWM first so old pin goes to stop_state before rebind.  */
+            pwm_stop (pwm_right);
+
+            if (forward) {
+                pio_config_set (MOTOR_RIGHT_R_PWM_PIO, PIO_OUTPUT_LOW);
+                cfg = &pwm_right_forward_cfg;
+            } else {
+                pio_config_set (MOTOR_RIGHT_F_PWM_PIO, PIO_OUTPUT_LOW);
+                cfg = &pwm_right_reverse_cfg;
+            }
+
+            pwm_right = pwm_init (cfg);
+            if (! pwm_right)
+                panic (LED_ERROR_PIO, 10 + reverse);
+
+            pwm_duty_ppt_set(pwm_right, duty_percent);
+            pwm_start (pwm_right);
+
+            right_forward = forward;
+        } else {
+            pwm_duty_ppt_set(pwm_right, duty_percent);
+        }
+    }
+}
+
+
+
+/* Stops the PWM signals and sends sleep command to motor driver IC */
+void uml_motors_sleep(bool sleep) {
+    if (sleep) {
+        uml_motors_stop();
+        pwm_shutdown();
+        pio_config_set(MOTOR_NSLEEP, PIO_OUTPUT_LOW); // Send sleep command to motor driver IC
+    } else {
+        pio_config_set(MOTOR_NSLEEP, PIO_OUTPUT_HIGH); // Send wake command to motor driver IC
+        uml_motors_init(); // The init handles turning the clock back on for pwm.
+        delay_ms(10); // Delay to allow the motor driver IC to wake up before sending PWM signals
+    }
+}
