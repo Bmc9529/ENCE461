@@ -12,6 +12,7 @@
 #include "panic.h"
 
 #include "gpio_control.h"
+#include "motor_layer.h"
 
 #define PACER_RATE 1000
 #define LED_FLASH_RATE 1
@@ -20,37 +21,6 @@
 // to choose a lower frequency!
 #define PWM_FREQ_HZ 10e3  //50khz max?
 
-
-static const pwm_cfg_t pwm_left_forward_cfg = {
-    .pio = MOTOR_LEFT_F_PWM_PIO,
-    .period = PWM_PERIOD_DIVISOR (PWM_FREQ_HZ),
-    .duty = PWM_DUTY_DIVISOR (PWM_FREQ_HZ, 80),
-    .align = PWM_ALIGN_LEFT, // PWM_ALIGN_CENTRE halves the frequency
-    .polarity = PWM_POLARITY_HIGH,
-    .stop_state = PIO_OUTPUT_LOW // Not for low pwm or 0 duty, purely for when you pwm_channel_stop 
-};
-
-static const pwm_cfg_t pwm_left_reverse_cfg = {
-    .pio = MOTOR_LEFT_R_PWM_PIO,
-    .period = PWM_PERIOD_DIVISOR (PWM_FREQ_HZ),
-    .duty = PWM_DUTY_DIVISOR (PWM_FREQ_HZ, 20),
-    .align = PWM_ALIGN_LEFT, // PWM_ALIGN_CENTRE halves the frequency
-    .polarity = PWM_POLARITY_HIGH,
-    .stop_state = PIO_OUTPUT_LOW // Not for low pwm or 0 duty, purely for when you pwm_channel_stop 
-};
-
-static const pwm_cfg_t pwm_right_cfg = {
-    .pio = MOTOR_RIGHT_F_PWM_PIO,
-    .period = PWM_PERIOD_DIVISOR (PWM_FREQ_HZ),
-    .duty = PWM_DUTY_DIVISOR (PWM_FREQ_HZ, 50),
-    .align = PWM_ALIGN_LEFT,
-    .polarity = PWM_POLARITY_HIGH,
-    .stop_state = PIO_OUTPUT_LOW
-};
-
-static pwm_t pwm_left, pwm_right;
-
-static pwm_t left_motor_pwm_select (pwm_t pwm_left, bool reverse);
 
 static void prompt_command (void) {
     printf ("Enter SDXXX eg LF82> ");
@@ -63,13 +33,12 @@ static void process_command (void) {
     unsigned duty;
 
     if (! fgets (buffer, sizeof(buffer), stdin)) {
-        prompt_command ();
         return;
     }
 
     /* Accept compact format only: SDDDD (e.g. LF100, RR18). */
     if (sscanf (buffer, " %c%c%u %c", &side, &dir, &duty, &extra) != 3) {
-        printf ("Invalid input, use compact format SDDDD (e.g. LF100, RR18)\n");
+        printf ("Invalid input, use compact format SDDDD (e.g. LF100, RR18)\r\n");
         prompt_command ();
         return;
     }
@@ -78,7 +47,7 @@ static void process_command (void) {
     dir = toupper ((unsigned char) dir);
 
     if (duty > 100) { // Since duty is usigned it cant be < 0, so only check upper bound
-        printf ("Duty cycle must be between 0 and 100\n");
+        printf ("Duty cycle must be between 0 and 100\r\n");
         prompt_command ();
         return;
     }
@@ -87,13 +56,14 @@ static void process_command (void) {
     case 'L':
         switch (dir) {
         case 'F':
-            // Left motor forward: select forward output and apply duty to left PWM.
+            uml_set_motor(true, true, duty); // Left motor forward: select forward output and apply duty to left PWM.
             break;
         case 'R':
+            uml_set_motor(true, false, duty);
             // Left motor reverse: select reverse output and apply duty to left PWM.
             break;
         default:
-            printf ("Invalid direction '%c' for side '%c'\n", dir, side);
+            printf ("Invalid direction '%c' for side '%c'\r\n", dir, side);
             break;
         }
         break;
@@ -107,88 +77,51 @@ static void process_command (void) {
             // Right motor reverse: drive right reverse output and apply duty to right PWM.
             break;
         default:
-            printf ("Invalid direction '%c' for side '%c'\n", dir, side);
+            printf ("Invalid direction '%c' for side '%c'\r\n", dir, side);
             break;
         }
         break;
 
     default:
-        printf ("Invalid side '%c' (use L or R)\n", side);
+        printf ("Invalid side '%c' (use L or R)\r\n", side);
         break;
     }
 
     prompt_command ();
 }
 
-static pwm_t left_motor_pwm_select (pwm_t pwm_left, bool reverse) {
-    const pwm_cfg_t *cfg;
-
-    /* Stop PWM first so old pin goes to stop_state before rebind.  */
-    pwm_stop (pwm_left);
-
-    if (reverse)
-    {
-        pio_config_set (MOTOR_LEFT_F_PWM_PIO, PIO_OUTPUT_LOW);
-        cfg = &pwm_left_reverse_cfg;
-    }
-    else
-    {
-        pio_config_set (MOTOR_LEFT_R_PWM_PIO, PIO_OUTPUT_LOW);
-        cfg = &pwm_left_forward_cfg;
-    }
-
-    pwm_left = pwm_init (cfg);
-    if (! pwm_left)
-        panic (LED_ERROR_PIO, 10 + reverse);
-
-    pwm_start (pwm_left);
-
-    return pwm_left;
-}
-
 
 int main (void) {
-    // bool reverse = false;
 
-    // int flash_ticks = 0;
-    // int i;
+    int flash_ticks = 0;
 
-    // pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_LOW);
-    // pio_output_set (LED_STATUS_PIO, LED_ACTIVE);
+    pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_LOW);
+    pio_output_set (LED_STATUS_PIO, LED_ACTIVE);
 
-    // pio_config_set (LED_ERROR_PIO, PIO_OUTPUT_LOW);
-    // pio_output_set (LED_ERROR_PIO, ! LED_ACTIVE);
+    pio_config_set (LED_ERROR_PIO, PIO_OUTPUT_LOW);
+    pio_output_set (LED_ERROR_PIO, ! LED_ACTIVE);
 
-    // pwm_left = pwm_init (&pwm_left_forward_cfg);
-    // if (! pwm_left)
-    //     panic (LED_ERROR_PIO, 1);
-
-    // pwm_right = pwm_init (&pwm_right_cfg);
-    // if (! pwm_right)
-    //     panic (LED_ERROR_PIO, 2);
-
-    // pwm_channels_start (pwm_channel_mask (pwm_left) | pwm_channel_mask (pwm_right)); // You have to use channel mask for one channel
+    uml_motors_init();
+    uml_motors_start();
 
     // // Redirect stdio to USB serial
-    // usb_serial_stdio_init ();
+    usb_serial_stdio_init ();
 
-    // prompt_command ();
 
-    // pacer_init (PACER_RATE);
+    pacer_init (PACER_RATE);
     ugc_led_init();
+    prompt_command ();
 
     while (1) {
-        ugc_toggle_green_led();
-        delay_ms(1000);
-        // pacer_wait ();
+        pacer_wait ();
 
-        // flash_ticks++;
-        // if (flash_ticks >= PACER_RATE / (LED_FLASH_RATE * 2)) {
-        //     flash_ticks = 0;
+        flash_ticks++;
+        if (flash_ticks >= PACER_RATE / (LED_FLASH_RATE * 2)) {
+            flash_ticks = 0;
 
-        //     pio_output_toggle (LED_STATUS_PIO);
+            ugc_toggle_green_led();
 
-        //     process_command ();
-        // }
+            process_command ();
+        }
     }
 }

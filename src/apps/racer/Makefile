@@ -1,6 +1,6 @@
 PERIPHERALS = pit pwm
 DRIVERS = usb_serial pacer panic
-UTILITIES = gpio_control
+UTILITIES = gpio_control motor_layer
 SRC = racer.c
 
 # Use low level of optimisation to simplify debugging

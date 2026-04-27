@@ -1,5 +1,6 @@
 #include "pio.h"
 #include "delay.h"
+#include "panic.h"
 
 void
 panic (pio_t led_error_pio, unsigned int error_code)
