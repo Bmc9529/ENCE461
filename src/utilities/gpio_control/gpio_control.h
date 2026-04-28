@@ -10,7 +10,7 @@
 
 void ugc_led_init(void);
 
-void ugc_et_green_led(bool on);
+void ugc_set_green_led(bool on);
 
 void ugc_toggle_green_led(void);
 

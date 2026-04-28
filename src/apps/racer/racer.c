@@ -22,7 +22,7 @@
 - Makefiles, how to use them if my utilities is good
 - dynamic pwm pin swapping
 - Duty cycle not changing with re init
-- Ask about fflush
+- Ask about fflush - eg why is it there
 */
 
 
@@ -101,11 +101,7 @@ int main (void) {
 
     int flash_ticks = 0;
 
-    pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_LOW);
-    pio_output_set (LED_STATUS_PIO, LED_ACTIVE);
-
-    pio_config_set (LED_ERROR_PIO, PIO_OUTPUT_LOW);
-    pio_output_set (LED_ERROR_PIO, ! LED_ACTIVE);
+    ugc_led_init();
 
     uml_motors_init();
     uml_motors_start();
