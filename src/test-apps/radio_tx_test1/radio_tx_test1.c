@@ -38,14 +38,15 @@ int main (void)
 
     // Configure LED PIO as output.
     pio_config_set (LED_ERROR_PIO, PIO_OUTPUT_LOW);
-    pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_HIGH);
+    pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_LOW);
     pacer_init (10);
 
-#ifdef RADIO_POWER_ENABLE_PIO
+#ifdef RADIO_POWER_EN
     // Enable radio regulator if present.
-    pio_config_set (RADIO_POWER_ENABLE_PIO, PIO_OUTPUT_HIGH);
-    delay_ms (10);
+    pio_config_set (RADIO_POWER_EN, PIO_OUTPUT_HIGH);
+    delay_ms (100);
 #endif
+
 
     nrf = nrf24_init (&nrf24_cfg);
     if (! nrf)
@@ -55,10 +56,10 @@ int main (void)
     {
         char buffer[RADIO_PAYLOAD_SIZE + 1];
 
-        pacer_wait ();
+        delay_ms(100);
         pio_output_toggle (LED_STATUS_PIO);
 
-        snprintf (buffer, sizeof (buffer), "Hello world %d\r\n", count++);
+        snprintf (buffer, sizeof (buffer), "Hello %d\r\n", count++);
 
         if (! nrf24_write (nrf, buffer, RADIO_PAYLOAD_SIZE))
             pio_output_set (LED_ERROR_PIO, 0);
