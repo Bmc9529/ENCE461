@@ -43,6 +43,7 @@
 #define GYRO_INT_1 PA31_PIO
 #define GYRO_INT_2 PA28_PIO
 
+#define ADXL345_ADDRESS 0x53 
 #define I2C_SCL_1 PA4_PIO
 #define I2C_SDA_1 PA3_PIO
 
@@ -55,6 +56,7 @@
 #define LED_ERROR_R_PIO PA24_PIO
 #define LED_STATUS_G_PIO PA25_PIO
 
+#define LED_ACTIVE PIO_OUTPUT_HIGH
 /* Button  */
 #define SLEEP PA30_PIO
 

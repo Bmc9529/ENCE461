@@ -29,7 +29,7 @@ int main (void)
 
     // Redirect stdio to USB serial
     if (usb_serial_stdio_init () < 0)
-        panic(LED_ERROR_PIO, 3);
+        panic(LED_ERROR_R_PIO, 3);
 
     while (1)
     {

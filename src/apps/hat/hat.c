@@ -6,5 +6,5 @@ int
 main (void)
 {
     // TODO: write hat program here...
-    while (1) ;
+    while (1);
 }
