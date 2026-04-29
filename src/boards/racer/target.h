@@ -39,13 +39,13 @@
 /* General  */
 #define ANALOG_AD7 PB_3
 #define ANALOG_AD8 PA21_PIO
-#define VBAT_SENSE PA17_PIO
+#define VBAT_SENSE PA17_PIO // On an analog channel AD0
 #define USB_DETECT PB13_PIO
 
 #define BUMPER_SW PA16_PIO
 
-#define REG_RADIO_EN PA9_PIO
-#define REG_ACC_EN PB2_PIO
+#define RADIO_POWER_EN PA9_PIO
+#define ACC_POWER_EN PB2_PIO
 
 #define PWMH3 PA7_PIO
 #define PWHM2 PA2_PIO
