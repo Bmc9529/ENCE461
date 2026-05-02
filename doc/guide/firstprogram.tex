@@ -119,9 +119,9 @@ SAM4S. If not, do not despair and do not remove your SAM4S. Instead,
 see \protect\hyperref[sam4s-not-detected-by-openocd]{SAM4S not
   detected by OpenOCD}.
 
-You can now stop OpenOCD with ctrl-c. Going forward, you shouldn't need
-to manually run OpenOCD like this. It will be automatically run in the
-background when needed by the other make targets.
+You can now stop OpenOCD with ctrl-c.  From now on you should not need
+to manually run OpenOCD like this; it will be automatically run in the
+background when you program or debug the SAM4S.
 
 
 \section{LED flash program}
@@ -214,7 +214,8 @@ If all goes well, you should see at the end:
    text      data     bss     dec     hex filename
   17184        28     892   18104    46b8 build/app.elf
 \end{verbatim}
-(Note the numbers may be slightly different. This is fine.)
+(Note the numbers may be slightly different due to your version of the
+compiler.  This is fine.)
 
 
 \section{Booting from flash memory}
