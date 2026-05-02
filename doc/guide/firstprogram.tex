@@ -49,10 +49,10 @@ Once you have a working toolchain and the source code installed:
 
 \item See if your SAM4S is running, see \hyperref[openocd]{OpenOCD}.
 
-\item Configure the SAM4s to boot from flash memory, see
+\item Configure the SAM4S to boot from flash memory, see
   \hyperref[booting-from-flash-memory]{booting from flash memory}.
 
-\item Program the SAM4s, see \hyperref[programming]{programming}.
+\item Program the SAM4S, see \hyperref[programming]{programming}.
 \end{enumerate}
 
 
@@ -63,13 +63,13 @@ Once you have a working toolchain and the source code installed:
 \begin{figure}[!h]
   \centering \includegraphics[width=4in]{figs/stlink.jpg}
   \caption{A Chinese copy of a ST-link programmer.  Unfortunately, the
-    manufacturers are not consistent with the pinout!}
+    copiers are not consistent with the pinout!}
   \label{fig:stlink}
 \end{figure}
 
 
-The SAM4S is programmed and debugged using the serial debug protocol.
-This requires an ST-link programmer that you can get the adaptor from
+The SAM4S is programmed and debugged using the serial wire debug (SWD)
+protocol.  This requires an ST-link programmer that you can get from
 Scott Lloyd in the SMT lab.
 
 You will need to make your own cable to connect the ST-link programmer
@@ -102,18 +102,20 @@ will not reset the SAM4S since the ST-programmer will maintain the
 \program{OpenOCD} is used to program the SAM4S, see \reffig{openocd
   diagram}.
 
-For this assignment, we use a ST-link programmer to connect to the
-SAM4S using serial wire debug (SWD). This connects to your board with
-a 10-wire ribbon cable and an IDC connector.
+For this assignment, we use a \hyperref[ST-link]{ST-link programmer}
+to connect to the SAM4S using serial wire debug (SWD). This connects
+to your board with a 10-wire ribbon cable and an IDC connector.
 
 \begin{enumerate}
 \item
   Before you start, disconnect the battery and other cables from your
   PCB.
+
 \item
-  Connect a 10-wire ribbon cable from the ST-link programmer to the
-  programming header on your PCB. This will provide 3.3\,V to your
-  board so your green power LED should light.
+  Connect a 10-wire ribbon cable from the \hyperref[ST-link]{ST-link
+    programmer} to the programming header on your PCB.  This will
+  provide 3.3\,V to your board so your green power LED should light.
+
 \item
   \textbf{Command line:} open a new terminal window, e.g., bash and
   start \program{OpenOCD}:
@@ -243,8 +245,9 @@ compiler.  This is fine.)
 \section{Booting from flash memory}
 \label{booting-from-flash-memory}
 
-By default the SAM4S runs a bootloader program stored in ROM. The SAM4S
-needs to be configured to run your application from flash memory.
+If the SAM4S has never been programmed, on reset it runs a bootloader
+program stored in ROM.  To run your application in flash memory, you
+need to set a special bit also stored in flash memory.
 
 \begin{description}
   \item[Command line:] from the test app directory:
