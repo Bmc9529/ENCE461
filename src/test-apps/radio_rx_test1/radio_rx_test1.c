@@ -44,9 +44,9 @@ int main(void)
     // Redirect stdio to USB serial.
     usb_serial_stdio_init ();
 
-#ifdef RADIO_POWER_ENABLE_PIO
+#ifdef RADIO_POWER_EN
     // Enable radio regulator if present.
-    pio_config_set (RADIO_POWER_ENABLE_PIO, PIO_OUTPUT_HIGH);
+    pio_config_set (RADIO_POWER_EN, PIO_OUTPUT_HIGH);
     delay_ms (10);
 #endif
 
@@ -56,6 +56,8 @@ int main(void)
 
     while(1)
     {
+        // delay_ms(1000);
+        // pio_output_toggle (LED_STATUS_PIO);
         char buffer[RADIO_PAYLOAD_SIZE + 1];
         uint8_t bytes;
 
