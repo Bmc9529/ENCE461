@@ -1,101 +1,27 @@
 
 #include "target.h"
-#include <stdio.h>
-#include <ctype.h>
+// #include <stdio.h>
+// #include <ctype.h>
 #include "usb_serial.h"
-#include "pio.h"
-#include "sys.h"
+// #include "pio.h"
+// #include "sys.h"
 #include "pacer.h"
 #include "delay.h"
 
-#include "pwm.h"
+// #include "pwm.h"
+
 #include "panic.h"
 
 #include "gpio_control.h"
 #include "motor_layer.h"
+// #include "hat_interface.h"
+
+#if USB_MOTOR_CONTROL
+#include "direct_motor_control.h"
+#endif
 
 #define PACER_RATE 1000
 #define LED_FLASH_RATE 1
-
-/* Things to asked
-- Compilier path .vscode
-- Makefiles, how to use them if my utilities is good
-- dynamic pwm pin swapping
-- Duty cycle not changing with re init
-- Ask about fflush - eg why is it there
-*/
-
-
-static void prompt_command (void) {
-    printf ("\r\nEnter SDXXX eg LF82> ");
-    // uses fflush as there is no newline at the end of the prompt, so forces transmission.
-    fflush (stdout);
-}
-
-static void process_command (void) {
-    char buffer[10];
-    char side, dir, extra;
-    unsigned duty;
-
-    if (! fgets (buffer, sizeof(buffer), stdin)) {
-        return;
-    }
-
-    /* Accept compact format only: SDDDD (e.g. LF100, RR18). */
-    if (sscanf (buffer, " %c%c%u %c", &side, &dir, &duty, &extra) != 3) {
-        printf ("Invalid input, use compact format SDDDD (e.g. LF100, RR18)\r\n");
-        prompt_command ();
-        return;
-    }
-
-    side = toupper ((unsigned char) side);
-    dir = toupper ((unsigned char) dir);
-
-    if (duty > 100) { // Since duty is usigned it cant be < 0, so only check upper bound
-        printf ("Duty cycle must be between 0 and 100\r\n");
-        prompt_command ();
-        return;
-    }
-
-    switch (side) {
-    case 'L':
-        switch (dir) {
-        case 'F':
-            uml_set_motor(true, true, duty); // Left motor forward: select forward output and apply duty to left PWM.
-            break;
-        case 'R':
-            uml_set_motor(true, false, duty);
-            // Left motor reverse: select reverse output and apply duty to left PWM.
-            break;
-        default:
-            printf ("Invalid direction '%c' for side '%c'\r\n", dir, side);
-            break;
-        }
-        break;
-
-    case 'R':
-        switch (dir) {
-        case 'F':
-            uml_set_motor(false, true, duty);
-            // Right motor forward: drive right forward output and apply duty to right PWM.
-            break;
-        case 'R':
-            uml_set_motor(false, false, duty);
-            // Right motor reverse: drive right reverse output and apply duty to right PWM.
-            break;
-        default:
-            printf ("Invalid direction '%c' for side '%c'\r\n", dir, side);
-            break;
-        }
-        break;
-
-    default:
-        printf ("Invalid side '%c' (use L or R)\r\n", side);
-        break;
-    }
-
-    prompt_command ();
-}
 
 
 int main (void) {
@@ -103,17 +29,17 @@ int main (void) {
     int flash_ticks = 0;
 
     ugc_led_init();
+    // Redirect stdio to USB serial, do before other inits so panic works
+    usb_serial_stdio_init ();
 
     uml_motors_init();
     uml_motors_start();
 
-    // // Redirect stdio to USB serial
-    usb_serial_stdio_init ();
-
-
     pacer_init (PACER_RATE);
-    ugc_led_init();
-    prompt_command ();
+    
+#if USB_MOTOR_CONTROL
+    udmc_prompt_command ();
+#endif
 
     while (1) {
         pacer_wait ();
@@ -124,7 +50,9 @@ int main (void) {
 
             ugc_toggle_green_led();
 
-            process_command ();
+#if USB_MOTOR_CONTROL
+            udmc_process_command ();
+#endif
         }
     }
 }

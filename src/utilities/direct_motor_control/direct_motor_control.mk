@@ -1,0 +1,6 @@
+DIRECT_MOTOR_CONTROL_DIR = $(UTILITIES_DIR)/direct_motor_control
+
+VPATH += $(DIRECT_MOTOR_CONTROL_DIR)
+INCLUDES += -I$(DIRECT_MOTOR_CONTROL_DIR)
+
+SRC += direct_motor_control.c
