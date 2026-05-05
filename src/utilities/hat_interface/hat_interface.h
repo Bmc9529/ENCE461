@@ -8,8 +8,6 @@
 #ifndef HAT_INTERFACE_H
 #define HAT_INTERFACE_H
 
-#include <stdbool.h>
-
 void uhi_comms_init(void);
 
 

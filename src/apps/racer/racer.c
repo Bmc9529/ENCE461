@@ -1,14 +1,8 @@
 
 #include "target.h"
-// #include <stdio.h>
-// #include <ctype.h>
 #include "usb_serial.h"
-// #include "pio.h"
-// #include "sys.h"
 #include "pacer.h"
 #include "delay.h"
-
-// #include "pwm.h"
 
 #include "panic.h"
 
@@ -40,7 +34,6 @@ int main (void) {
 #if USB_MOTOR_CONTROL
     udmc_prompt_command ();
 #endif
-
     while (1) {
         pacer_wait ();
 
