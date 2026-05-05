@@ -1,5 +1,5 @@
-PERIPHERALS = pit pwm
-DRIVERS = usb_serial pacer panic
+PERIPHERALS = pit pwm spi
+DRIVERS = usb_serial pacer panic nrf24
 UTILITIES = gpio_control motor_layer hat_interface direct_motor_control
 SRC = racer.c
 

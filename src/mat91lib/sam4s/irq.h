@@ -21,6 +21,7 @@ typedef int32_t irq_id_t;
 
 typedef uint32_t irq_type_t;
 
+// The smaller the number the higher the priority.
 typedef uint32_t irq_priority_t;
 
 typedef void (*irq_handler_t) (void);

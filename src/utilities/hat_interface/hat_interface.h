@@ -10,6 +10,7 @@
 
 void uhi_comms_init(void);
 
+void uhi_receive_task(void);
 
 
 #endif /* HAT_INTERFACE_H  */
