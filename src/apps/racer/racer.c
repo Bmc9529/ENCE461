@@ -28,6 +28,7 @@
 
 static void prompt_command (void) {
     printf ("\r\nEnter SDXXX eg LF82> ");
+    // uses fflush as there is no newline at the end of the prompt, so forces transmission.
     fflush (stdout);
 }
 

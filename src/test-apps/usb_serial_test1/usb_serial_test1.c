@@ -3,6 +3,8 @@
 #include "pio.h"
 #include "delay.h"
 
+#include "panic.h"
+
 #define HELLO_DELAY_MS 500
 
 int main (void)
@@ -17,11 +19,16 @@ int main (void)
 
     // Redirect stdio to USB serial
     usb_serial_stdio_init ();
-
+    uint8_t buffer[10] = {0};
     while (1)
     {
         delay_ms (HELLO_DELAY_MS);
-        printf ("Hello world %d\n", i++);
+
+        panic_message ("Test", PANIC_LEVEL_INFO);
+        snprintf (buffer, sizeof(buffer), "C:%d", i++);
+        panic_message (buffer, PANIC_LEVEL_INFO);
+        
+        // printf ("Hello world %d\n", i++);
         pio_output_toggle (LED_STATUS_PIO);
     }
 }
