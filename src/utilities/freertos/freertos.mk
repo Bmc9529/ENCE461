@@ -16,6 +16,7 @@ INCLUDES += -I$(UTILITIES_DIR) -I$(UTILITIES_DIR)/gpio_control
 CFLAGS += -mfloat-abi=soft -U__VFP_FP__
 
 SRC += app_freertos.c \
+       freertos_delay.c \
        freertos_platform.c \
        freertos_middleware/Source/tasks.c \
        freertos_middleware/Source/timers.c \

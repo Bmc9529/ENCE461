@@ -15,6 +15,9 @@ extern "C" {
 #include "cpu.h"
 #include "mcu.h"
 
+void delay_us (unsigned int us);
+void delay_ms (unsigned int ms);
+
 
 #ifdef RAM
 #define DELAY_LOOP_CYCLES 4
@@ -51,15 +54,6 @@ static inline void DELAY_US (double delay_us)
 }
 
 
-static inline
-void delay_ms (int x)
-{
-    while (x)
-    {
-        DELAY_US (1000);
-        x--;
-    }
-}
 
 
 
