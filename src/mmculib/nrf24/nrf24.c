@@ -276,6 +276,7 @@ nrf24_t *nrf24_init (nrf24_cfg_t *cfg)
     // Set the maximum number of retransmissions (15).
     nrf24_set_retries (nrf, 5, 15);
 
+    // set output power to max (0 dBm).
     nrf24_set_pa_level (nrf, 3);
 
     if (nrf24_set_data_rate (nrf, RF24_250KBPS))
@@ -436,6 +437,7 @@ uint8_t nrf24_write (nrf24_t *nrf, const void *buffer, uint8_t len)
     uint8_t blank_len;
     uint8_t blank_tx = 0xff;
 
+    // internal tracker of whether we are in listening mode
     if (nrf->listening)
     {
         // Switch out of listening mode.

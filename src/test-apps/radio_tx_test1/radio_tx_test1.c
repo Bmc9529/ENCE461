@@ -9,6 +9,8 @@
 #include "delay.h"
 #include "panic.h"
 
+#include "gpio_control.h"
+
 #define RADIO_CHANNEL 4
 #define RADIO_ADDRESS 0x0123456789LL
 #define RADIO_PAYLOAD_SIZE 32
@@ -36,9 +38,7 @@ int main (void)
     uint8_t count = 0;
     nrf24_t *nrf;
 
-    // Configure LED PIO as output.
-    pio_config_set (LED_ERROR_PIO, PIO_OUTPUT_LOW);
-    pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_LOW);
+    ugc_led_init();
     pacer_init (10);
 
 #ifdef RADIO_POWER_EN
@@ -57,13 +57,13 @@ int main (void)
         char buffer[RADIO_PAYLOAD_SIZE + 1];
 
         delay_ms(100);
-        pio_output_toggle (LED_STATUS_PIO);
+        ugc_toggle_green_led();
 
         snprintf (buffer, sizeof (buffer), "Hello %d\r\n", count++);
 
         if (! nrf24_write (nrf, buffer, RADIO_PAYLOAD_SIZE))
-            pio_output_set (LED_ERROR_PIO, 0);
+            ugc_set_red_led(true);
         else
-            pio_output_set (LED_ERROR_PIO, 1);
+            ugc_set_red_led();
     }
 }
