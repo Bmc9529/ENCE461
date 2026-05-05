@@ -9,7 +9,7 @@
 #include "delay.h"
 #include "panic.h"
 
-#define RADIO_CHANNEL 4
+#define RADIO_CHANNEL 120
 #define RADIO_ADDRESS 0x0123456789LL
 #define RADIO_PAYLOAD_SIZE 32
 
@@ -19,7 +19,7 @@ int main (void)
         {
             .channel = 0,
             .clock_speed_kHz = 1000,
-            .cs = RADIO_CS_PIO,
+            .cs = NRF_NCS,
             .mode = SPI_MODE_0,
             .cs_mode = SPI_CS_MODE_FRAME,
             .bits = 8
@@ -29,40 +29,40 @@ int main (void)
             .channel = RADIO_CHANNEL,
             .address = RADIO_ADDRESS,
             .payload_size = RADIO_PAYLOAD_SIZE,
-            .ce_pio = RADIO_CE_PIO,
-            .irq_pio = RADIO_IRQ_PIO,
+            .ce_pio = NRF_CE,
+            .irq_pio = NRF_IRQ,
             .spi = spi_cfg,
         };
     uint8_t count = 0;
     nrf24_t *nrf;
 
     // Configure LED PIO as output.
-    pio_config_set (LED_ERROR_PIO, PIO_OUTPUT_LOW);
-    pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_HIGH);
+    pio_config_set (LED_ERROR_R_PIO, PIO_OUTPUT_LOW);
+    pio_config_set (LED_STATUS_G_PIO, PIO_OUTPUT_HIGH);
     pacer_init (10);
 
-#ifdef RADIO_POWER_ENABLE_PIO
+#ifdef REG_EN_RADIO
     // Enable radio regulator if present.
-    pio_config_set (RADIO_POWER_ENABLE_PIO, PIO_OUTPUT_HIGH);
+    pio_config_set (REG_EN_RADIO, PIO_OUTPUT_HIGH);
     delay_ms (10);
 #endif
 
     nrf = nrf24_init (&nrf24_cfg);
     if (! nrf)
-        panic (LED_ERROR_PIO, 2);
+        panic (LED_ERROR_R_PIO, 2);
 
     while (1)
     {
         char buffer[RADIO_PAYLOAD_SIZE + 1];
 
         pacer_wait ();
-        pio_output_toggle (LED_STATUS_PIO);
+        pio_output_toggle (LED_STATUS_G_PIO);
 
         snprintf (buffer, sizeof (buffer), "Hello world %d\r\n", count++);
 
         if (! nrf24_write (nrf, buffer, RADIO_PAYLOAD_SIZE))
-            pio_output_set (LED_ERROR_PIO, 0);
+            pio_output_set (LED_ERROR_R_PIO, 0);
         else
-            pio_output_set (LED_ERROR_PIO, 1);
+            pio_output_set (LED_ERROR_R_PIO, 1);
     }
 }

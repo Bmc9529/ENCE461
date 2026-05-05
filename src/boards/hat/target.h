@@ -89,7 +89,7 @@
 #define RGB_DATA PB4_PIO 
 
 /* REGULATOR ENABLE */
-#define REG_EN_1 PA9_PIO
+#define REG_EN_RADIO PA9_PIO
 #define REG_EN_2 PA29_PIO
 
 /* PWM */
