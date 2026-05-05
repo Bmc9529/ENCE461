@@ -31,6 +31,11 @@
 #define YAXIS_HIGH_DEADZONE 60
 #define YAXIS_LOW_DEADZONE -60
 
+typedef struct {
+    int16_t motor_r;
+    int16_t motor_l;
+} Motor;
+
 static twi_cfg_t adxl345_twi_cfg =
 {
     .channel = TWI_CHANNEL_0,
@@ -40,7 +45,7 @@ static twi_cfg_t adxl345_twi_cfg =
 
 
 
-int16_t map_imu_duty_x(x_coord)
+int16_t map_imu_duty_x(int16_t x_coord)
 {
 	int16_t result = 0; // 0 by default
 
@@ -57,7 +62,7 @@ int16_t map_imu_duty_x(x_coord)
 	return result;
 }
 
-int16_t map_imu_duty_y(y_coord)
+int16_t map_imu_duty_y(int16_t y_coord)
 {
 	int16_t result = 0; // 0 by default
 
@@ -74,6 +79,27 @@ int16_t map_imu_duty_y(y_coord)
 	return result;
 }
 
+Motor imu_duty_to_lr(int16_t x, int16_t y)
+{
+    Motor m;                     
+    m.motor_r = x - y;
+    m.motor_l = x + y;
+
+    if (m.motor_r > 100) {        
+        m.motor_r = 100;
+    }
+    if (m.motor_l > 100) {          
+        m.motor_l = 100;
+    }
+    if (m.motor_r < -100) {
+        m.motor_r = -100;
+    }
+    if (m.motor_l < -100) {
+        m.motor_l = -100;
+    }
+
+   return m;
+}
 
 int
 main (void)
@@ -131,8 +157,11 @@ main (void)
                 //printf ("x: %5d  y: %5d  z: %5d\n", accel[0], accel[1], accel[2]);
                 int16_t x_duty = map_imu_duty_x(accel[1]);
                 int16_t y_duty = map_imu_duty_y(accel[0]);
-                printf ("x: %5d y: %5d\n", x_duty, y_duty);
-                printf ("raw x: %5d, raw y: %5d \n\n", accel[1], accel[0]);
+                //printf ("x: %5d y: %5d\n", x_duty, y_duty);
+                //printf ("raw x: %5d, raw y: %5d \n\n", accel[1], accel[0]);
+                //imu_duty_to_lr(x_duty, y_duty, &motor_r, &motor_l);
+                Motor result = imu_duty_to_lr(x_duty, y_duty);
+                printf ("L motor: %5d   R motor: %5d\n", result.motor_l, result.motor_r);
             }
             else
             {
