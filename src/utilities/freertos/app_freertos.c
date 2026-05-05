@@ -22,9 +22,10 @@
 #include "gpio_control.h"
 #include "cmsis_os2.h"
 
-#define THREAD_STACK_SIZE_BYTES_SMALL (256)       // Stack size in bytes for small threads
-#define THREAD_STACK_SIZE_BYTES_MEDIUM (256*2)    // Stack size in bytes for small threads
-#define THREAD_STACK_SIZE_BYTES_LARGE (256*4)     // Stack size in bytes for large threads
+// multiply by 4 to convert from words to bytes.
+#define THREAD_STACK_SIZE_BYTES_SMALL (128*4)       // Stack size in bytes for small threads
+#define THREAD_STACK_SIZE_BYTES_MEDIUM (256*4)    // Stack size in bytes for small threads
+#define THREAD_STACK_SIZE_BYTES_LARGE (512*4)     // Stack size in bytes for large threads
 
 
 
