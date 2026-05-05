@@ -34,13 +34,24 @@ panic (pio_t led_error_pio, unsigned int error_code)
 /* Never call this function unless usb_serial_stdio_init() has been called in main*/
 /* message must be null terminated */
 void panic_message (const char *message, panic_level_t level) {
-    if (level >= PANIC_LEVEL_ERROR) {
+    switch (level) {
+    case PANIC_LEVEL_ERROR:
         while (1) {
             printf ("ERROR: %s\n", message);
             delay_ms(1000);
         }
-    } else {
-        printf ("Panic: %s\n", message);
+        break;
+    case PANIC_LEVEL_WARNING:
+        for (int i = 0; i < 10; i++) {
+            delay_ms(500);
+            printf ("WARNING: %s\n", message);
+        }
+        break;
+    case PANIC_LEVEL_INFO:
+        printf ("INFO: %s\n", message);
+        break;
+    default:
+        break;
     }
 }
 
