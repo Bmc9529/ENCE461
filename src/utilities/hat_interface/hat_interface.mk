@@ -1,0 +1,6 @@
+HAT_INTERFACE_DIR = $(UTILITIES_DIR)/hat_interface
+
+VPATH += $(HAT_INTERFACE_DIR)
+INCLUDES += -I$(HAT_INTERFACE_DIR)
+
+SRC += hat_interface.c
