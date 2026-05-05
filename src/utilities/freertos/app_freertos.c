@@ -19,56 +19,42 @@
 /* USER CODE END Header */
 
 /* Includes ------------------------------------------------------------------*/
-#include "FreeRTOS.h"
-#include "task.h"
 #include "gpio_control.h"
+#include "cmsis_os2.h"
 
-// ENSURE THE DEFAULT TASK IS REMOVED WHEN REGENERATING THE CUBEMX FILE.
+#define THREAD_STACK_SIZE_BYTES_SMALL (256)       // Stack size in bytes for small threads
+#define THREAD_STACK_SIZE_BYTES_MEDIUM (256*2)    // Stack size in bytes for small threads
+#define THREAD_STACK_SIZE_BYTES_LARGE (256*4)     // Stack size in bytes for large threads
 
-/* Private includes ----------------------------------------------------------*/
-/* USER CODE BEGIN Includes */
-/* USER CODE END Includes */
 
-/* Private typedef -----------------------------------------------------------*/
-/* USER CODE BEGIN PTD */
 
-/* USER CODE END PTD */
+osThreadId_t blink_task_handle;
+const osThreadAttr_t blink_attributes = {
+  .name = "blink",
+  .priority = osPriorityBelowNormal,
+  .stack_size = THREAD_STACK_SIZE_BYTES_SMALL
+};
 
-/* Private define ------------------------------------------------------------*/
-/* USER CODE BEGIN PD */
-#define THREAD_STACK_SIZE_WORDS_SMALL (128)       // Stack size in words for small threads
-/* USER CODE END PD */
+osThreadId_t red_blink_task_handle;
+const osThreadAttr_t red_blink_attributes = {
+  .name = "redblink",
+  .priority = osPriorityBelowNormal,
+  .stack_size = THREAD_STACK_SIZE_BYTES_SMALL
+};
 
-/* Private macro -------------------------------------------------------------*/
-/* USER CODE BEGIN PM */
-
-/* USER CODE END PM */
-
-/* Private variables ---------------------------------------------------------*/
-/* USER CODE BEGIN Variables */
-
-TaskHandle_t blink_task_handle = NULL;
-
-/*
-
-osEventFlagsId_t osProtocolChangeHandle;          // Handle for the Protocol Change event flags
-*/
-
-/* USER CODE END Variables */
-
-/* Private function prototypes -----------------------------------------------*/
-/* USER CODE BEGIN FunctionPrototypes */
-
-/* USER CODE END FunctionPrototypes */
 
 void BlinkTask(void *argument) {
-    /* USER CODE BEGIN BlinkTask */
-
     for(;;) {
       ugc_toggle_green_led();
-      vTaskDelay(pdMS_TO_TICKS(2000));
+      osDelay(200);
     }
-    /* USER CODE END BlinkTask */
+}
+
+void RedBlinkTask(void *argument) {
+    for(;;) {
+      ugc_toggle_red_led();
+      osDelay(400);
+    }
 }
 
 /**
@@ -77,47 +63,7 @@ void BlinkTask(void *argument) {
   * @retval None
   */
 void FREERTOS_Init(void) {
-  /* USER CODE BEGIN Init */
-
-  /* USER CODE END Init */
-  /* Create the mutex(es) */
-
-  /* USER CODE BEGIN RTOS_MUTEX */
-  /* add mutexes, ... */
-  /* USER CODE END RTOS_MUTEX */
-
-  /* USER CODE BEGIN RTOS_SEMAPHORES */
-  /* add semaphores, ... */
-  /* USER CODE END RTOS_SEMAPHORES */
-
-  /* USER CODE BEGIN RTOS_TIMERS */
-  /* start timers, add new ones, ... */
-  /* USER CODE END RTOS_TIMERS */
-
-  /* USER CODE BEGIN RTOS_QUEUES */
-  /* add queues, ... */
-  /* USER CODE END RTOS_QUEUES */
-
-  /* Create the task(s) */
-  /* USER CODE BEGIN RTOS_THREADS */
-    (void)xTaskCreate(BlinkTask,
-                      "blink",
-                      THREAD_STACK_SIZE_WORDS_SMALL,
-                      NULL,
-                      tskIDLE_PRIORITY + 1,
-                      &blink_task_handle);
-  /* USER CODE END RTOS_THREADS */
-
-
-  /* USER CODE END RTOS_THREADS */
-
-  /* USER CODE BEGIN RTOS_EVENTS */
-  /* add events, ... */
-  /* USER CODE END RTOS_EVENTS */
-
+    blink_task_handle = osThreadNew(BlinkTask, NULL, &blink_attributes);
+    red_blink_task_handle = osThreadNew(RedBlinkTask, NULL, &red_blink_attributes);
 }
-/* Private application code --------------------------------------------------*/
-/* USER CODE BEGIN Application */
-
-/* USER CODE END Application */
 

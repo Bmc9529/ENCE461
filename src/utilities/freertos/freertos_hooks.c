@@ -2,17 +2,17 @@
 #include "task.h"
 #include "timers.h"
 
-/*
- * SysTick handler for SAM4S when CMSIS-RTOS wrapper is not used.
- * The vector table is wired in main via irq_vector_set().
- */
-void SysTick_Handler(void)
-{
-    if (xTaskGetSchedulerState() != taskSCHEDULER_NOT_STARTED)
-    {
-        xPortSysTickHandler();
-    }
-}
+// /*
+//  * SysTick handler for SAM4S when CMSIS-RTOS wrapper is not used.
+//  * The vector table is wired in main via irq_vector_set().
+//  */
+// void SysTick_Handler(void)
+// {
+//     if (xTaskGetSchedulerState() != taskSCHEDULER_NOT_STARTED)
+//     {
+//         xPortSysTickHandler();
+//     }
+// }
 
 #if (configSUPPORT_STATIC_ALLOCATION == 1)
 
