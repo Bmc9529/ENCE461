@@ -85,6 +85,9 @@ void uml_motors_stop(void) {
     pwm_channels_stop (pwm_channel_mask (pwm_left) | pwm_channel_mask (pwm_right)); 
 }
 
+/* Switching to same direction almost consistently 2.75us, switching direction
+ * as low as 10s (think 12 was the lowest) of us high as 100us, mostly seemed to be 30-40us*/ 
+
 /* Sets the left and right motor to forward or reverse and sets the duty cycle 0-100 */
 void uml_set_motor(bool left, bool forward, unsigned duty_percent) {
     const pwm_cfg_t *cfg;
