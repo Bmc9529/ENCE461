@@ -19,7 +19,7 @@ int main (void)
 
     // Redirect stdio to USB serial
     usb_serial_stdio_init ();
-    uint8_t buffer[10] = {0};
+    char buffer[10] = {0};
     while (1)
     {
         delay_ms (HELLO_DELAY_MS);
