@@ -245,8 +245,11 @@ int main (void)
         Motor controls = do_accel();
         //snprintf (buffer, sizeof (buffer), "Hello world %d\r\n", count++);
 
-        snprintf (buffer, sizeof (buffer), "%hd%hhd%hhd", count++,controls.motor_r, controls.motor_l );
-
+        buffer[0] = (uint8_t)(count & 0xFF);
+        buffer[1] = (uint8_t)((count >> 8) & 0xFF);
+        buffer[2] = (uint8_t)(controls.motor_r);
+        buffer[3] = (uint8_t)(controls.motor_l);
+        count++;
         if (! nrf24_write (nrf, buffer, RADIO_PAYLOAD_SIZE))
             pio_output_set (LED_ERROR_R_PIO, 0);
         else
