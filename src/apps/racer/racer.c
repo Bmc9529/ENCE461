@@ -40,14 +40,19 @@ int main (void) {
 
 
     ugc_led_init();
-    ugc_set_green_led(1);
-    ugc_set_red_led(1);
-    delay_ms(100);
-    ugc_set_red_led(0);
     // Redirect stdio to USB serial, do before other inits so panic works
+    ugc_set_green_led(1);
     usb_serial_stdio_init ();
+    // just to make it look alive
+    delay_ms(500);
     ugc_set_green_led(0);
-    delay_ms(4000); // Delay for CDC enumeration.
+    ugc_set_red_led(1);
+    delay_ms(500);
+    ugc_set_red_led(0);
+    ugc_set_green_led(1);
+
+    ugc_set_green_led(0);
+    delay_ms(3000); // Delay for CDC enumeration.
 
     printf("Starting racer...\r\n");
     printf("Motors init...\r\n");
@@ -62,6 +67,7 @@ int main (void) {
 #if USB_MOTOR_CONTROL
     udmc_prompt_command ();
 #endif
+    panic_message("Racer started successfully", PANIC_LEVEL_INFO);
     printf("Entering main loop...\r\n");
     delay_ms(100);
     while (1) {
