@@ -19,7 +19,7 @@
 #endif
 
 #define PACER_RATE 20
-#define ACCEL_POLL_RATE 1
+#define ACCEL_POLL_RATE 20
 
 #define XAXIS_MAX 180
 #define XAXIS_MIN -180
