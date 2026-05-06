@@ -3,6 +3,7 @@
 #include "usb_serial.h"
 #include "pacer.h"
 #include "delay.h"
+#include "button.h"
 
 #include "panic.h"
 
@@ -19,27 +20,42 @@
 #define COMM_RATE 20 * 2 // 20Hz comms but checks at 40Hz to avoid missing packets
 #define COMM_CHANNEL_CHECK_TICK (PACER_RATE*5)  // Check the channel every 1 second, to allow changing channels with the dip switches without needing to reset the carhat.
 
-int main (void) {
+#define BUTTON_POLL_RATE 100
 
+/* Define button configuration.  */
+static const button_cfg_t button1_cfg =
+{
+    .pio = BUTTON_PIO
+};
+
+int main (void) {
     int flash_ticks = 0;
     int comm_ticks = 0;
     int channel_check_ticks = 0;
 
+    button_t button1;
+    /* Initialise button.  */
+    button1 = button_init (&button1_cfg);
+    button_poll_count_set (BUTTON_POLL_COUNT (BUTTON_POLL_RATE));
+
+
     ugc_led_init();
+    ugc_set_green_led(1);
+    ugc_set_red_led(1);
+    delay_ms(100);
+    ugc_set_red_led(0);
     // Redirect stdio to USB serial, do before other inits so panic works
     usb_serial_stdio_init ();
-    delay_ms(1000);
+    ugc_set_green_led(0);
+    delay_ms(4000); // Delay for CDC enumeration.
 
     printf("Starting racer...\r\n");
-    fflush(stdout); // Ensure all output is sent before we start the main loop.
     printf("Motors init...\r\n");
-    fflush(stdout); // Ensure all output is sent before we start the main loop.
-
+    delay_ms(100);
     uml_motors_init();
     uml_motors_start();
 
     printf("Comms Starting...\r\n");
-    fflush(stdout); // Ensure all output is sent before we start the main loop.
     uhi_comms_init();
     pacer_init (PACER_RATE);
     
@@ -47,8 +63,7 @@ int main (void) {
     udmc_prompt_command ();
 #endif
     printf("Entering main loop...\r\n");
-    fflush(stdout); // Ensure all output is sent before we start the main loop.
-
+    delay_ms(100);
     while (1) {
         pacer_wait ();
         comm_ticks++;
@@ -75,6 +90,14 @@ int main (void) {
             channel_check_ticks = 0;
             printf("Checking radio channel...\r\n");
             check_operating_channel();
+        }
+
+        button_poll (button1);
+
+        if (button_pushed_p (button1))
+        {
+            pio_output_toggle(LED_ERROR_PIO);
+            printf("BUMPER PRESSED\r\n");
         }
     }
 }
