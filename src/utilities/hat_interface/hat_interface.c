@@ -82,6 +82,9 @@ void uhi_receive_task(void) {
     payload_len = nrf24_read (nrf, buffer, RADIO_PAYLOAD_SIZE);
 
     if (payload_len >= 4) {
+        // expecting a payload of the format: count (2 bytes), duty_axial (1 byte), duty_transverse (1 byte). 
+        //The count is a uint16_t, and the duties are int8_t, to allow for negative values for reverse direction. 
+        //We use a compact binary format to minimise the payload size and allow for more complex commands in the future if needed.
         buffer[payload_len] = 0; // Set the byte after the payload to 0 to ensure it is null-terminated before printing as a string.
         packet_count = (uint16_t)buffer[0] | ((uint16_t)buffer[1] << 8); // little-endian
         duty_axial = (int8_t)buffer[2];
@@ -89,14 +92,8 @@ void uhi_receive_task(void) {
         uml_set_motor(0, duty_axial > 0, (uint8_t)(duty_axial > 0 ? duty_axial : -duty_axial));      
         uml_set_motor(1, duty_transverse > 0, (uint8_t)(duty_transverse > 0 ? duty_transverse : -duty_transverse));  
         printf("c:%hu, da:%hhd, dt:%hhd\r\n\n", packet_count, duty_axial, duty_transverse);
-        // /* Accept compact format only: SDDDD (e.g. LF100, RR18). */
-        // if (sscanf (buffer, "%hu%hhd%hhd %c", &packet_count, &duty_axial, &duty_transverse, &extra) != 4) {
-        //     printf ("Invalid comm: expected count:duty_axial:duty_transverse\r\n");
-        //     printf("Received payload: %s\r\n", buffer);
-        //     printf("c:%hu, da:%hhd, dt:%hhd\r\n\n", packet_count, duty_axial, duty_transverse);
-        //     return;
-        // }
-        
-        pio_output_toggle (LED_STATUS_PIO);
+    } else {
+        // Since someone else could be sending on the same channel it shouldnt be a high level error.
+        panic_message("Payload too short", PANIC_LEVEL_INFO);
     }
 }

@@ -61,11 +61,11 @@ bool left_forward, right_forward = true; // Keep track of the direction so we ca
 void uml_motors_init(void) {
     pwm_left = pwm_init (&pwm_left_forward_cfg);
     if (! pwm_left)
-        panic (LED_ERROR_PIO, 1);
+        panic_message("Failed to init left motor PWM", PANIC_LEVEL_ERROR);
 
     pwm_right = pwm_init (&pwm_right_forward_cfg);
     if (! pwm_right)
-        panic (LED_ERROR_PIO, 2);
+        panic_message("Failed to init right motor PWM", PANIC_LEVEL_ERROR);
 
     pio_config_set(MOTOR_LEFT_R_PWM_PIO, PIO_OUTPUT_LOW);
     pio_config_set(MOTOR_RIGHT_R_PWM_PIO, PIO_OUTPUT_LOW);
@@ -110,7 +110,7 @@ void uml_set_motor(bool left, bool forward, unsigned duty_percent) {
 
             pwm_left = pwm_init (cfg);
             if (! pwm_left)
-                panic (LED_ERROR_PIO, 10 + forward);
+                panic_message("Failed to init left motor PWM (dir)", PANIC_LEVEL_ERROR);
 
             pwm_duty_ppt_set(pwm_left, duty_percent);
             pwm_start (pwm_left);
@@ -136,7 +136,7 @@ void uml_set_motor(bool left, bool forward, unsigned duty_percent) {
 
             pwm_right = pwm_init (cfg);
             if (! pwm_right)
-                panic (LED_ERROR_PIO, 10 + forward);
+                panic_message("Failed to init right motor PWM (dir)", PANIC_LEVEL_ERROR);
 
             pwm_duty_ppt_set(pwm_right, duty_percent);
             pwm_start (pwm_right);
