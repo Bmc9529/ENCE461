@@ -64,6 +64,7 @@ include $(MAT91LIB_FAMILY_DIR)/$(FAMILY).mk
 
 SCRIPTS = $(MAT91LIB_FAMILY_DIR)/scripts
 LDSCRIPTS = $(MAT91LIB_FAMILY_DIR)
+LD_SCRIPT = $(LDSCRIPTS)/$(MCU)-$(RUN_MODE).ld
 
 LD = $(TOOLCHAIN)-gcc
 
@@ -147,6 +148,29 @@ $(TARGET): $(OBJS)
 	$(info LD $@)
 	$(Q)$(LD) $(LDFLAGS) -o $@  $^ $(LDLIBS) -Wl,-Map=$(TARGET_MAP),--cref
 	$(SIZE) $@
+	@flash_len=`sed -n 's/.*FLASH.*LENGTH[[:space:]]*=[[:space:]]*\([0-9][0-9]*[KkMm]*\).*/\1/p' $(LD_SCRIPT) | head -n 1`; \
+	ram_len=`sed -n 's/.*SRAM.*LENGTH[[:space:]]*=[[:space:]]*\([0-9][0-9]*[KkMm]*\).*/\1/p' $(LD_SCRIPT) | head -n 1`; \
+	if [ -n "$$flash_len" ] && [ -n "$$ram_len" ]; then \
+		to_bytes () { \
+			case "$$1" in \
+				*[Kk]) echo $$(( $${1%[Kk]} * 1024 ));; \
+				*[Mm]) echo $$(( $${1%[Mm]} * 1024 * 1024 ));; \
+				*) echo "$$1";; \
+			esac; \
+		}; \
+		set -- $$($(SIZE) $@ | sed -n '2p'); \
+		text=$$1; data=$$2; bss=$$3; \
+		flash_total=$$(to_bytes $$flash_len); \
+		ram_total=$$(to_bytes $$ram_len); \
+		flash_used=$$(( text + data )); \
+		ram_used=$$(( data + bss )); \
+		flash_pct=$$(( (100 * flash_used) / flash_total )); \
+		ram_pct=$$(( (100 * ram_used) / ram_total )); \
+		echo "Flash: $$flash_used / $$flash_total bytes ($$flash_pct%)"; \
+		echo "RAM:   $$ram_used / $$ram_total bytes ($$ram_pct%)"; \
+	else \
+		echo "Memory percentage unavailable: could not parse FLASH/SRAM LENGTH from $(LD_SCRIPT)"; \
+	fi
 
 # Remove non-source files.
 .PHONY: clean
