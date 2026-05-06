@@ -101,8 +101,7 @@ Motor imu_duty_to_lr(int16_t x, int16_t y)
    return m;
 }
 
-int
-main (void)
+int main (void)
 {
     twi_t adxl345_twi;
     adxl345_t *adxl345;
@@ -162,6 +161,8 @@ main (void)
                 //imu_duty_to_lr(x_duty, y_duty, &motor_r, &motor_l);
                 Motor result = imu_duty_to_lr(x_duty, y_duty);
                 printf ("L motor: %5d   R motor: %5d\n", result.motor_l, result.motor_r);
+                
+
             }
             else
             {

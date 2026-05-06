@@ -8,6 +8,7 @@
 #include "pio.h"
 #include "delay.h"
 #include "panic.h"
+#include "target.h"
 
 #define RADIO_CHANNEL 4
 #define RADIO_ADDRESS 0x0123456789LL
