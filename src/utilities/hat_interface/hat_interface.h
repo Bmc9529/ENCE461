@@ -12,5 +12,6 @@ void uhi_comms_init(void);
 
 void uhi_receive_task(void);
 
+void check_operating_channel(void);
 
 #endif /* HAT_INTERFACE_H  */
