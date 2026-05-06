@@ -25,8 +25,12 @@ extern void panic (pio_t error_led_pio, unsigned int error_code);
 
 
 /* Send a null-terminated panic message (transport implemented elsewhere). 
-limit to 150 char length internally */
-void panic_message (const char *message, panic_level_t level);
+limit to 80 char length internally but can only have messsage of 70 chars */
+void panic_message_at (const char *message, panic_level_t level,
+                       const char *file, int line);
+
+#define panic_message(message, level) \
+    panic_message_at ((message), (level), __FILE__, __LINE__)
 
 #ifdef __cplusplus
 }
