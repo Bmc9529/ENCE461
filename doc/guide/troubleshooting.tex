@@ -851,6 +851,10 @@ If the LED tape does not work:
   can occur with a misconfigured PIO connected to a switch without a
   current limiting resistor.
 
+  \item \emph{The radio 3.3\,V supply has a sawtooth pattern when
+  viewed with an oscilloscope.}  This is likely due to pins 4 and 5 of
+    the radio shorted under the nRF2401 module.
+
 \item
   \emph{A program hangs.} This can be observed by an LED no longer
   flashing. There are a number of reasons:
