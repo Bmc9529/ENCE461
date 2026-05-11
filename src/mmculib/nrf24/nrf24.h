@@ -54,6 +54,10 @@ bool nrf24_listen (nrf24_t *nrf);
 // receive mode if in transmit mode.
 uint8_t nrf24_read (nrf24_t *nrf, void *buffer, uint8_t len);
 
+// Read the most recent payload in the RX FIFO.
+// Drains the RX FIFO and returns the last payload received (up to `len`).
+// Returns number of bytes in the latest payload, or 0 if none available.
+uint8_t nrf24_read_latest (nrf24_t *nrf, void *buffer, uint8_t len);
 // Switch to transmit mode and write buffer (up to max of 32
 // bytes).  Returns number of bytes written.  This can block
 // for about 5 ms all going well and 15 ms if there is no response.

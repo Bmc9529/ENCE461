@@ -379,6 +379,79 @@ uint8_t nrf24_read (nrf24_t *nrf, void *buffer, uint8_t len)
 }
 
 
+uint8_t
+nrf24_read_latest (nrf24_t *nrf, void *buffer, uint8_t len)
+{
+    uint8_t status;
+    uint8_t last_len = 0;
+    uint8_t tmp[PAYLOAD_SIZE_MAX];
+    bool got = false;
+
+    if (! nrf->listening)
+    {
+        /* Switch to receiving mode. */
+        if (! nrf24_listen (nrf))
+            return 0;
+    }
+
+    /* Drain FIFO until empty, keeping the most recent payload in `buffer`. */
+    while (!(nrf24_read_register (nrf, FIFO_STATUS) & BIT (RX_EMPTY)))
+    {
+        uint8_t payload_len = nrf->payload_size;
+
+        if (nrf->dynamic_payloads_enabled)
+        {
+            /* Read variable payload width. */
+            uint8_t cmd = R_RX_PL_WID;
+            uint8_t wid = 0;
+            spi_transfer_t t_wid[] =
+            {
+                {&cmd, &status, 1},
+                {0, &wid, 1}
+            };
+            spi_transact (nrf->spi, t_wid, 2);
+            payload_len = wid;
+
+            /* Sanity check width.  If invalid, flush this payload and continue. */
+            if (payload_len == 0 || payload_len > PAYLOAD_SIZE_MAX)
+            {
+                nrf24_write_command (nrf, FLUSH_RX);
+                continue;
+            }
+        }
+
+        /* Read the payload. */
+        uint8_t cmd2 = R_RX_PAYLOAD;
+        spi_transfer_t t_read[] =
+        {
+            {&cmd2, &status, 1},
+            {0, tmp, payload_len}
+        };
+        spi_transact (nrf->spi, t_read, 2);
+
+        /* Overwrite user buffer with this payload (keep latest). */
+        if (buffer && len)
+        {
+            uint8_t copy_len = payload_len;
+            if (copy_len > len)
+                copy_len = len;
+            memcpy (buffer, tmp, copy_len);
+        }
+
+        last_len = payload_len;
+        got = true;
+    }
+
+    if (! got)
+        return 0;
+
+    /* Clear RX_DR status once we've drained the FIFO. */
+    nrf24_write_register (nrf, STATUS, BIT (RX_DR));
+
+    return last_len;
+}
+
+
 void nrf24_set_address (nrf24_t *nrf, uint64_t address)
 {
     for (int i = 0; i < 5; i++)
