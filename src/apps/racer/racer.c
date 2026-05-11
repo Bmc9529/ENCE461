@@ -28,30 +28,25 @@ static const button_cfg_t button1_cfg =
     .pio = BUTTON_PIO
 };
 
-int main (void) {
-    int flash_ticks = 0;
-    int comm_ticks = 0;
-    int channel_check_ticks = 0;
-
-    button_t button1;
-    /* Initialise button.  */
-    button1 = button_init (&button1_cfg);
-    button_poll_count_set (BUTTON_POLL_COUNT (BUTTON_POLL_RATE));
+void init_hardware(void) {
+    // Sets all pins to a safe active state, eg output low to save power and avoid floating inputs. 
+    // Should be done before any other init. So that it can be overridden.
+    // ugc_pins_init();
 
 
     ugc_led_init();
     // Redirect stdio to USB serial, do before other inits so panic works
-    ugc_set_green_led(1);
+    ugc_set_green_led(true);
     usb_serial_stdio_init ();
     // just to make it look alive
     delay_ms(500);
-    ugc_set_green_led(0);
-    ugc_set_red_led(1);
+    ugc_set_green_led(false);
+    ugc_set_red_led(true);
     delay_ms(500);
-    ugc_set_red_led(0);
-    ugc_set_green_led(1);
+    ugc_set_red_led(false);
+    ugc_set_green_led(true);
 
-    ugc_set_green_led(0);
+    ugc_set_green_led(false);
     delay_ms(3000); // Delay for CDC enumeration.
 
     printf("Starting racer...\r\n");
@@ -70,6 +65,20 @@ int main (void) {
     panic_message("Racer started successfully", PANIC_LEVEL_INFO);
     printf("Entering main loop...\r\n");
     delay_ms(100);
+}
+
+int main (void) {
+    int flash_ticks = 0;
+    int comm_ticks = 0;
+    int channel_check_ticks = 0;
+
+    button_t button1;
+    /* Initialise button.  */
+    button1 = button_init (&button1_cfg);
+    button_poll_count_set (BUTTON_POLL_COUNT (BUTTON_POLL_RATE));
+
+    init_hardware();
+    
     while (1) {
         pacer_wait ();
         comm_ticks++;

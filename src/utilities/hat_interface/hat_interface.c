@@ -25,7 +25,7 @@ static nrf24_cfg_t nrf24_cfg =
 {
     .channel = BASE_RADIO_CHANNEL,
     .address = RADIO_ADDRESS,
-    .payload_size = RADIO_PAYLOAD_SIZE,
+    .payload_size = RADIO_PAYLOAD_SIZE, // Should chuck this to the expected payload size and verify. Actually also fucks with Tx for some fucking reason
     .ce_pio = RADIO_CE_PIO,
     .irq_pio = RADIO_IRQ_PIO,
     .spi = {
