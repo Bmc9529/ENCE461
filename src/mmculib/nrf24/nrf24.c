@@ -267,18 +267,22 @@ nrf24_t *nrf24_init (nrf24_cfg_t *cfg)
 
     delay_ms (5);
 
+    // Sets number of btytes in rx payload for pipe 0. Only pipe 0 is used in this library.
     if (! nrf24_write_register_verify (nrf, RX_PW_P0, nrf->payload_size))
         return false;
 
+    // Should check if CRC check is enabled.
     if (! nrf24_write_register_verify (nrf, CONFIG, BIT (EN_CRC)))
         return false;
 
-    // Set the maximum number of retransmissions (15).
+    // Set the maximum number of retransmissions (15) and timeout 1.5ms.
     nrf24_set_retries (nrf, 5, 15);
 
     // set output power to max (0 dBm).
     nrf24_set_pa_level (nrf, 3);
 
+
+    // I dont know why it sets it to this first, doesnt seem to be documented in datasheet.
     if (nrf24_set_data_rate (nrf, RF24_250KBPS))
         nrf->p_variant = true;
 
@@ -471,6 +475,7 @@ uint8_t nrf24_write (nrf24_t *nrf, const void *buffer, uint8_t len)
 
     spi_transact (nrf->spi, transfers, blank_len == 0 ? 2 : 3);
 
+    // This is bad as it stops sending if Tx has more in buffer
     // A high pulse (10 us min) starts transmission.
     pio_output_set (nrf->ce_pio, true);
     DELAY_US (15);
