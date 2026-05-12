@@ -1,0 +1,6 @@
+RACER_INTERFACE_DIR = $(UTILITIES_DIR)/racer_interface
+
+VPATH += $(RACER_INTERFACE_DIR)
+INCLUDES += -I$(RACER_INTERFACE_DIR)
+
+SRC += racer_interface.c

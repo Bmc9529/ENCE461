@@ -1,5 +1,6 @@
 PERIPHERALS = pit
-DRIVERS =
+DRIVERS =usb_serial pacer panic nrf24 button adxl345
+UTILITIES = imu_layer imu_map motor_mix racer_interface
 SRC = hat.c
 
 # Use low level of optimisation to simplify debugging

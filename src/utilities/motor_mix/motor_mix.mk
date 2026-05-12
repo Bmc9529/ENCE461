@@ -1,0 +1,6 @@
+MOTOR_MIX_DIR = $(UTILITIES_DIR)/motor_mix
+
+VPATH += $(MOTOR_MIX_DIR)
+INCLUDES += -I$(MOTOR_MIX_DIR)
+
+SRC += motor_mix.c

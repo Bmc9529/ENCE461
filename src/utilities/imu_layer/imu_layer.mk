@@ -1,0 +1,6 @@
+IMU_LAYER_DIR = $(UTILITIES_DIR)/imu_layer
+
+VPATH += $(IMU_LAYER_DIR)
+INCLUDES += -I$(IMU_LAYER_DIR)
+
+SRC += imu_layer.c

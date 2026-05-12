@@ -1,0 +1,6 @@
+IMU_MAP_DIR = $(UTILITIES_DIR)/imu_map
+
+VPATH += $(IMU_MAP_DIR)
+INCLUDES += -I$(IMU_MAP_DIR)
+
+SRC += imu_map.c
