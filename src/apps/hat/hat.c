@@ -1,6 +1,4 @@
-/* File:   main.c
-   Reads the ADXL345 IMU and transmits motor demands to the racer over radio.
-*/
+
 #include "target.h"
 #include "pio.h"
 #include "pacer.h"

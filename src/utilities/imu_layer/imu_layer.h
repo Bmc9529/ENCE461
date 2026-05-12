@@ -3,10 +3,7 @@
 
 #include "motor_mix.h"  // Motor typedef
 
-/**
- * Initialise the TWI bus and ADXL345.
- * Calls panic() on failure. Call once during hardware init.
- */
+
 void imu_layer_init(void);
 
 /**
