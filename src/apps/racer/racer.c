@@ -17,7 +17,7 @@
 
 #define PACER_RATE 1000 // Hz eg 1ms per tick
 #define LED_FLASH_RATE 1
-#define COMM_RATE 20 * 2 // 20Hz comms but checks at 40Hz to avoid missing packets
+#define COMM_RATE (20 * 2) // 20Hz comms but checks at 40Hz to avoid missing packets
 #define COMM_CHANNEL_CHECK_TICK (PACER_RATE*5)  // Check the channel every 1 second, to allow changing channels with the dip switches without needing to reset the carhat.
 
 #define BUTTON_POLL_RATE 100
@@ -62,8 +62,9 @@ void init_hardware(void) {
 #if USB_MOTOR_CONTROL
     udmc_prompt_command ();
 #endif
-    panic_message("Racer started successfully", PANIC_LEVEL_INFO);
-    printf("Entering main loop...\r\n");
+    panic_message("Racer initialized successfully", PANIC_LEVEL_INFO);
+    delay_ms(100);
+    printf("Entering main loop...\r\n\n");
     delay_ms(100);
 }
 
@@ -78,7 +79,6 @@ int main (void) {
     button_poll_count_set (BUTTON_POLL_COUNT (BUTTON_POLL_RATE));
 
     init_hardware();
-    
     while (1) {
         pacer_wait ();
         comm_ticks++;
@@ -112,6 +112,7 @@ int main (void) {
         if (button_pushed_p (button1))
         {
             pio_output_toggle(LED_ERROR_PIO);
+            uhi_transmit_task();
             printf("BUMPER PRESSED\r\n");
         }
     }
