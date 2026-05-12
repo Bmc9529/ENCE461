@@ -5,6 +5,7 @@
 #include "delay.h"
 #include "usb_serial.h"
 #include "panic.h"
+#include "motor_mix.h"
 
 #include "imu_layer.h"
 #include "racer_interface.h"
@@ -56,7 +57,7 @@ int main(void)
         {
             ticks = 0;
     
-            Motor controls = imu_layer_read();
+            Motor controls = imu_layer_read(); //idk about why that is greyed out
             racer_interface_send(controls);
         }
     }
