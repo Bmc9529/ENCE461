@@ -28,7 +28,7 @@
 #define TWI_TIMEOUT_US_DEFAULT 10000
 
 /* USB  */
-//#define USB_VBUS_PIO PA5_PIO
+#define USB_VBUS_PIO PB13_PIO // PB13?
 #define USB_CURRENT_MA 500
 
 
@@ -43,7 +43,6 @@
 #define ANALOG_AD7 PB_3
 #define ANALOG_AD8 PA21_PIO
 #define VBAT_SENSE PA17_PIO // On an analog channel AD0
-#define USB_DETECT PB13_PIO
 
 #define BUMPER_SW PA16_PIO
 

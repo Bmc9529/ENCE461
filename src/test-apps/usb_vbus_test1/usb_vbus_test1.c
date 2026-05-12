@@ -14,9 +14,11 @@
 /* Define LED flash rate in Hz.  */
 #define LED_FLASH_RATE 2
 
-#ifndef UDP_VBUS_PIO
-#define UDP_VBUS_PIO BUTTON_PIO
-#endif
+// UDP_VBUS_PIO isnt defined anywhere I have no idea what this is for
+// #ifndef UDP_VBUS_PIO
+// #define UDP_VBUS_PIO BUTTON_PIO
+// #define PIO_INPUT PIO_PULLUP
+// #endif
 
 int
 main (void)
@@ -25,24 +27,24 @@ main (void)
 
     pio_config_set (LED_ERROR_PIO, PIO_OUTPUT_LOW);
     pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_LOW);
-    pio_config_set (UDP_VBUS_PIO, PIO_INPUT);
+    pio_config_set (USB_VBUS_PIO, PIO_INPUT);
 
     pacer_init (LOOP_POLL_RATE);
     flash_ticks = 0;
 
     while (1)
     {
-	pacer_wait ();
+        pacer_wait ();
 
         // Turn on error LED if VBUS not detected
-        pio_output_set (LED_ERROR_PIO, ! pio_input_get (UDP_VBUS_PIO));
+        pio_output_set (LED_ERROR_PIO, ! pio_input_get (USB_VBUS_PIO));
 
         // Flash status LED
-	flash_ticks++;
-	if (flash_ticks >= LOOP_POLL_RATE / (LED_FLASH_RATE * 2))
-	{
-	    flash_ticks = 0;
-	    pio_output_toggle (LED_STATUS_PIO);
-	}
+        flash_ticks++;
+        if (flash_ticks >= LOOP_POLL_RATE / (LED_FLASH_RATE * 2))
+        {
+            flash_ticks = 0;
+            pio_output_toggle (LED_STATUS_PIO);
+        }
     }
 }
