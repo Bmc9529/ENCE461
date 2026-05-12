@@ -415,7 +415,8 @@ nrf24_read_latest (nrf24_t *nrf, void *buffer, uint8_t len)
             /* Sanity check width.  If invalid, flush this payload and continue. */
             if (payload_len == 0 || payload_len > PAYLOAD_SIZE_MAX)
             {
-                nrf24_write_command (nrf, FLUSH_RX);
+                nrf24_flush_rx (nrf);
+
                 continue;
             }
         }
