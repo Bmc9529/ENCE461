@@ -46,9 +46,7 @@ void check_operating_channel(void) {
     uint8_t channel = BASE_RADIO_CHANNEL + (pio_input_get(RADIO_FREQ_1) ? 0 : 1) + (pio_input_get(RADIO_FREQ_2) ? 0 : 2) + (pio_input_get(RADIO_FREQ_3) ? 0 : 4) + (pio_input_get(RADIO_FREQ_4) ? 0 : 8);
     // Changes channel of nrf to match the dip switch settings, so that the carhat can be used with other cars on different channels without needing to recompile.
     if (nrf24_set_channel(nrf, channel)) {
-        if (channel != BASE_RADIO_CHANNEL) {
-            printf("Operating on channel %d\r\n", channel);
-        }
+        printf("Operating on channel %d\r\n", channel);
     } else {
         panic_message("Failed to set NRF24L01+ channel", PANIC_LEVEL_ERROR);
     }
@@ -95,5 +93,21 @@ void uhi_receive_task(void) {
     } else {
         // Since someone else could be sending on the same channel it shouldnt be a high level error.
         panic_message("Payload too short", PANIC_LEVEL_INFO);
+    }
+}
+
+void uhi_transmit_task(void) {
+    // Sends that the bumper has been pressed
+    char buffer[RADIO_PAYLOAD_SIZE + 1];
+
+    // Should send, uint16_t count, and crc/encryption. The act of sending a message should be enough.
+    snprintf (buffer, sizeof (buffer), "Hello %d\r\n", count++);
+
+    if (! nrf24_write (nrf, buffer, RADIO_PAYLOAD_SIZE)) {
+        panic_message("Issue sending payload", PANIC_LEVEL_INFO);
+    }
+
+    if (! nrf24_listen(nrf)) {
+        panic_message("Failed to listen after transmit", PANIC_LEVEL_WARNING);
     }
 }
