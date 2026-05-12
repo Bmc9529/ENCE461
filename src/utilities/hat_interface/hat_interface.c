@@ -14,11 +14,17 @@
 #include "panic.h"
 #include <math.h>
 
+#include <stdint.h>
+#include <string.h>
+
 #include "motor_layer.h"
 
 #define BASE_RADIO_CHANNEL 100
 #define RADIO_ADDRESS 0x0123456789LL
 #define RADIO_PAYLOAD_SIZE 32
+//number of data bytes we use for simple count messages
+#define UHI_RX_DATA_LEN 4
+#define UHI_RX_TOTAL_LEN (UHI_RX_DATA_LEN + 1) /* data + 1-byte auth tag */
 
 
 static nrf24_cfg_t nrf24_cfg =
@@ -39,6 +45,32 @@ static nrf24_cfg_t nrf24_cfg =
 };
 
 static nrf24_t *nrf;
+static uint16_t uhi_tx_count = 0;
+
+/*
+ * Simple one-byte auth tag using a single compile-time key byte.
+ * Intended only as a lightweight anti-spoof check for the competition.
+ * Change `UHI_AUTH_KEY` to a project-specific value before compiling.
+ */
+static const uint8_t UHI_AUTH_KEY = 0x3A; /* single-byte shared key */
+
+uint8_t uhi_generate_auth_tag(const uint8_t *data, size_t len) {
+    /* Very simple byte-folding: start with key, mix each byte, return final byte */
+    uint8_t acc = UHI_AUTH_KEY;
+    for (size_t i = 0; i < len; ++i) {
+        acc = (uint8_t)((acc * 31u) ^ data[i]);
+    }
+    acc ^= (uint8_t)len;
+    return acc;
+}
+
+int uhi_verify_auth_tag(const uint8_t *data_with_tag, size_t len_with_tag) {
+    if (len_with_tag == 0) return 0;
+    size_t data_len = len_with_tag - 1;
+    uint8_t expected = uhi_generate_auth_tag(data_with_tag, data_len);
+    uint8_t received = data_with_tag[data_len];
+    return expected == received;
+}
 
 
 void check_operating_channel(void) {
@@ -79,11 +111,27 @@ void uhi_receive_task(void) {
 
     payload_len = nrf24_read (nrf, buffer, RADIO_PAYLOAD_SIZE);
 
-    if (payload_len >= 4) {
-        // expecting a payload of the format: count (2 bytes), duty_axial (1 byte), duty_transverse (1 byte). 
-        //The count is a uint16_t, and the duties are int8_t, to allow for negative values for reverse direction. 
-        //We use a compact binary format to minimise the payload size and allow for more complex commands in the future if needed.
-        buffer[payload_len] = 0; // Set the byte after the payload to 0 to ensure it is null-terminated before printing as a string.
+    /* We use a fixed short message format (UHI_TOTAL_LEN). Some nrf drivers
+     * return the configured payload size (32) even when the transmitter sent
+     * fewer bytes. Use the expected length for verification/parsing.
+     */
+    size_t expected_len = UHI_RX_TOTAL_LEN;
+    if (payload_len < expected_len) {
+        panic_message("Payload too short", PANIC_LEVEL_INFO);
+        return;
+    }
+
+    /* Verify auth tag (use only the expected length) */
+    if (!uhi_verify_auth_tag((uint8_t *)buffer, expected_len)) {
+        panic_message("Auth tag mismatch - dropping packet", PANIC_LEVEL_INFO);
+        return;
+    }
+
+    /* Now handle the payload contents (data is expected_len-1 bytes) */
+    size_t data_len = expected_len - 1;
+    buffer[data_len] = 0; // Null-terminate for safe printing if it's text
+
+    if (data_len >= 4) {
         packet_count = (uint16_t)buffer[0] | ((uint16_t)buffer[1] << 8); // little-endian
         duty_axial = (int8_t)buffer[2];
         duty_transverse = (int8_t)buffer[3];
@@ -91,8 +139,8 @@ void uhi_receive_task(void) {
         uml_set_motor(1, duty_transverse > 0, (uint8_t)(duty_transverse > 0 ? duty_transverse : -duty_transverse));  
         printf("c:%hu, da:%hhd, dt:%hhd\r\n\n", packet_count, duty_axial, duty_transverse);
     } else {
-        // Since someone else could be sending on the same channel it shouldnt be a high level error.
-        panic_message("Payload too short", PANIC_LEVEL_INFO);
+        /* Treat as printable message */
+        printf("rx: %s\r\n", buffer);
     }
 }
 
@@ -100,10 +148,20 @@ void uhi_transmit_task(void) {
     // Sends that the bumper has been pressed
     char buffer[RADIO_PAYLOAD_SIZE + 1];
 
-    // Should send, uint16_t count, and crc/encryption. The act of sending a message should be enough.
-    snprintf (buffer, sizeof (buffer), "Hello %d\r\n", count++);
+    /* Send binary uint16_t count (little-endian) and append 1-byte auth tag. */
+    uint16_t cnt = uhi_tx_count++;
+    buffer[0] = (char)(cnt & 0xFFu);
+    buffer[1] = (char)((cnt >> 8) & 0xFFu);
 
-    if (! nrf24_write (nrf, buffer, RADIO_PAYLOAD_SIZE)) {
+    /* two data bytes */
+    size_t data_len = 2;
+
+    /* append one-byte auth tag */
+    uint8_t tag = uhi_generate_auth_tag((const uint8_t *)buffer, data_len);
+    buffer[2] = (char)tag;
+    size_t total_len = data_len + 1; /* =3 */
+
+    if (! nrf24_write (nrf, buffer, (uint8_t)total_len)) {
         panic_message("Issue sending payload", PANIC_LEVEL_INFO);
     }
 
