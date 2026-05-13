@@ -1,0 +1,6 @@
+BUZZER_DIR = $(UTILITIES_DIR)/buzzer
+
+VPATH += $(BUZZER_DIR)
+INCLUDES += -I$(BUZZER_DIR)
+
+SRC += buzzer.c

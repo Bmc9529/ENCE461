@@ -6,6 +6,7 @@
 #include "usb_serial.h"
 #include "panic.h"
 #include "motor_mix.h"
+#include "buzzer.h"
 
 #include "imu_layer.h"
 #include "racer_interface.h"
@@ -28,6 +29,10 @@ void init_hardware(void)
 
     printf("IMU init...");
     imu_layer_init();
+    printf("...success\r\n");
+
+    printf("Buzzer init...");
+    buzzer_init();              
     printf("...success\r\n");
 
     printf("Radio init...");
@@ -59,6 +64,11 @@ int main(void)
     
             Motor controls = imu_layer_read(); //idk about why that is greyed out
             racer_interface_send(controls);
+
+            if (controls.motor_r == 100 || controls.motor_l == 100)
+            buzzer_on();
+            else
+                buzzer_off();
         }
     }
 }
