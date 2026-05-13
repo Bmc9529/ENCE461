@@ -532,8 +532,10 @@ uint8_t nrf24_write (nrf24_t *nrf, const void *buffer, uint8_t len)
 
     // Power up transmitter and set PRIM low.
     if (! nrf24_write_register_verify (nrf, CONFIG,
-                                      (nrf24_read_register (nrf, CONFIG) | BIT (PWR_UP)) & ~BIT (PRIM_RX)))
+                                      (nrf24_read_register (nrf, CONFIG) | BIT (PWR_UP)) & ~BIT (PRIM_RX))) {
         return 0;
+    }
+        
     delay_ms (TPD_TO_STDBY);
 
     if (len > nrf->payload_size)
@@ -593,8 +595,10 @@ uint8_t nrf24_write (nrf24_t *nrf, const void *buffer, uint8_t len)
 
     // If had no auto acknowledge, then cannot guarantee that the
     // transmitted data packet was received.
-    if (! (status & BIT (TX_DS)))
+    if (! (status & BIT (TX_DS))) {
         return 0;
+    }
+    
 
     // Return number of bytes transmitted.
     return nrf->payload_size; // TODO: ANDRE: Should this be 'len'?

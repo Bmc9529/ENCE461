@@ -17,7 +17,7 @@
 
 #define PACER_RATE 1000 // Hz eg 1ms per tick
 #define LED_FLASH_RATE 1
-#define COMM_RATE (20 * 2) // 20Hz comms but checks at 40Hz to avoid missing packets
+#define COMM_RATE (100) // 20Hz comms but checks at 40Hz to avoid missing packets
 #define COMM_CHANNEL_CHECK_TICK (PACER_RATE*5)  // Check the channel every 1 second, to allow changing channels with the dip switches without needing to reset the carhat.
 
 #define BUTTON_POLL_RATE 100

@@ -20,7 +20,7 @@
 #include "motor_layer.h"
 
 #define BASE_RADIO_CHANNEL 100
-#define RADIO_ADDRESS 0x0123456789LL
+#define RADIO_ADDRESS 0x0123456777LL
 #define RADIO_PAYLOAD_SIZE 32
 //number of data bytes we use for simple count messages
 #define UHI_RX_DATA_LEN 4
@@ -115,33 +115,34 @@ void uhi_receive_task(void) {
      * return the configured payload size (32) even when the transmitter sent
      * fewer bytes. Use the expected length for verification/parsing.
      */
-    size_t expected_len = UHI_RX_TOTAL_LEN;
-    if (payload_len < expected_len) {
-        panic_message("Payload too short", PANIC_LEVEL_INFO);
-        return;
-    }
+    // size_t expected_len = UHI_RX_TOTAL_LEN;
+    // if (payload_len < expected_len) {
+    //     panic_message("Payload too short", PANIC_LEVEL_INFO);
+    //     return;
+    // }
 
-    /* Verify auth tag (use only the expected length) */
-    if (!uhi_verify_auth_tag((uint8_t *)buffer, expected_len)) {
-        panic_message("Auth tag mismatch - dropping packet", PANIC_LEVEL_INFO);
-        return;
-    }
+    // /* Verify auth tag (use only the expected length) */
+    // if (!uhi_verify_auth_tag((uint8_t *)buffer, expected_len)) {
+    //     panic_message("Auth tag mismatch - dropping packet", PANIC_LEVEL_INFO);
+    //     return;
+    // }
 
     /* Now handle the payload contents (data is expected_len-1 bytes) */
-    size_t data_len = expected_len - 1;
+    // size_t data_len = expected_len - 1;
+    size_t data_len = 4;
     buffer[data_len] = 0; // Null-terminate for safe printing if it's text
 
-    if (data_len >= 4) {
+    if (payload_len >= 4) {
         packet_count = (uint16_t)buffer[0] | ((uint16_t)buffer[1] << 8); // little-endian
         duty_axial = (int8_t)buffer[2];
         duty_transverse = (int8_t)buffer[3];
         uml_set_motor(0, duty_axial > 0, (uint8_t)(duty_axial > 0 ? duty_axial : -duty_axial));      
         uml_set_motor(1, duty_transverse > 0, (uint8_t)(duty_transverse > 0 ? duty_transverse : -duty_transverse));  
         printf("c:%hu, da:%hhd, dt:%hhd\r\n\n", packet_count, duty_axial, duty_transverse);
-    } else {
-        /* Treat as printable message */
-        printf("rx: %s\r\n", buffer);
-    }
+    } //else {
+    //     /* Treat as printable message */
+    //     printf("rx: %s\r\n", buffer);
+    // }
 }
 
 void uhi_transmit_task(void) {
@@ -154,16 +155,21 @@ void uhi_transmit_task(void) {
     buffer[1] = (char)((cnt >> 8) & 0xFFu);
 
     /* two data bytes */
-    size_t data_len = 2;
+    size_t data_len = 2; //magic number
 
-    /* append one-byte auth tag */
-    uint8_t tag = uhi_generate_auth_tag((const uint8_t *)buffer, data_len);
-    buffer[2] = (char)tag;
-    size_t total_len = data_len + 1; /* =3 */
+    // /* append one-byte auth tag */
+    // uint8_t tag = uhi_generate_auth_tag((const uint8_t *)buffer, data_len);
+    // buffer[2] = (char)tag;
+    // size_t total_len = data_len + 1; /* =3 */
+    size_t total_len = data_len; 
 
-    if (! nrf24_write (nrf, buffer, (uint8_t)total_len)) {
-        panic_message("Issue sending payload", PANIC_LEVEL_INFO);
+    while (! nrf24_write (nrf, buffer, (uint8_t)total_len)) {
+        panic_message("Issue TX, retrying...", PANIC_LEVEL_INFO);
+        delay_ms(1);
     }
+    // if (! nrf24_write (nrf, buffer, (uint8_t)total_len)) {
+    //     panic_message("Issue sending payload", PANIC_LEVEL_INFO);
+    // }
 
     if (! nrf24_listen(nrf)) {
         panic_message("Failed to listen after transmit", PANIC_LEVEL_WARNING);
