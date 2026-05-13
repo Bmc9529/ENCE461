@@ -31,8 +31,9 @@ static const button_cfg_t button1_cfg =
 void init_hardware(void) {
     // Sets all pins to a safe active state, eg output low to save power and avoid floating inputs. 
     // Should be done before any other init. So that it can be overridden.
-    // ugc_pins_init();
+    ugc_pins_init();
 
+    delay_ms(100); // Just to make sure everything is stable before we start doing things. Also gives us a chance to see the initial LED state before we start flashing them.
 
     ugc_led_init();
     // Redirect stdio to USB serial, do before other inits so panic works
@@ -65,7 +66,7 @@ void init_hardware(void) {
     panic_message("Racer initialized successfully", PANIC_LEVEL_INFO);
     delay_ms(100);
     printf("Entering main loop...\r\n\n");
-    delay_ms(100);
+    delay_ms(1000);
 }
 
 int main (void) {
@@ -74,11 +75,14 @@ int main (void) {
     int channel_check_ticks = 0;
 
     button_t button1;
+    // Initialise hardware and peripherals. 
+    //if you want any init add it in here or after this function as it sets pins to defaults states.
+    init_hardware();
+
     /* Initialise button.  */
     button1 = button_init (&button1_cfg);
     button_poll_count_set (BUTTON_POLL_COUNT (BUTTON_POLL_RATE));
 
-    init_hardware();
     while (1) {
         pacer_wait ();
         comm_ticks++;

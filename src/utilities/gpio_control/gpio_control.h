@@ -8,6 +8,8 @@
 #ifndef GPIO_CONTROL_H
 #define GPIO_CONTROL_H
 
+void ugc_pins_init(void);
+
 void ugc_led_init(void);
 
 void ugc_set_green_led(bool on);

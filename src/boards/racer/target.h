@@ -40,7 +40,7 @@
 
 
 /* General  */
-#define ANALOG_AD7 PB_3
+#define ANALOG_AD7 PB3_PIO
 #define ANALOG_AD8 PA21_PIO
 #define VBAT_SENSE PA17_PIO // On an analog channel AD0
 

@@ -64,6 +64,6 @@ int main (void)
         if (! nrf24_write (nrf, buffer, RADIO_PAYLOAD_SIZE))
             ugc_set_red_led(true);
         else
-            ugc_set_red_led();
+            ugc_set_red_led(false);
     }
 }
