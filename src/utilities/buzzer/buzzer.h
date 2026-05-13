@@ -1,6 +1,4 @@
-/** @file   buzzer.h
-    @brief  Simple piezo buzzer driver using PWM on PWM_H_0 (PA0)
-*/
+
 #ifndef BUZZER_H
 #define BUZZER_H
 

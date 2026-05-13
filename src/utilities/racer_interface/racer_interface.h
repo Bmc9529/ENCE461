@@ -8,6 +8,10 @@
 #ifndef RACER_INTERFACE_H
 #define RACER_INTERFACE_H
 
+#include <stdint.h>
+#include <stdbool.h>
+
+
 #include "motor_mix.h"  // Motor typedef
 
 void racer_interface_init(void);
@@ -18,5 +22,7 @@ void racer_interface_init(void);
  * @param controls  Motor struct containing left and right demands.
  */
 void racer_interface_send(Motor controls);
+
+bool racer_interface_receive(uint16_t *packet_count_out);
 
 #endif /* RACER_INTERFACE_H */

@@ -5,13 +5,26 @@
 #include "panic.h"
 #include "delay.h"
 #include "stdio.h"
+#include <stdint.h>
+#include <stdbool.h>
 
 #define RADIO_CHANNEL       100
-#define RADIO_ADDRESS       0x0123456789LL
+#define RADIO_ADDRESS       0x0123456777LL
 #define RADIO_PAYLOAD_SIZE  32
 
 static nrf24_t *nrf;
 static uint16_t packet_count = 0;
+
+static const uint8_t UHI_AUTH_KEY = 0x3A; /* single-byte shared key */
+
+static uint8_t generate_auth_tag(const uint8_t *data, size_t len)
+{
+    uint8_t acc = UHI_AUTH_KEY;
+    for (size_t i = 0; i < len; i++)
+        acc = (uint8_t)((acc * 31u) ^ data[i]);
+    acc ^= (uint8_t)len;
+    return acc;
+}
 
 void racer_interface_init(void)
 {
@@ -41,8 +54,10 @@ void racer_interface_init(void)
 #endif
 
     nrf = nrf24_init(&nrf24_cfg);
-    if (!nrf)
+    if (!nrf) {
         panic(LED_ERROR_R_PIO, 2);
+    }
+
 }
 
 void racer_interface_send(Motor controls)
@@ -56,5 +71,34 @@ void racer_interface_send(Motor controls)
     packet_count++;
 
     if (!nrf24_write(nrf, buffer, RADIO_PAYLOAD_SIZE))
+    {
         printf("ERROR: radio transmit failed (packet %d)\r\n", packet_count);
+    }
+    nrf24_listen(nrf);
+}
+
+bool racer_interface_receive(uint16_t *packet_count_out)
+{
+    char buffer[RADIO_PAYLOAD_SIZE + 1];
+    uint8_t bytes;
+    printf("interface_receive called, %hn\n", packet_count_out);
+    bytes = nrf24_read(nrf, buffer, RADIO_PAYLOAD_SIZE);
+    if (bytes == 0)
+    {
+        return false;
+    }
+
+    // uint8_t expected = generate_auth_tag((uint8_t *)buffer, 2);
+    // if (expected != (uint8_t)buffer[2])
+    // {
+    //     printf("WARN: racer rx auth mismatch - dropping\r\n");
+    //     return false;
+    // }
+
+    if (packet_count_out)
+    {
+        *packet_count_out = (uint16_t)buffer[0] | ((uint16_t)buffer[1] << 8);
+        return true;
+    }
+    return false;
 }
