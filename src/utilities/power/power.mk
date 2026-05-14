@@ -1,0 +1,6 @@
+POWER_DIR = $(UTILITIES_DIR)/power
+
+VPATH += $(POWER_DIR)
+INCLUDES += -I$(POWER_DIR)
+
+SRC += power.c
