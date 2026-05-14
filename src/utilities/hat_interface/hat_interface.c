@@ -107,7 +107,7 @@ void uhi_receive_task(void) {
 
     static uint16_t prev_packet_count = 0; // For detecting missed packets, if we want to add that in the future.
     uint16_t packet_count = 0;
-    int8_t duty_axial, duty_transverse = 0;
+    int8_t duty_right, duty_left = 0;
 
     payload_len = nrf24_read (nrf, buffer, RADIO_PAYLOAD_SIZE);
 
@@ -133,10 +133,10 @@ void uhi_receive_task(void) {
     buffer[data_len] = 0; // Null-terminate for safe printing if it's text
 
     packet_count = (uint16_t)buffer[0] | ((uint16_t)buffer[1] << 8); // little-endian
-    duty_axial = (int8_t)buffer[2];
-    duty_transverse = (int8_t)buffer[3];
-    uml_set_motor(0, duty_axial > 0, (uint8_t)(duty_axial > 0 ? duty_axial : -duty_axial));      
-    uml_set_motor(1, duty_transverse > 0, (uint8_t)(duty_transverse > 0 ? duty_transverse : -duty_transverse));  
+    duty_right = (int8_t)buffer[2];
+    duty_left = (int8_t)buffer[3];
+    uml_set_motor(0, duty_right > 0, (uint8_t)(duty_right > 0 ? duty_right : -duty_right));      
+    uml_set_motor(1, duty_left > 0, (uint8_t)(duty_left > 0 ? duty_left : -duty_left));  
 }
 
 void uhi_transmit_task(void) {
