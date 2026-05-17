@@ -1,4 +1,3 @@
-
 #include "target.h"
 #include "pio.h"
 #include "pacer.h"
@@ -7,6 +6,7 @@
 #include "panic.h"
 #include "motor_mix.h"
 #include "buzzer.h"
+#include "led_tape_drive.h"
 
 #include "imu_layer.h"
 #include "racer_interface.h"
@@ -14,7 +14,8 @@
 #define PACER_RATE              1000
 #define WRITE_RATE              20
 #define READ_RATE               500
-#define COMM_CHANNEL_CHECK_TICK (PACER_RATE * 5)  // Re-check channel every 5 s
+#define LED_RATE                30
+#define COMM_CHANNEL_CHECK_TICK (PACER_RATE * 5)
 
 
 void init_hardware(void)
@@ -34,7 +35,7 @@ void init_hardware(void)
     printf("...success\r\n");
 
     printf("Buzzer init...");
-    buzzer_init();              
+    buzzer_init();
     printf("...success\r\n");
 
     printf("Radio init...");
@@ -53,24 +54,32 @@ int main(void)
 {
     int write_ticks = 0;
     int read_ticks = 10;
+    int led_ticks = 0;
+
+
+    ledtape_init();
+    ledtape_solid(255, 255, 0);  // green
+    ledtape_update();
+
 
     init_hardware();
+
 
     while (1)
     {
         pacer_wait();
         write_ticks++;
         read_ticks++;
-    
-        
+        led_ticks++;
+
         if (write_ticks >= PACER_RATE / WRITE_RATE)
         {
             write_ticks = 0;
-    
-            Motor controls = imu_layer_read(); //idk about why that is greyed out
-            racer_interface_send(controls);
 
+            Motor controls = imu_layer_read();
+            racer_interface_send(controls);
         }
+
         if (read_ticks >= PACER_RATE / READ_RATE)
         {
             read_ticks = 0;
@@ -81,5 +90,12 @@ int main(void)
             //     buzzer_off();
         }
 
+
+        if (led_ticks >= PACER_RATE / LED_RATE)
+        {
+            led_ticks = 0;
+            ledtape_update();
+
+        }
     }
 }

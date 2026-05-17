@@ -4,9 +4,11 @@
 #include "buzzer.h"
 #include "pwm.h"
 #include "target.h"
+#include <stddef.h>
 
 #define BUZZER_FREQUENCY_HZ     5000    // 2kHz, audible tone for passive buzzer
-#define BUZZER_DUTY_PPT         700     // 50% duty cycle (500 parts per thousand)
+#define BUZZER_DUTY_PPT         500     // 50% duty cycle (500 parts per thousand)
+
 
 static pwm_t buzzer_pwm;
 
@@ -23,6 +25,7 @@ void buzzer_init(void)
 
     buzzer_pwm = pwm_init(&buzzer_cfg);
 }
+
 
 void buzzer_on(void)
 {
