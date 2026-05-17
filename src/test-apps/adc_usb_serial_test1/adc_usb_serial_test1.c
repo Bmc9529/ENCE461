@@ -20,10 +20,12 @@ static const adc_cfg_t adc_cfg =
     .clock_speed_kHz = 1000
 };
 
+    static adc_t adc;
+
+
 
 int main (void)
 {
-    adc_t adc;
     int count = 0;
 
     pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_HIGH);
@@ -34,6 +36,7 @@ int main (void)
     adc = adc_init (&adc_cfg);
     if (! adc)
         panic (LED_ERROR_PIO, 1);
+    adc_calibrate (adc);
 
     pacer_init (PACER_RATE);
     while (1)

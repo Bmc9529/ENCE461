@@ -10,6 +10,7 @@
 
 // define this to enable direct motor control from USB serial input, for testing without a radio transmitter.
 #define USB_MOTOR_CONTROL 0
+#define RADIO_DEBUG 0
 
 /* This is for the carhat (chart) board configured as a racer!  */
 

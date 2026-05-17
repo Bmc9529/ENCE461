@@ -12,7 +12,8 @@
 #include "pio.h"
 #include "delay.h"
 #include "panic.h"
-#include <math.h>
+
+// #include <math.h>
 
 #include <stdint.h>
 #include <string.h>
@@ -117,13 +118,17 @@ void uhi_receive_task(void) {
      */
     size_t expected_len = UHI_RX_TOTAL_LEN;
     if (payload_len < expected_len) {
+#if RADIO_DEBUG
         panic_message("Payload too short", PANIC_LEVEL_INFO);
+#endif
         return;
     }
 
     /* Verify auth tag (use only the expected length) */
     if (!uhi_verify_auth_tag((uint8_t *)buffer, expected_len)) {
+#if RADIO_DEBUG
         panic_message("Auth tag mismatch - dropping packet", PANIC_LEVEL_INFO);
+#endif
         return;
     }
 

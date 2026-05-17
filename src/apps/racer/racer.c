@@ -10,15 +10,17 @@
 #include "gpio_control.h"
 #include "motor_layer.h"
 #include "hat_interface.h"
+#include "power.h"
 
 #if USB_MOTOR_CONTROL
 #include "direct_motor_control.h"
 #endif
 
 #define PACER_RATE 1000 // Hz eg 1ms per tick
-#define LED_FLASH_RATE 1
-#define COMM_RATE (100) // 20Hz comms but checks at 100Hz to avoid missing packets
+#define LED_FLASH_RATE 1 // Hz
+#define COMM_RATE 100 // 20Hz comms but checks at 100Hz to avoid missing packets
 #define COMM_CHANNEL_CHECK_TICK (PACER_RATE*5)  // Check the channel every 1 second, to allow changing channels with the dip switches without needing to reset the carhat.
+#define POWER_CHECK_RATE 5 // Hz
 
 #define BUTTON_POLL_RATE 100
 
@@ -45,12 +47,10 @@ void init_hardware(void) {
     ugc_set_red_led(true);
     delay_ms(500);
     ugc_set_red_led(false);
-    ugc_set_green_led(true);
-
     ugc_set_green_led(false);
     delay_ms(3000); // Delay for CDC enumeration.
-
     printf("Starting racer...\r\n");
+
     printf("Motors init...\r\n");
     delay_ms(100);
     uml_motors_init();
@@ -58,8 +58,11 @@ void init_hardware(void) {
 
     printf("Comms Starting...\r\n");
     uhi_comms_init();
+
+    printf("Battery Voltage Detection Starting...\r\n");
+    up_battery_detect_init();
+
     pacer_init (PACER_RATE);
-    
 #if USB_MOTOR_CONTROL
     udmc_prompt_command ();
 #endif
@@ -73,6 +76,7 @@ int main (void) {
     int flash_ticks = 0;
     int comm_ticks = 0;
     int channel_check_ticks = 0;
+    int power_check_ticks = 0;
 
     button_t button1;
     // Initialise hardware and peripherals. 
@@ -88,7 +92,8 @@ int main (void) {
         comm_ticks++;
         flash_ticks++;
         channel_check_ticks++;
-
+        power_check_ticks++;
+        
         if (comm_ticks >= PACER_RATE / COMM_RATE) {
             comm_ticks = 0;
             uhi_receive_task ();
@@ -105,6 +110,11 @@ int main (void) {
 #endif
         }
         
+        if (power_check_ticks >= PACER_RATE / POWER_CHECK_RATE) {
+            power_check_ticks = 0;
+            up_battery_detect_task();
+        }
+
         if (channel_check_ticks >= COMM_CHANNEL_CHECK_TICK) {
             channel_check_ticks = 0;
             printf("Checking radio channel...\r\n");
