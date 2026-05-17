@@ -188,23 +188,41 @@ you will have fast decay in one direction and slow decay in the other.
 The capacitor connected to the bootstrap pin must be rated for
 16\,V. The datasheet recommends an X7R dielectric.
 
-\subsection{NRF24L01+ radio}
+\subsection{NRF24L01+ radio module}
 
 \begin{figure}[!h]
   \centering \includegraphics[width=1in]{figs/nrf24.jpg}
-  \caption{Photo of NRF24 radio.  You cannot have any PCB planes or
-    tracks near the antenna.}
+  \caption{Photo of nRF24L01+ radio module.  Note, you cannot have any
+    PCB planes or tracks near the antenna.}
   \label{fig:nrf24}
 \end{figure}
 
-The nRF24 module we provide is actually a tiny PCB with all of the
-high frequency analogue components populated for you. This module
-breaks out the SPI communication pins, the power supply pins, and two
-signal pins that you will need to connect to your microcontroller. The
-CE and IRQ pins can both go to general PIO pins while the SPI pins
-(MOSI, MISO, SCLK, CSN) need to be connected to the SAM4S SPI
-peripheral. The nRF24L01 datasheet is available at
-\url{https://cdn.sparkfun.com/datasheets/Wireless/Nordic/nRF24L01_Product_Specification_v2_0.pdf}.
+The nRF24L01+ module is actually a tiny PCB, containing the nRF24L01
+chip\footnote{
+\url{https://cdn.sparkfun.com/datasheets/Wireless/Nordic/nRF24L01_Product_Specification_v2_0.pdf}},
+antenna and all of the high frequency analogue components populated
+for you. This module breaks out the SPI communication pins, the power
+supply pins, and two signal pins that you will need to connect to your
+microcontroller, see \reftab{radio_pins}.
+
+
+\begin{table}[!h]
+  \centering
+\begin{tabular}{lll}
+  Radio signal & SAMS4 pin & Purpose \\ \hline
+  CE           & Any PIO   & High receive / low transmit \\
+  IRQ          & Any PIO   & Indicates data received \\
+  MOSI         & MOSI      & SPI data; master out/slave in \\
+  MISO         & MISO      & SPI data; master in/slave out \\
+  SCK          & SPCK      & SPI clock \\
+  CSN          & Any PIO   & SPI chip select\footnote{The SAM4S has special chip
+  select pins (NPCS) that can be driven in hardware.  However, the SPI
+  driver will work using any PIO for the chip select.}
+\end{tabular}
+\caption{Radio module pin connections.}
+\label{tab:radio_pins}
+\end{table}
+
 
 As this radio is ultimately an analogue circuit and any noise on the
 power supply can affect the signal quality, we recommend using a
@@ -238,8 +256,10 @@ Bluetooth and WiFi.  A 5 byte address is appended to the start of each
 transmission and the receiver will only respond when the address
 matches.
 
-The radio interfaces to the SAM4S using the SPI bus. The IRQ
-pin is driven low to indicate a packet has been received.
+The radio interfaces to the SAM4S using the SPI bus. The IRQ pin is
+driven low to indicate a packet has been received.  The CE pin is
+driven high to configure the radio as a receiver.  The CE pin is
+driven low to configure the radio as a transmitter.
 
 
 

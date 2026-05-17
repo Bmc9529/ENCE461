@@ -3,7 +3,8 @@
 
 If you plan to use VS Code, make sure you have read the
 \hyperref[vs-code]{VS Code instructions} (section~\ref{vs-code}) before
-reading this chapter.
+reading this chapter. If you are using Windows and want to use the
+command line, read Section~\ref{esl-windows} first.
 
 Your first program to test your board should only flash an LED (the
 hello world equivalent for embedded systems). The key to testing new
@@ -30,13 +31,9 @@ require:
   newer), see \hyperref[toolchain]{toolchain}.
 
 \item
-  An ST-link programmer and 10-wire ribbon cable for programming. You
-  can get the adaptor from Scott Lloyd in the SMT lab. You will need
-  to make your own cable (For a grey ribbon cable, align the red
-  stripe with the small arrow denoting pin 1 on the connector. For a
-  rainbow ribbon cable, connect the brown wire to pin 1.). There are
-  two variants of the ST-link programmer with \textbf{different
-  pinouts} so you may need to customise your programming cable.
+  An ST-link programmer and 10-wire ribbon cable for programming,
+  see \hyperref[ST-link]{ST-link programmer}.
+
 \item
   Plenty of gumption.
 \end{itemize}
@@ -52,11 +49,48 @@ Once you have a working toolchain and the source code installed:
 
 \item See if your SAM4S is running, see \hyperref[openocd]{OpenOCD}.
 
-\item Configure the SAM4s to boot from flash memory, see
+\item Configure the SAM4S to boot from flash memory, see
   \hyperref[booting-from-flash-memory]{booting from flash memory}.
 
-\item Program the SAM4s, see \hyperref[programming]{programming}.
+\item Program the SAM4S, see \hyperref[programming]{programming}.
 \end{enumerate}
+
+
+\section{ST-link programmer}
+\label{ST-link}
+
+
+\begin{figure}[!h]
+  \centering \includegraphics[width=4in]{figs/stlink.jpg}
+  \caption{A Chinese copy of a ST-link programmer.  Unfortunately, the
+    copiers are not consistent with the pinout!}
+  \label{fig:stlink}
+\end{figure}
+
+
+The SAM4S is programmed and debugged using the serial wire debug (SWD)
+protocol.  This requires an ST-link programmer that you can get from
+Scott Lloyd in the SMT lab.
+
+You will need to make your own cable to connect the ST-link programmer
+to your board.  To reduce confusion, for a grey ribbon cable, align
+the red stripe with the small arrow denoting pin 1 on the
+connector. For a rainbow ribbon cable, connect the brown wire to pin
+1.
+
+Note, there are two variants of the ST-link programmer with
+\textbf{different pinouts}, so you may need to customise your
+programming cable.
+
+The ST-programmer provides 3.3\,V to run the SAM4S during programming.
+To reduce confusion, I suggest you disconnect the cable when running
+off a battery or bench power supply.  Otherwise, recycling the power
+will not reset the SAM4S since the ST-programmer will maintain the
+3.3\, power supply.
+
+
+\section{Connecting with OpenOCD}
+\label{openocd}
 
 \begin{figure}
 \input{figs/openocd.schtex}
@@ -65,46 +99,41 @@ Once you have a working toolchain and the source code installed:
 \end{figure}
 
 
-\section{Connecting with OpenOCD}
-\label{openocd}
-
-\begin{figure}[!h]
-  \centering \includegraphics[width=4in]{figs/stlink.jpg}
-  \caption{A Chinese copy of a ST-link programmer.  Unfortunately, the
-    manufacturer is not consistent with the pinout!}
-  \label{fig:stlink}
-\end{figure}
-
-
 \program{OpenOCD} is used to program the SAM4S, see \reffig{openocd
   diagram}.
 
-For this assignment, we use a ST-link programmer to connect to the
-SAM4S using serial wire debug (SWD). This connects to your board with
-a 10-wire ribbon cable and an IDC connector.
+For this assignment, we use a \hyperref[ST-link]{ST-link programmer}
+to connect to the SAM4S using serial wire debug (SWD). This connects
+to your board with a 10-wire ribbon cable and an IDC connector.
 
 \begin{enumerate}
 \item
   Before you start, disconnect the battery and other cables from your
   PCB.
+
 \item
-  Connect a 10-wire ribbon cable from the ST-link programmer to the
-  programming header on your PCB. This will provide 3.3\,V to your
-  board so your green power LED should light.
+  Connect a 10-wire ribbon cable from the \hyperref[ST-link]{ST-link
+    programmer} to the programming header on your PCB.  This will
+  provide 3.3\,V to your board so your green power LED should light.
+
 \item
-  Open a \textbf{new terminal window, e.g., bash} and start
-  \program{OpenOCD}.
+  \textbf{Command line:} open a new terminal window, e.g., bash and
+  start \program{OpenOCD}:
+  \begin{minted}{bash}
+  $ cd wacky-racers
+  $ openocd -f src/mat91lib/sam4s/scripts/sam4s_stlink.cfg
+  \end{minted}
+  (If using Windows, make sure you have set up the toolchain environment
+  by running
+  \file{C:\textbackslash{}ence461\textbackslash{}ence461-path}. See
+  Section~\ref{esl-windows/command-line}.)
+
+  \textbf{VS Code:} run the \code{Launch OpenOCD} task from the
+  build menu (\code{Ctrl+Shift+B}) with
+  \wfile{test-apps/ledflash1/ledflash1.c} open in the editor.
 \end{enumerate}
 
-\begin{minted}{bash}
-$ cd wacky-racers
-$ openocd -f src/mat91lib/sam4s/scripts/sam4s_stlink.cfg
-\end{minted}
-
-Or, if using VS Code, run the \code{Launch OpenOCD} task from the build
-menu (\code{Ctrl+Shift+B}). All going well, the last line output from
-\program{OpenOCD} should be:
-
+All going well, the last line output from \program{OpenOCD} should be:
 \begin{verbatim}
 Info : sam4.cpu: hardware has 6 breakpoints, 4 watchpoints
 \end{verbatim}
@@ -114,8 +143,9 @@ SAM4S. If not, do not despair and do not remove your SAM4S. Instead,
 see \protect\hyperref[sam4s-not-detected-by-openocd]{SAM4S not
   detected by OpenOCD}.
 
-You can now stop OpenOCD with ctrl-c.  It will be automatically run
-when needed.
+You can now stop OpenOCD with ctrl-c.  From now on you should not need
+to manually run OpenOCD like this; it will be automatically run in the
+background when you program or debug the SAM4S.
 
 
 \section{LED flash program}
@@ -127,11 +157,6 @@ needs to be defined in \file{target.h} (see
 \protect\hyperref[configuration]{configuration}).
 
 \inputminted{C}{../../src/test-apps/ledflash1/ledflash1.c}
-
-If the LED does not flash see \hyperref[debugging-LED]{debugging LED}.
-If the LED does not flash at 2\,Hz, try the \hyperref[pwm-test]{PWM
-  test} program and check the frequency with an oscilloscope.  If the
-frequency is not 100\,kHz, the chief culprit is the PLL in the SAM4S.
 
 
 \section{Configuration}
@@ -173,80 +198,85 @@ the definitions appropriate for your hardware. Here's an excerpt from
 \label{compilation}
 
 Due to the many files required, compilation is performed using
-makefiles.
+makefiles. You can compile the programs using either the command line or
+VS Code.
 
-The demo test programs are generic and you need to specify which board
-you are compiling them for. The board configuration file can be chosen
-dynamically by defining the environment variable \code{BOARD}. For
-example:
-%
-\begin{minted}{bash}
-$ cd src/test-apps/ledflash1
-$ make BOARD=racer
-\end{minted}
+\begin{description}
+  \item[Command line:] the demo test programs are generic and you need
+  to specify which board you are compiling them for. The board
+  configuration file can be chosen dynamically by defining the
+  environment variable \code{BOARD} to either \code{hat} or
+  \code{racer}. For example:
+  %
+  \begin{minted}{bash}
+  $ cd src/test-apps/ledflash1
+  $ make BOARD=racer
+  \end{minted}
+
+  To avoid having to specify the environment variable \code{BOARD}, you
+  can define it for the rest of your session using:
+  %
+  \begin{minted}{bash}
+  $ export BOARD=racer
+  \end{minted}
+  %
+  and then just use:
+  %
+  \begin{minted}{bash}
+  $ make
+  \end{minted}
+  (If using Windows Command Prompt, replace \code{export} with \code{set}.)
+
+  \item[VS Code:] make sure you have selected the correct target board
+  (\code{hat} or \code{racer}) in the bottom right corner (see
+  Section~\ref{vs-code}). Then with \code{ledflash1.c} open in the editor,
+  press \code{Ctrl+Shift+B} and run the \code{Build} task.
+\end{description}
 
 If all goes well, you should see at the end:
-%
 \begin{verbatim}
-   text    data     bss     dec     hex filename
-  11348	   2416	    176	  13940	   3674	ledflash1.bin
+   text      data     bss     dec     hex filename
+  17184        28     892   18104    46b8 build/app.elf
 \end{verbatim}
+(Note the numbers may be slightly different due to your version of the
+compiler.  This is fine.)
 
-To avoid having to specify the environment variable \code{BOARD}, you
-can define it for the rest of your session using:
-%
-\begin{minted}{bash}
-$ export BOARD=racer
-\end{minted}
-%
-and then just use:
-%
-\begin{minted}{bash}
-$ make
-\end{minted}
-(If using Windows Command Prompt, replace \code{export} with \code{set}.)
-
-As always, you can also run this command from VS Code: with
-\code{ledflash1.c} open in the editor, press
-\code{Ctrl+Shift+B} and select the \code{Build} task. The
-\code{BOARD} variable is set by changing the build configuration to
-\code{racer} or \code{hat} in the bottom right corner (see
-section~\ref{vs-code}).
 
 \section{Booting from flash memory}
 \label{booting-from-flash-memory}
 
-By default the SAM4S runs a bootloader program stored in ROM. The SAM4S
-needs to be configured to run your application from flash memory.
+If the SAM4S has never been programmed, on reset it runs a bootloader
+program stored in ROM.  To run your application in flash memory, you
+need to set a special bit also stored in flash memory.
 
-You can do this with:
+\begin{description}
+  \item[Command line:] from the test app directory:
+  \begin{minted}{bash}
+  $ make BOARD=[board] bootflash
+  \end{minted}
 
-\begin{minted}{bash}
-$ make bootflash
-\end{minted}
-
+  \item[VS Code:] with the test app open in the editor, press
+  \code{Ctrl+Shift+B} and run the \code{Bootflash} task.
+\end{description}
 
 Unless you force a complete erasure of the SAM4S flash memory by
 connecting the \pin{ERASE} pin to 3.3\,V, you will not need to repeat
 this command.
 
-\section{Programming}
-\label{programming}
+\section{Programming}\label{programming}
 
-You can store your program in the flash memory of the SAM4S using:
+\begin{description}
+  \item[Command line:] from the test app directory, run:
+  \begin{minted}{bash}
+  $ make BOARD=[board] program
+  \end{minted}
 
-\begin{minted}{bash}
-$ make program
-\end{minted}
+  \item[VS Code:] with the test app open in the editor, press
+  \code{Ctrl+Shift+B} and run the \code{Program} task.
+\end{description}
 
 When this finishes, one of your LEDs should flash. If so, congrats! If
 not, see \protect\hyperref[troubleshooting]{troubleshooting}.
-
-To reset your SAM4S, you can use:
-%
-\begin{minted}{bash}
-$ make reset
-\end{minted}
 
 
 \section{Makefiles}
@@ -278,12 +308,17 @@ you have a board-specific program):
 BOARD = racer
 \end{minted}
 
-Each of the makefiles has the following phony targets:
-%
-\begin{description}
-\item[all]  --- compile the application
-\item[program] --- compile the application and download to the MCU
-\item[debug] --- start the debugger GDB
-\item[reset] --- reset the MCU
-\item[clean] --- delete the executable, object files, and dependency files
-\end{description}
+Each of the makefiles has the following phony targets, each of which
+corresponds to a task in the VS Code task menu (\code{Ctrl+Shift+B}):
+
+\begin{tabular}{lll}
+  \toprule
+  Make target & VS Code task & Description \\
+  \midrule
+  \code{all}     & \textit{Build}                & Compile the application \\
+  \code{program} & \textit{Program}              & Compile the application and download to the MCU \\
+  \code{debug}   & \textit{Debug (command line)} & Start the debugger GDB \\
+  \code{clean}   & \textit{Clean}                & Delete the executable, object files, and dependency files \\
+  \code{openocd} & \textit{Launch OpenOCD}       & Launch OpenOCD and attempt to connect to target \\
+  \bottomrule
+\end{tabular}

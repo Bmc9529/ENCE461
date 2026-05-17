@@ -423,9 +423,13 @@ correct\footnote{You may have a poorly soldered connection that gives
 \hyperref[booting-from-flash-memory]{booting from flash} before
 re-loading your program.
 
-If the hardware does not work:
+If the hardware does not work after erasing flash:
 %
 \begin{enumerate}
+
+  \item Check that the DDP pin is pulled to 3.3\,V.  If not, check the
+  DDP pin is soldered correctly.
+
   \item Check that the USB cable is not power-only, say by using a
     known good cable.
 
@@ -442,6 +446,19 @@ If the hardware does not work:
   \item Check that the ID pin (4) of the USB connector is not shorted
     to ground.
 
+\end{enumerate}
+
+
+If the USB does not work with your program:
+
+\begin{enumerate}
+
+  \item Check that the DDP pin is pulled to 3.3\,V.  If not, check
+    that the \code{USB_VBUS_PIO} macro, defined in \file{target.h}, is
+    set to the correct PIO pin.  Note, this macro only needs to be
+    defined if you need to remove and re-install the USB cable while
+    the SAM4S is running.  I recommend commenting it out.
+
   \item Check the crystal oscillator is running at 12\,MHz, see
     \protect\hyperref[checking-the-crystal-oscillator]{checking the
       crystal oscillator}.
@@ -451,7 +468,9 @@ If the hardware does not work:
 
   \item Try an unmodified test program in case you have introduced a
     coding error.
+
 \end{enumerate}
+
 
 If the USB serial connection drops characters:
   %
@@ -831,6 +850,10 @@ If the LED tape does not work:
   configured a PIO pin as a low output shorted to 3.3\,V.  Note, this
   can occur with a misconfigured PIO connected to a switch without a
   current limiting resistor.
+
+  \item \emph{The radio 3.3\,V supply has a sawtooth pattern when
+  viewed with an oscilloscope.}  This is likely due to pins 4 and 5 of
+    the radio shorted under the nRF2401 module.
 
 \item
   \emph{A program hangs.} This can be observed by an LED no longer
