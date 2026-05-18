@@ -4,12 +4,6 @@
 #include "adc.h"
 #include "panic.h"
 
-#include <stdio.h>
-#include "usb_serial.h"
-#include "adc.h"
-#include "pacer.h"
-#include "panic.h"
-
 
 #define SAMPLE_LOW 2500
 #define SAMPLE_HIGH 3000
@@ -41,6 +35,7 @@ void up_battery_detect_task(void) {
     adc_sample_t sample;
     adc_read(adc, &sample, sizeof(sample));
     printf("sample: %u\r\n", sample);
+    
     prev_sample = (ALPHA * sample + (100 - ALPHA) * prev_sample) / 100; // simple low-pass filter
     if (prev_sample < SAMPLE_LOW) {
         printf("Battery level low\r\n");
