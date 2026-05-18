@@ -47,10 +47,10 @@ void udmc_process_command (void) {
     case 'L':
         switch (dir) {
         case 'F':
-            uml_set_motor(true, true, duty); // Left motor forward: select forward output and apply duty to left PWM.
+            uml_set_motor_target(true, duty); // Left motor forward: select forward output and apply duty to left PWM.
             break;
         case 'R':
-            uml_set_motor(true, false, duty);
+            uml_set_motor_target(true, -duty);
             // Left motor reverse: select reverse output and apply duty to left PWM.
             break;
         default:
@@ -62,11 +62,11 @@ void udmc_process_command (void) {
     case 'R':
         switch (dir) {
         case 'F':
-            uml_set_motor(false, true, duty);
+            uml_set_motor_target(false, duty);
             // Right motor forward: drive right forward output and apply duty to right PWM.
             break;
         case 'R':
-            uml_set_motor(false, false, duty);
+            uml_set_motor_target(false, -duty);
             // Right motor reverse: drive right reverse output and apply duty to right PWM.
             break;
         default:

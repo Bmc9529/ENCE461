@@ -18,6 +18,7 @@
 #define PWM_FREQ_HZ 10e3  //50khz max?
 
 #define MOTOR_DEADBAND 50 // Duty cycle below which the motor does not reliably move, as a percentage.
+#define MOTOR_SLEW_DUTY_PER_S 800 // Maximum change in duty percent per second (slew rate)
 
 static const pwm_cfg_t pwm_left_forward_cfg = {
     .pio = MOTOR_LEFT_F_PWM_PIO,
@@ -59,9 +60,12 @@ static pwm_t pwm_left, pwm_right = {0}; // Initialise to null so we can check if
 bool left_forward, right_forward = true; // Keep track of the direction so we can rebind to the correct pwm_cfg when changing duty cycle.
 
 static int8_t target_duty_left, target_duty_right = 0; // Keep track of the duty cycle so we can reapply it when changing direction. Not strictly needed since we set it to 0 on stop, but just in case we want to add a sleep mode where we stop the motors but keep the pwm running or something.
+static int8_t current_duty_left, current_duty_right = 0; 
+static uint16_t motor_task_rate_hz = 0;
 
 /* a call to start the motors will still be needed */
-void uml_motors_init(void) {
+void uml_motors_init(uint16_t task_rate_hz) {
+    motor_task_rate_hz = task_rate_hz;
     pwm_left = pwm_init (&pwm_left_forward_cfg);
     if (! pwm_left)
         panic_message("Failed to init left motor PWM", PANIC_LEVEL_ERROR);
@@ -152,35 +156,81 @@ void _uml_set_motor(bool left, bool forward, unsigned duty_percent) {
     }
 }
 
-void uml_set_motor_target(bool left, bool forward, unsigned duty_percent) {
-    const pwm_cfg_t *cfg;
+void uml_set_motor_target(bool left, int8_t duty_percent) {
+    if (duty_percent > 100)
+        duty_percent = 100;
+    if (duty_percent < -100)
+        duty_percent = -100;
 
-    duty_percent = duty_percent > 100 ? 100 : duty_percent; // Cap duty cycle at 100%
-    duty_percent *= 10; // Scale duty cycle to 0-1000 for duty_ppt
-    
     if (left) {
-        if (forward) {
-
-        } else {
-
-        }
-
+        target_duty_left = duty_percent;
     } else {
-
-        if (forward) {
-
-        } else {
-            pwm_duty_ppt_set(pwm_right, duty_percent);
-        }
+        target_duty_right = duty_percent;
     }
 }
 
 
 // has a set point that its targetting enables control like ramping and deadband compensation.
 void uml_motor_task(void) {
+    if (motor_task_rate_hz == 0)
+        return;
 
+    // Compute maximum change per tick (duty percent per task call)
+    int32_t max_delta = (int32_t)MOTOR_SLEW_DUTY_PER_S / (int32_t)motor_task_rate_hz;
+    if (max_delta <= 0)
+        max_delta = 1; // ensure progress even if rate is high
+
+    // Helper lambda-style macros
+    #define APPLY_RAMP(cur, tgt) do { \
+        if ((cur) < (tgt)) { \
+            int32_t diff = (tgt) - (cur); \
+            (cur) += (diff > max_delta) ? max_delta : (int32_t)diff; \
+        } else if ((cur) > (tgt)) { \
+            int32_t diff = (cur) - (tgt); \
+            (cur) -= (diff > max_delta) ? max_delta : (int32_t)diff; \
+        } \
+    } while (0)
+
+    APPLY_RAMP(current_duty_left, target_duty_left);
+    APPLY_RAMP(current_duty_right, target_duty_right);
+
+    // Apply deadband and call the lower-level setter
+    // Left motor: remap small magnitudes into MOTOR_DEADBAND..100 space
+    {
+        int32_t cur = current_duty_left;
+        bool forward = cur >= 0;
+        int32_t mag = cur >= 0 ? cur : -cur;
+        uint8_t duty_apply = 0;
+        if (mag == 0) {
+            duty_apply = 0;
+        } else {
+            /* remap 1..100 -> MOTOR_DEADBAND..100 (integer math, rounded) */
+            uint32_t remapped = (uint32_t)MOTOR_DEADBAND + (uint32_t)(mag * (100 - MOTOR_DEADBAND) + 50) / 100;
+            if (remapped > 100) remapped = 100;
+            duty_apply = (uint8_t)remapped;
+        }
+        _uml_set_motor(true, forward, duty_apply);
+    }
+
+    // Right motor: remap small magnitudes into MOTOR_DEADBAND..100 space
+    {
+        int32_t cur = current_duty_right;
+        bool forward = cur >= 0;
+        int32_t mag = cur >= 0 ? cur : -cur;
+        uint8_t duty_apply = 0;
+        if (mag == 0) {
+            duty_apply = 0;
+        } else {
+            /* remap 1..100 -> MOTOR_DEADBAND..100 (integer math, rounded) */
+            uint32_t remapped = (uint32_t)MOTOR_DEADBAND + (uint32_t)(mag * (100 - MOTOR_DEADBAND) + 50) / 100;
+            if (remapped > 100) remapped = 100;
+            duty_apply = (uint8_t)remapped;
+        }
+        _uml_set_motor(false, forward, duty_apply);
+    }
+
+    #undef APPLY_RAMP
 }
-
 
 /* Stops the PWM signals and sends sleep command to motor driver IC */
 void uml_motors_sleep(bool sleep) {
@@ -190,7 +240,7 @@ void uml_motors_sleep(bool sleep) {
         pio_config_set(MOTOR_NSLEEP, PIO_OUTPUT_LOW); // Send sleep command to motor driver IC
     } else {
         pio_config_set(MOTOR_NSLEEP, PIO_OUTPUT_HIGH); // Send wake command to motor driver IC
-        uml_motors_init(); // The init handles turning the clock back on for pwm.
+        uml_motors_init(motor_task_rate_hz); // The init handles turning the clock back on for pwm.
         delay_ms(10); // Delay to allow the motor driver IC to wake up before sending PWM signals
     }
 }

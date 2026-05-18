@@ -16,11 +16,12 @@
 #include "direct_motor_control.h"
 #endif
 
-#define PACER_RATE 1000 // Hz eg 1ms per tick
+#define PACER_RATE 1000 // Hz eg 1ms per tickB
 #define LED_FLASH_RATE 1 // Hz
 #define COMM_RATE 100 // 20Hz comms but checks at 100Hz to avoid missing packets
 #define COMM_CHANNEL_CHECK_TICK (PACER_RATE*5)  // Check the channel every 1 second, to allow changing channels with the dip switches without needing to reset the carhat.
 #define POWER_CHECK_RATE 5 // Hz
+#define MOTOR_CONTROL_RATE 50
 
 #define BUTTON_POLL_RATE 100
 
@@ -53,7 +54,7 @@ void init_hardware(void) {
 
     printf("Motors init...\r\n");
     delay_ms(100);
-    uml_motors_init();
+    uml_motors_init(MOTOR_CONTROL_RATE);
     uml_motors_start();
 
     printf("Comms Starting...\r\n");
@@ -77,6 +78,7 @@ int main (void) {
     int comm_ticks = 0;
     int channel_check_ticks = 0;
     int power_check_ticks = 0;
+    int motor_control_ticks = 0;
 
     button_t button1;
     // Initialise hardware and peripherals. 
@@ -93,10 +95,16 @@ int main (void) {
         flash_ticks++;
         channel_check_ticks++;
         power_check_ticks++;
-        
+        motor_control_ticks++;
+
         if (comm_ticks >= PACER_RATE / COMM_RATE) {
             comm_ticks = 0;
             uhi_receive_task ();
+        }
+
+        if (motor_control_ticks >= PACER_RATE / MOTOR_CONTROL_RATE) {
+            motor_control_ticks = 0;
+            uml_motor_task ();
         }
 
         // flashing at 1Hz, so toggles at 2Hz

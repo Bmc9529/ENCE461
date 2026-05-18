@@ -140,8 +140,8 @@ void uhi_receive_task(void) {
     packet_count = (uint16_t)buffer[0] | ((uint16_t)buffer[1] << 8); // little-endian
     duty_right = (int8_t)buffer[2];
     duty_left = (int8_t)buffer[3];
-    uml_set_motor(0, duty_right > 0, (uint8_t)(duty_right > 0 ? duty_right : -duty_right));      
-    uml_set_motor(1, duty_left > 0, (uint8_t)(duty_left > 0 ? duty_left : -duty_left));  
+    uml_set_motor_target(0, duty_right);
+    uml_set_motor_target(1, duty_left);
 }
 
 void uhi_transmit_task(void) {
