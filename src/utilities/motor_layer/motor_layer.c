@@ -17,6 +17,8 @@
 // to choose a lower frequency!
 #define PWM_FREQ_HZ 10e3  //50khz max?
 
+#define MOTOR_DEADBAND 50 // Duty cycle below which the motor does not reliably move, as a percentage.
+
 static const pwm_cfg_t pwm_left_forward_cfg = {
     .pio = MOTOR_LEFT_F_PWM_PIO,
     .period = PWM_PERIOD_DIVISOR (PWM_FREQ_HZ),
@@ -56,6 +58,7 @@ static const pwm_cfg_t pwm_right_reverse_cfg = {
 static pwm_t pwm_left, pwm_right = {0}; // Initialise to null so we can check if they have been init.
 bool left_forward, right_forward = true; // Keep track of the direction so we can rebind to the correct pwm_cfg when changing duty cycle.
 
+static int8_t target_duty_left, target_duty_right = 0; // Keep track of the duty cycle so we can reapply it when changing direction. Not strictly needed since we set it to 0 on stop, but just in case we want to add a sleep mode where we stop the motors but keep the pwm running or something.
 
 /* a call to start the motors will still be needed */
 void uml_motors_init(void) {
@@ -85,11 +88,12 @@ void uml_motors_stop(void) {
     pwm_channels_stop (pwm_channel_mask (pwm_left) | pwm_channel_mask (pwm_right)); 
 }
 
+
 /* Switching to same direction almost consistently 2.75us, switching direction
  * as low as 10s (think 12 was the lowest) of us high as 100us, mostly seemed to be 30-40us*/ 
 
 /* Sets the left and right motor to forward or reverse and sets the duty cycle 0-100 */
-void uml_set_motor(bool left, bool forward, unsigned duty_percent) {
+void _uml_set_motor(bool left, bool forward, unsigned duty_percent) {
     const pwm_cfg_t *cfg;
 
     duty_percent = duty_percent > 100 ? 100 : duty_percent; // Cap duty cycle at 100%
@@ -148,6 +152,34 @@ void uml_set_motor(bool left, bool forward, unsigned duty_percent) {
     }
 }
 
+void uml_set_motor_target(bool left, bool forward, unsigned duty_percent) {
+    const pwm_cfg_t *cfg;
+
+    duty_percent = duty_percent > 100 ? 100 : duty_percent; // Cap duty cycle at 100%
+    duty_percent *= 10; // Scale duty cycle to 0-1000 for duty_ppt
+    
+    if (left) {
+        if (forward) {
+
+        } else {
+
+        }
+
+    } else {
+
+        if (forward) {
+
+        } else {
+            pwm_duty_ppt_set(pwm_right, duty_percent);
+        }
+    }
+}
+
+
+// has a set point that its targetting enables control like ramping and deadband compensation.
+void uml_motor_task(void) {
+
+}
 
 
 /* Stops the PWM signals and sends sleep command to motor driver IC */

@@ -19,7 +19,7 @@ void uml_motors_start(void);
 void uml_motors_stop(void);
 
 /* Sets the left and right motor to forward or reverse and sets the duty cycle 0-100 */
-void uml_set_motor(bool left, bool forward, unsigned duty_percent);
+void uml_set_motor_target(bool left, bool forward, unsigned duty_percent);
 
 /* Stops the PWM signals and sends sleep command to motor driver IC */
 void uml_motors_sleep(bool sleep);
