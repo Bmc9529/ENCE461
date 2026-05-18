@@ -13,10 +13,10 @@ int
 main (void)
 {
     /* Configure LED PIO as output.  */
-    pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_HIGH);
+    pio_config_set (LED_STATUS_G_PIO, PIO_OUTPUT_HIGH);
 
     /* Configure button PIO as input with pullup.  */
-    pio_config_set (BUTTON_PIO, PIO_PULLUP);
+    pio_config_set (SLEEP, PIO_PULLUP);
 
     pacer_init (PACER_RATE);
 
@@ -25,9 +25,9 @@ main (void)
         /* Wait until next clock tick.  */
         pacer_wait ();
 
-        if (pio_input_get (BUTTON_PIO))
-            pio_output_high (LED_STATUS_PIO);
+        if (pio_input_get (SLEEP))
+            pio_output_high (LED_STATUS_G_PIO);
         else
-            pio_output_low (LED_STATUS_PIO);
+            pio_output_low (LED_STATUS_G_PIO);
     }
 }

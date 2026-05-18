@@ -35,5 +35,6 @@ void buzzer_on(void)
 
 void buzzer_off(void)
 {
+    
     pwm_stop(buzzer_pwm);
 }
