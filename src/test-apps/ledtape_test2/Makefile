@@ -1,4 +1,5 @@
 DRIVERS = pacer ledtape
+UTILITIES = gpio_control
 
 OPT = -O2
 

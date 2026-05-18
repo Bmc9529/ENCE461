@@ -9,7 +9,10 @@
 #include "pacer.h"
 #include "ledbuffer.h"
 
-#define NUM_LEDS 15
+#include "gpio_control.h"
+#include "delay.h"
+
+#define NUM_LEDS 22
 
 /*
     This is an alternative method for driving the LED tape using the ledbuffer
@@ -33,11 +36,19 @@ main (void)
 
     ledbuffer_t *leds = ledbuffer_init (LEDTAPE_PIO, NUM_LEDS);
 
+    mcu_jtag_disable();
+    ugc_set_green_led(1); // on when init is successful
+    pio_config_set(LEDTAPE_PIO, PIO_OUTPUT_HIGH); // Set pin low to turn off LEDs until we start writing data to it.
+    delay_ms(3000);
+    pio_config_set(LEDTAPE_PIO, PIO_OUTPUT_LOW); 
+    ugc_set_green_led(0);
+
     pacer_init(30);
 
     while (1)
     {
         pacer_wait();
+        ugc_toggle_green_led();
 
         if (count++ == NUM_LEDS)
         {

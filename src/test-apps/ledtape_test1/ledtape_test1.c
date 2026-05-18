@@ -9,7 +9,7 @@
 #include "pacer.h"
 #include "ledtape.h"
 
-#define NUM_LEDS 20
+#define NUM_LEDS 22
 
 /*
     This test app shows how to program the WS2318B LED tape.
@@ -44,6 +44,8 @@
 int
 main (void)
 {
+        mcu_jtag_disable();
+
     uint8_t leds[NUM_LEDS * 3];
     int i;
 
