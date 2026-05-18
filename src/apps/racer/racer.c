@@ -79,6 +79,8 @@ int main (void) {
     int channel_check_ticks = 0;
     int power_check_ticks = 0;
     int motor_control_ticks = 0;
+    bool bumper_pause = false;
+    int bumper_cooldown_ticks = 0;
 
     button_t button1;
     // Initialise hardware and peripherals. 
@@ -97,14 +99,27 @@ int main (void) {
         power_check_ticks++;
         motor_control_ticks++;
 
+        if (bumper_pause) {
+            bumper_cooldown_ticks++;
+            if (bumper_cooldown_ticks >= PACER_RATE * 5) {
+                bumper_cooldown_ticks = 0;
+                bumper_pause = false;
+                uml_motors_start();
+                printf("Resume Motor Ctrl\r\n");
+            }
+        }
+
         if (comm_ticks >= PACER_RATE / COMM_RATE) {
             comm_ticks = 0;
             uhi_receive_task ();
         }
+        
 
         if (motor_control_ticks >= PACER_RATE / MOTOR_CONTROL_RATE) {
             motor_control_ticks = 0;
-            uml_motor_task ();
+            if (!bumper_pause) {
+                uml_motor_task ();
+            }
         }
 
         // flashing at 1Hz, so toggles at 2Hz
@@ -133,8 +148,9 @@ int main (void) {
 
         if (button_pushed_p (button1))
         {
-            pio_output_toggle(LED_ERROR_PIO);
             uhi_transmit_task();
+            uml_motors_stop();
+            bumper_pause = true;
             printf("BUMPER PRESSED\r\n");
         }
     }
