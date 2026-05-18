@@ -5,8 +5,8 @@
 #include "panic.h"
 
 
-#define SAMPLE_LOW 2500
-#define SAMPLE_HIGH 3000
+#define SAMPLE_LOW 2484
+#define SAMPLE_HIGH 2800 // 6V is 2950
 #define ALPHA 10 // divide by 100 for proper
 
 static const adc_cfg_t adc_cfg = {
@@ -34,14 +34,13 @@ void up_battery_detect_task(void) {
     /* Example: blocking read of one sample from AD0 */
     adc_sample_t sample;
     adc_read(adc, &sample, sizeof(sample));
-    printf("sample: %u\r\n", sample);
-    
+
     prev_sample = (ALPHA * sample + (100 - ALPHA) * prev_sample) / 100; // simple low-pass filter
     if (prev_sample < SAMPLE_LOW) {
-        printf("Battery level low\r\n");
+        ugc_set_red_led(1);
     } else if (prev_sample <= SAMPLE_HIGH) {
-        printf("Battery level normal\r\n");
+        ugc_toggle_red_led();
     } else {
-        printf("Battery level high\r\n");
+        ugc_set_red_led(0);
     }
 }
