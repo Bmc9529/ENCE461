@@ -75,6 +75,8 @@ void init_hardware(void) {
     ud_display_init();
     printf("Display Initialized\r\n");
 
+    ud_profile_display();
+
     printf("Entering main loop...\r\n\n");
     delay_ms(500);
 }

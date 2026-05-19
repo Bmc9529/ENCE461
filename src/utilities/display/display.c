@@ -40,12 +40,21 @@ typedef struct
 static twi_cfg_t display_twi_cfg =
 {
     .channel = TWI_CHANNEL_0,
-    .period = TWI_PERIOD_DIVISOR (400000), /* 400 kHz */
+    .period = TWI_PERIOD_DIVISOR (1000000), /* 400 kHz */
     .slave_addr = 0
 };
 
 static ssd1306_t display_dev;
-static uint8_t display_buffer[DISPLAY_BUFFER_SIZE];
+
+#define UD_DISPLAY_FRAME_COUNT 5U
+#define UD_DISPLAY_FRAME_GARFIELD 0U
+#define UD_DISPLAY_FRAME_FISH1 1U
+#define UD_DISPLAY_FRAME_FISH2 2U
+#define UD_DISPLAY_FRAME_FISH3 3U
+#define UD_DISPLAY_FRAME_FISH4 4U
+
+static uint8_t display_buffers[UD_DISPLAY_FRAME_COUNT][DISPLAY_BUFFER_SIZE];
+static uint8_t *display_active_buffer = display_buffers[UD_DISPLAY_FRAME_GARFIELD];
 
 
 // Unused globals removed
@@ -69,7 +78,7 @@ void ssd1306_UpdatePage(uint8_t pageIndex) {
 	ssd1306_write_command(&display_dev, 0xB0 + pageIndex); // Set the current RAM page address.
 	ssd1306_write_command(&display_dev, 0x00);
 	ssd1306_write_command(&display_dev, 0x10);
-	ssd1306_WriteData(&display_dev, &display_buffer[DISPLAY_WIDTH*pageIndex], DISPLAY_WIDTH);
+    ssd1306_WriteData(&display_dev, &display_active_buffer[DISPLAY_WIDTH * pageIndex], DISPLAY_WIDTH);
 }
 
 
@@ -146,6 +155,73 @@ static bool ssd1306_init (ssd1306_t *dev, twi_t twi, twi_slave_addr_t addr) {
     return status;
 }
 
+static void ud_display_set_active_buffer(uint8_t index)
+{
+    if (index < UD_DISPLAY_FRAME_COUNT) {
+        display_active_buffer = display_buffers[index];
+    }
+}
+
+static void ud_display_fill_color_buffer(uint8_t *buffer, ud_display_color_t color)
+{
+    memset(buffer, (color == UD_DISPLAY_BLACK) ? 0x00 : 0xFF, DISPLAY_BUFFER_SIZE);
+}
+
+static void ud_display_set_pixel_in_buffer(uint8_t *buffer, uint8_t x, uint8_t y,
+                                           ud_display_color_t color)
+{
+    if (x >= DISPLAY_WIDTH || y >= DISPLAY_HEIGHT) {
+        return;
+    }
+
+    if (color == UD_DISPLAY_WHITE) {
+        buffer[x + (y / 8U) * DISPLAY_WIDTH] |= 1 << (y % 8U);
+    } else {
+        buffer[x + (y / 8U) * DISPLAY_WIDTH] &= ~(1 << (y % 8U));
+    }
+}
+
+static void ud_display_render_bitmap_to_buffer(uint8_t *buffer, uint8_t x, uint8_t y,
+                                               const uint8_t *bitmap, uint8_t w,
+                                               uint8_t h, ud_display_color_t color)
+{
+    int16_t byteWidth = (w + 7) / 8; // Bitmap scanline pad = whole byte
+    uint8_t byte = 0;
+
+    ud_display_fill_color_buffer(buffer, UD_DISPLAY_BLACK);
+    if (x >= DISPLAY_WIDTH || y >= DISPLAY_HEIGHT) {
+        return;
+    }
+
+    for (uint8_t j = 0; j < h; j++, y++) {
+        for (uint8_t i = 0; i < w; i++) {
+            if (i & 7U) {
+                byte <<= 1;
+            } else {
+                byte = (*(const unsigned char *)(&bitmap[j * byteWidth + i / 8]));
+            }
+
+            if (byte & 0x80) {
+                ud_display_set_pixel_in_buffer(buffer, x + i, y, color);
+            }
+        }
+    }
+}
+
+static void ud_display_init_buffers(void)
+{
+    ud_display_render_bitmap_to_buffer(display_buffers[UD_DISPLAY_FRAME_GARFIELD], 0, 0,
+                                       garfield_128x64, 128, 64, UD_DISPLAY_WHITE);
+    ud_display_render_bitmap_to_buffer(display_buffers[UD_DISPLAY_FRAME_FISH1], 0, 0,
+                                       fish1, 128, 64, UD_DISPLAY_WHITE);
+    ud_display_render_bitmap_to_buffer(display_buffers[UD_DISPLAY_FRAME_FISH2], 0, 0,
+                                       fish2, 128, 64, UD_DISPLAY_WHITE);
+    ud_display_render_bitmap_to_buffer(display_buffers[UD_DISPLAY_FRAME_FISH3], 0, 0,
+                                       fish3, 128, 64, UD_DISPLAY_WHITE);
+    ud_display_render_bitmap_to_buffer(display_buffers[UD_DISPLAY_FRAME_FISH4], 0, 0,
+                                       fish4, 128, 64, UD_DISPLAY_WHITE);
+}
+
 
 
 void ud_display_init (void) {
@@ -161,10 +237,10 @@ void ud_display_init (void) {
     if (! ssd1306_init (&display_dev, display_twi, DISPLAY_ADDR_7BIT))
         panic_message("Failed to initialize SSD1306 display", PANIC_LEVEL_ERROR);
 
-    ud_display_fill_color (UD_DISPLAY_BLACK);
-    ud_display_update ();
+    ud_display_init_buffers();
+    ud_display_set_active_buffer(UD_DISPLAY_FRAME_GARFIELD);
+    ud_display_update();
 
-    
     delay_ms(50);
     ud_display_garfield();
     delay_ms(2000);
@@ -189,18 +265,12 @@ void ud_display_update (void) {
 
 /* Fill the whole screen with the given color */
 void ud_display_fill_color(ud_display_color_t color) {
-    memset(display_buffer, (color == UD_DISPLAY_BLACK) ? 0x00 : 0xFF, sizeof(display_buffer));
+    ud_display_fill_color_buffer(display_active_buffer, color);
 }
 
 void ud_display_draw_pixel (uint8_t x, uint8_t y, ud_display_color_t color)
 {
-    if (x >= DISPLAY_WIDTH || y >= DISPLAY_HEIGHT)
-        return;
-
-    if (color == UD_DISPLAY_WHITE)
-        display_buffer[x + (y / 8U) * DISPLAY_WIDTH] |= 1 << (y % 8);
-    else
-        display_buffer[x + (y / 8U) * DISPLAY_WIDTH] &= ~(1 << (y % 8));
+    ud_display_set_pixel_in_buffer(display_active_buffer, x, y, color);
 
         
 }
@@ -209,50 +279,43 @@ void ud_display_draw_pixel (uint8_t x, uint8_t y, ud_display_color_t color)
 void ud_display_draw_bitmap (uint8_t x, uint8_t y, const uint8_t *bitmap,
                              uint8_t w, uint8_t h, ud_display_color_t color)
 {
-    int16_t byteWidth = (w + 7) / 8; // Bitmap scanline pad = whole byte
-    uint8_t byte = 0;
-
-    ud_display_fill_color(UD_DISPLAY_BLACK);
-    if (x >= DISPLAY_WIDTH || y >= DISPLAY_HEIGHT) {
-        return;
-    }
-
-    for (uint8_t j = 0; j < h; j++, y++) {
-        for (uint8_t i = 0; i < w; i++) {
-            if (i & 7) {
-                byte <<= 1;
-            } else {
-                byte = (*(const unsigned char *)(&bitmap[j * byteWidth + i / 8]));
-            }
-
-            if (byte & 0x80) {
-                ud_display_draw_pixel(x + i, y, color);
-            }
-        }
-    }
-    return;
+    ud_display_render_bitmap_to_buffer(display_active_buffer, x, y, bitmap, w, h, color);
 }
 
 
 void ud_display_garfield(void) {
-    ud_display_draw_bitmap(0,0, garfield_128x64, 128, 64, UD_DISPLAY_WHITE);
+    ud_display_set_active_buffer(UD_DISPLAY_FRAME_GARFIELD);
     ud_display_update();
 }
 
 void ud_rotate_fish(void) {
-    ud_display_draw_bitmap(0,0, fish1, 128, 64, UD_DISPLAY_WHITE);
+    ud_display_set_active_buffer(UD_DISPLAY_FRAME_FISH1);
     ud_display_update();
     delay_ms(500);
 
-    ud_display_draw_bitmap(0,0, fish2, 128, 64, UD_DISPLAY_WHITE);
+    ud_display_set_active_buffer(UD_DISPLAY_FRAME_FISH2);
     ud_display_update();
     delay_ms(500);
 
-    ud_display_draw_bitmap(0,0, fish3, 128, 64, UD_DISPLAY_WHITE);
+    ud_display_set_active_buffer(UD_DISPLAY_FRAME_FISH3);
     ud_display_update();
     delay_ms(500);
 
-    ud_display_draw_bitmap(0,0, fish4, 128, 64, UD_DISPLAY_WHITE);
+    ud_display_set_active_buffer(UD_DISPLAY_FRAME_FISH4);
     ud_display_update();
     delay_ms(500);
+}
+
+
+void ud_profile_display(void) {
+    pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_LOW);
+    pio_config_set (LED_ERROR_PIO, PIO_OUTPUT_LOW);
+
+    for (int i = 0; i < 50; i++) {
+        pio_config_set (PWMH3, PIO_OUTPUT_HIGH);
+        ud_display_garfield();
+        ud_display_update();
+        pio_config_set (PWMH3, PIO_OUTPUT_LOW);
+        delay_ms(20);
+    }
 }
