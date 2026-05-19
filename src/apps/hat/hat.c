@@ -19,6 +19,15 @@
 #define LED_RATE                30
 #define MELODY_LOOPS            2
 
+// test 
+static adc_t adc;
+#define VREF_MV       3300u
+#define THRESHOLD_MV  2000u
+#define ADC_BITS      12
+#define ADC_MAX       ((1u << ADC_BITS) - 1u)
+#define THRESHOLD_RAW (ADC_MAX * THRESHOLD_MV / VREF_MV)
+//
+
 
 void init_hardware(void)
 {
@@ -50,6 +59,19 @@ void init_hardware(void)
     printf("...success\r\n");
 
     printf("Entering main loop...\r\n");
+    pio_config_set(LED_ERROR_R_PIO,  PIO_OUTPUT_HIGH);
+    // testing below for light read
+    const adc_cfg_t adc_cfg = {
+        .bits            = ADC_BITS,
+        .channel         = 0,
+        .channels        = 0,
+        .clock_speed_kHz = 1000,
+        .trigger         = ADC_TRIGGER_SW,
+    };
+    adc = adc_init (&adc_cfg);
+    pio_config_set (LED_ERROR_R_PIO, PIO_OUTPUT_HIGH);
+    static adc_t adc;
+    //
 }
 
 
@@ -67,12 +89,18 @@ int main(void)
     int melody_loops = 0;
     int playing_melody = 0;
 
+    //test
+    adc_sample_t sample;
+    uint32_t voltage_mv;
+    //
 
     ledtape_init();
     ledtape_solid(160, 32, 240);  // purple
     ledtape_update();
 
     init_hardware();
+
+
 
     while (1)
     {
@@ -134,5 +162,13 @@ int main(void)
                 }
             }
         }
+        adc_read (adc, &sample, sizeof (sample));
+        voltage_mv = (sample * VREF_MV) / ADC_MAX;
+        printf ("ADC raw: %u  Voltage: %u mV\n", (unsigned)sample, (unsigned)voltage_mv);
+
+        if (voltage_mv < THRESHOLD_MV)
+            pio_output_low (LED_ERROR_R_PIO);
+        else
+            pio_output_high (LED_ERROR_R_PIO);
     }
 }

@@ -1,0 +1,6 @@
+BATTERY_LIGHT = $(UTILITIES_DIR)/battery_light
+
+VPATH += $(BATTERY_LIGHT)
+INCLUDES += -I$(BATTERY_LIGHT)
+
+SRC += battery_light.c
