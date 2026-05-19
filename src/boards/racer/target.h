@@ -28,6 +28,10 @@
 
 /* TWI  */
 #define TWI_TIMEOUT_US_DEFAULT 10000
+#define DISPLAY_ADDRESS 0x78
+// TWI 0
+// #define SCL PA4_PIO
+// #define SDA_PIO PA3_PIO
 
 /* USB  */
 #define USB_VBUS_PIO PB13_PIO // PB13?
@@ -85,13 +89,7 @@
 #define RADIO_FREQ_4 PA19_PIO
 
 
-
-
 /* I2C - I2C0*/
-// #define SCL PA4_PIO
-// #define SDA_PIO PA3_PIO
-
-
 
 
 /* LED tape  */
