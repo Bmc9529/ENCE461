@@ -28,7 +28,7 @@
 /* Define button configuration.  */
 static const button_cfg_t button1_cfg =
 {
-    .pio = BUTTON_PIO
+    .pio = BUMPER_SW
 };
 
 void init_hardware(void) {

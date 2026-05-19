@@ -5,6 +5,7 @@
 void ugc_pins_init(void) {
     // Set all pins to a safe power-saving state, eg output low to save power and avoid floating inputs. 
     // Should be done before any other init. So that it can be overridden.
+    mcu_jtag_disable();
 
     // Unused pins are set to output low to save power and avoid floating inputs.
     pio_config_set(PB14_PIO, PIO_OUTPUT_LOW);
@@ -30,6 +31,7 @@ void ugc_pins_init(void) {
     pio_config_set(LED_STATUS_PIO, PIO_OUTPUT_HIGH); // Active low so set to high to be off.
     pio_config_set(LED_ERROR_PIO, PIO_OUTPUT_HIGH); // Active low so set to high to be off.
     pio_config_set(PWMH3, PIO_OUTPUT_LOW); // SCK
+    pio_config_set(BUMPER_SW, PIO_OUTPUT_LOW);
     // pio_config_set(PA14_PIO, PIO_OUTPUT_LOW); // SCK
     // pio_config_set(PA13_PIO, PIO_OUTPUT_LOW); // MOSI
     // pio_config_set(RADIO_CS_PIO, PIO_OUTPUT_HIGH); // technically NCS so active low

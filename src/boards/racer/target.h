@@ -46,7 +46,9 @@
 #define ANALOG_AD8 PA21_PIO
 #define VBAT_SENSE PA17_PIO // On an analog channel AD0
 
-#define BUMPER_SW PA16_PIO
+// #define BUMPER_SW PA16_PIO
+#define BUMPER_SW PA3_PIO // THIS IS SDA
+
 
 #define RADIO_POWER_EN PA9_PIO
 #define ACC_POWER_EN PB2_PIO
@@ -89,7 +91,7 @@
 
 /* I2C - I2C0*/
 // #define SCL PA4_PIO
-// #define SDA PA3_PIO
+// #define SDA_PIO PA3_PIO
 
 
 
