@@ -15,9 +15,9 @@
 
 // If you are using PWM to drive a motor you will need
 // to choose a lower frequency!
-#define PWM_FREQ_HZ 10e3  //50khz max?
+#define PWM_FREQ_HZ 5e3  //50khz max?
 
-#define MOTOR_DEADBAND 50 // Duty cycle below which the motor does not reliably move, as a percentage.
+#define MOTOR_DEADBAND 35 // Duty cycle below which the motor does not reliably move, as a percentage.
 #define MOTOR_SLEW_DUTY_PER_S 800 // Maximum change in duty percent per second (slew rate)
 
 static const pwm_cfg_t pwm_left_forward_cfg = {
@@ -66,6 +66,8 @@ static uint16_t motor_task_rate_hz = 0;
 /* a call to start the motors will still be needed */
 void uml_motors_init(uint16_t task_rate_hz) {
     motor_task_rate_hz = task_rate_hz;
+    left_forward = true;
+    right_forward = true;
     pwm_left = pwm_init (&pwm_left_forward_cfg);
     if (! pwm_left)
         panic_message("Failed to init left motor PWM", PANIC_LEVEL_ERROR);
@@ -87,8 +89,14 @@ void uml_motors_start(void) {
 /* Disengages the PWM pins and forces them low*/
 void uml_motors_stop(void) {
     // Sets duty to 0 before stopping so that on start the motors dont continue.
+    target_duty_left = 0;
+    target_duty_right = 0;
     pwm_duty_ppt_set(pwm_left, 0);
     pwm_duty_ppt_set(pwm_right, 0);
+    current_duty_left = 0;
+    current_duty_right = 0;
+    left_forward = true;
+    right_forward = true;
     pwm_channels_stop (pwm_channel_mask (pwm_left) | pwm_channel_mask (pwm_right)); 
 }
 
@@ -242,5 +250,6 @@ void uml_motors_sleep(bool sleep) {
         pio_config_set(MOTOR_NSLEEP, PIO_OUTPUT_HIGH); // Send wake command to motor driver IC
         uml_motors_init(motor_task_rate_hz); // The init handles turning the clock back on for pwm.
         delay_ms(10); // Delay to allow the motor driver IC to wake up before sending PWM signals
+        uml_motors_start();
     }
 }
