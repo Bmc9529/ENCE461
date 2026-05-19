@@ -12,6 +12,9 @@
 #include "hat_interface.h"
 #include "power.h"
 
+#include "display.h"
+#include "display_bitmaps.h"
+
 #if USB_MOTOR_CONTROL
 #include "direct_motor_control.h"
 #endif
@@ -70,6 +73,13 @@ void init_hardware(void) {
 #endif
     panic_message("Racer initialized successfully", PANIC_LEVEL_INFO);
     delay_ms(100);
+    ud_display_init();
+    printf("Display Initialized\r\n");
+    
+    delay_ms(100);
+    ud_display_draw_bitmap(0,0, garfield_128x64, 128, 64, UD_DISPLAY_WHITE);
+    ud_display_update();
+
     printf("Entering main loop...\r\n\n");
     delay_ms(1000);
 }
