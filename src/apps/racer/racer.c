@@ -166,6 +166,7 @@ int main (void) {
             uml_motors_stop();
             led_tape_set_mode_red();
             bumper_pause = true;
+            bumper_cooldown_ticks = 0;
             printf("BUMPER PRESSED\r\n");
         }
     }
