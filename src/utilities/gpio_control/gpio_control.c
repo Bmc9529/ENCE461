@@ -1,6 +1,9 @@
 #include <pio.h>
 #include "target.h"
 #include "gpio_control.h"
+#include "ledbuffer.h"
+
+#define NUM_LEDS 15
 
 void ugc_pins_init(void) {
     // Set all pins to a safe power-saving state, eg output low to save power and avoid floating inputs. 
@@ -79,4 +82,113 @@ void ugc_set_red_led(bool on) {
 
 void ugc_toggle_red_led(void) {
     pio_output_toggle(LED_ERROR_PIO);
+}
+
+
+
+static ledbuffer_t *leds;
+static led_mode_t led_mode = LED_MODE_RAINBOW;
+
+// Helper: wheel color map (0-255) -> RGB
+static void
+wheel(uint8_t pos, uint8_t *r, uint8_t *g, uint8_t *b)
+{
+    if (pos < 85) {
+        *r = pos * 3;
+        *g = 255 - pos * 3;
+        *b = 0;
+    } else if (pos < 170) {
+        pos -= 85;
+        *r = 255 - pos * 3;
+        *g = 0;
+        *b = pos * 3;
+    } else {
+        pos -= 170;
+        *r = 0;
+        *g = pos * 3;
+        *b = 255 - pos * 3;
+    }
+}
+
+static void
+fill_rainbow(void)
+{
+    int i;
+    for (i = 0; i < NUM_LEDS; ++i) {
+        uint8_t pos = (uint8_t)((i * 256) / NUM_LEDS);
+        uint8_t r, g, b;
+        wheel(pos, &r, &g, &b);
+        ledbuffer_set(leds, i, r, g, b);
+    }
+}
+
+static void
+fill_red(void)
+{
+    int i;
+    for (i = 0; i < NUM_LEDS; ++i) {
+        ledbuffer_set(leds, i, 255, 0, 0);
+    }
+}
+
+void led_tape_init(void) {
+    mcu_jtag_disable();
+    leds = ledbuffer_init (LEDTAPE_PIO, NUM_LEDS);
+    ledbuffer_clear(leds);
+    ledbuffer_write(leds);
+
+
+    // Initialize buffer according to current mode
+    if (led_mode == LED_MODE_RAINBOW)
+        fill_rainbow();
+    else
+        fill_red();
+    ledbuffer_write(leds);
+}
+
+void led_tape_task(void) {
+    if (!leds)
+        return;
+
+    if (led_mode == LED_MODE_RAINBOW) {
+        ledbuffer_write(leds);
+        ledbuffer_advance(leds, 1);
+    } else { // LED_MODE_RED
+        // ensure buffer is red (idempotent)
+        fill_red();
+        ledbuffer_write(leds);
+    }
+}
+
+void led_tape_set_mode(led_mode_t mode)
+{
+    if (led_mode == mode)
+        return;
+
+    led_mode = mode;
+    if (!leds)
+        return;
+
+    ledbuffer_clear(leds);
+    ledbuffer_write(leds);
+    if (led_mode == LED_MODE_RAINBOW)
+        fill_rainbow();
+    else
+        fill_red();
+    ledbuffer_write(leds);
+}
+
+void led_tape_set_mode_rainbow(void)
+{
+    led_tape_set_mode(LED_MODE_RAINBOW);
+}
+
+void led_tape_set_mode_red(void)
+{
+    led_tape_set_mode(LED_MODE_RED);
+}
+
+led_mode_t led_tape_get_mode(void)
+{
+    return led_mode;
 }

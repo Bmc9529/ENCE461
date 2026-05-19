@@ -15,7 +15,7 @@ extern "C" {
  * accordingly. To *decrease* the frequency, *increase* the value.
  */
 #ifndef LEDTAPE_TPERIOD
-#define LEDTAPE_TPERIOD (0.4)  // value of 0.4 seems to work well
+#define LEDTAPE_TPERIOD (0.5)  // value of 0.4 seems to work well
 #endif
 
 _Static_assert(LEDTAPE_TPERIOD > 0, "LEDTAPE_TPERIOD must be >0");

@@ -26,4 +26,19 @@ void ugc_set_power_radio(bool on);
 
 void ugc_set_power_motors(bool on);
 
+// LED tape control
+typedef enum {
+    LED_MODE_RAINBOW = 0,
+    LED_MODE_RED,
+    LED_MODE_OFF
+} led_mode_t;
+
+void led_tape_init(void);
+void led_tape_task(void);
+void led_tape_set_mode(led_mode_t mode);
+void led_tape_set_mode_rainbow(void);
+void led_tape_set_mode_red(void);
+void led_tape_set_mode_off(void);
+led_mode_t led_tape_get_mode(void);
+
 #endif /* GPIO_CONTROL_H  */

@@ -12,7 +12,7 @@
 #include "gpio_control.h"
 #include "delay.h"
 
-#define NUM_LEDS 22
+#define NUM_LEDS 15
 
 /*
     This is an alternative method for driving the LED tape using the ledbuffer

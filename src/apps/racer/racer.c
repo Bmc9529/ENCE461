@@ -22,6 +22,7 @@
 #define COMM_CHANNEL_CHECK_TICK (PACER_RATE*5)  // Check the channel every 1 second, to allow changing channels with the dip switches without needing to reset the carhat.
 #define POWER_CHECK_RATE 5 // Hz
 #define MOTOR_CONTROL_RATE 50
+#define LED_TAPE_TASK_RATE 5 // Hz
 
 #define BUTTON_POLL_RATE 100
 
@@ -37,7 +38,7 @@ void init_hardware(void) {
     ugc_pins_init();
 
     delay_ms(100); // Just to make sure everything is stable before we start doing things. Also gives us a chance to see the initial LED state before we start flashing them.
-
+    led_tape_init();
     ugc_led_init();
     // Redirect stdio to USB serial, do before other inits so panic works
     ugc_set_green_led(true);
@@ -79,6 +80,7 @@ int main (void) {
     int channel_check_ticks = 0;
     int power_check_ticks = 0;
     int motor_control_ticks = 0;
+    int led_tape_ticks = 0;
     bool bumper_pause = false;
     int bumper_cooldown_ticks = 0;
 
@@ -98,6 +100,7 @@ int main (void) {
         channel_check_ticks++;
         power_check_ticks++;
         motor_control_ticks++;
+        led_tape_ticks++;
 
         if (bumper_pause) {
             bumper_cooldown_ticks++;
@@ -105,6 +108,7 @@ int main (void) {
                 bumper_cooldown_ticks = 0;
                 bumper_pause = false;
                 uml_motors_start();
+                led_tape_set_mode_rainbow();
                 printf("Resume Motor Ctrl\r\n");
             }
         }
@@ -112,6 +116,11 @@ int main (void) {
         if (comm_ticks >= PACER_RATE / COMM_RATE) {
             comm_ticks = 0;
             uhi_receive_task ();
+        }
+
+        if (led_tape_ticks >= PACER_RATE / LED_TAPE_TASK_RATE) {
+            led_tape_ticks = 0;
+            led_tape_task();
         }
         
 
@@ -150,6 +159,7 @@ int main (void) {
         {
             uhi_transmit_task();
             uml_motors_stop();
+            led_tape_set_mode_red();
             bumper_pause = true;
             printf("BUMPER PRESSED\r\n");
         }

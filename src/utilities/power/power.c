@@ -51,6 +51,11 @@ void up_set_high_draw(bool on) {
     // turn off led strip
 
     uml_motors_sleep(on);
+    if (on) {
+        led_tape_set_mode_off();
+    } else {
+        led_tape_set_mode_rainbow();
+    }
 #else
     printf("Battery, High Draw %s\r\n", on ? "on" : "off");
 #endif
