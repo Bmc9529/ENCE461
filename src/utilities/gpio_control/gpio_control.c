@@ -85,7 +85,6 @@ void ugc_toggle_red_led(void) {
 }
 
 
-
 static ledbuffer_t *leds;
 static led_mode_t led_mode = LED_MODE_RAINBOW;
 
@@ -171,10 +170,17 @@ void led_tape_set_mode(led_mode_t mode)
 
     ledbuffer_clear(leds);
     ledbuffer_write(leds);
-    if (led_mode == LED_MODE_RAINBOW)
+    if (led_mode == LED_MODE_RAINBOW) {
         fill_rainbow();
-    else
+    } else if (led_mode == LED_MODE_RED) {
         fill_red();
+    }
+    else {
+        ledbuffer_clear(leds);
+        ledbuffer_write(leds);
+        pio_config_set(LEDTAPE_PIO, PIO_OUTPUT_LOW); // turn off power to led tape to save power since its off.
+        return;
+    }
     ledbuffer_write(leds);
 }
 
@@ -187,6 +193,11 @@ void led_tape_set_mode_red(void)
 {
     led_tape_set_mode(LED_MODE_RED);
 }
+
+void led_tape_set_mode_off(void) {
+    led_tape_set_mode(LED_MODE_OFF);
+}
+
 
 led_mode_t led_tape_get_mode(void)
 {
