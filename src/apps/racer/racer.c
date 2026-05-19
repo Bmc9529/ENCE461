@@ -25,6 +25,7 @@
 #define POWER_CHECK_RATE 5 // Hz
 #define MOTOR_CONTROL_RATE 50
 #define LED_TAPE_TASK_RATE 5 // Hz
+#define FISH_ANIMATION_RATE 4 // Hz, How fast the fish rotates
 
 #define BUTTON_POLL_RATE 100
 
@@ -73,9 +74,11 @@ void init_hardware(void) {
     panic_message("Racer initialized successfully", PANIC_LEVEL_INFO);
     delay_ms(100);
     ud_display_init();
+    delay_ms(100);
+    ud_display_garfield();
     printf("Display Initialized\r\n");
 
-    ud_profile_display();
+    // ud_profile_display();
 
     printf("Entering main loop...\r\n\n");
     delay_ms(500);
@@ -88,6 +91,7 @@ int main (void) {
     int power_check_ticks = 0;
     int motor_control_ticks = 0;
     int led_tape_ticks = 0;
+    int fish_animation_ticks = 0;
     bool bumper_pause = false;
     int bumper_cooldown_ticks = 0;
 
@@ -109,16 +113,25 @@ int main (void) {
         motor_control_ticks++;
         led_tape_ticks++;
 
+        if (fish_animation_ticks >= PACER_RATE / FISH_ANIMATION_RATE) {
+            fish_animation_ticks = 0;
+            ud_step_fish_frame();
+        }
+
         if (bumper_pause) {
             bumper_cooldown_ticks++;
+            fish_animation_ticks++;
             if (bumper_cooldown_ticks >= PACER_RATE * 5) {
                 bumper_cooldown_ticks = 0;
+                fish_animation_ticks = 0;
                 bumper_pause = false;
                 uml_motors_start();
+                ud_display_garfield();
                 led_tape_set_mode_rainbow();
                 printf("Resume Motor Ctrl\r\n");
             }
         }
+
 
         if (comm_ticks >= PACER_RATE / COMM_RATE) {
             comm_ticks = 0;

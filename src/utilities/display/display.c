@@ -40,7 +40,7 @@ typedef struct
 static twi_cfg_t display_twi_cfg =
 {
     .channel = TWI_CHANNEL_0,
-    .period = TWI_PERIOD_DIVISOR (1000000), /* 400 kHz */
+    .period = TWI_PERIOD_DIVISOR (1000000), /* 1 Mhz */
     .slave_addr = 0
 };
 
@@ -303,6 +303,22 @@ void ud_rotate_fish(void) {
     ud_display_set_active_buffer(UD_DISPLAY_FRAME_FISH4);
     ud_display_update();
     delay_ms(500);
+}
+
+void ud_step_fish_frame(void)
+{
+    static uint8_t fish_frame_index = 0;
+    static const uint8_t fish_frames[] = {
+        UD_DISPLAY_FRAME_FISH1,
+        UD_DISPLAY_FRAME_FISH2,
+        UD_DISPLAY_FRAME_FISH3,
+        UD_DISPLAY_FRAME_FISH4
+    };
+
+    ud_display_set_active_buffer(fish_frames[fish_frame_index]);
+    ud_display_update();
+
+    fish_frame_index = (fish_frame_index + 1U) % (sizeof(fish_frames) / sizeof(fish_frames[0]));
 }
 
 
