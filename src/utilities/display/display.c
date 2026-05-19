@@ -163,10 +163,16 @@ void ud_display_init (void) {
 
     ud_display_fill_color (UD_DISPLAY_BLACK);
     ud_display_update ();
+
+    
+    delay_ms(50);
+    ud_display_garfield();
+    delay_ms(2000);
+
+    ud_rotate_fish();
 }
 
-void ud_display_update (void)
-{
+void ud_display_update (void) {
     // Write data to first page of RAM. Subsequent pages will be triggered
 	// automatically via interrupt callback when each page is completed.
 	// Number of pages depends on the screen height:
@@ -206,6 +212,7 @@ void ud_display_draw_bitmap (uint8_t x, uint8_t y, const uint8_t *bitmap,
     int16_t byteWidth = (w + 7) / 8; // Bitmap scanline pad = whole byte
     uint8_t byte = 0;
 
+    ud_display_fill_color(UD_DISPLAY_BLACK);
     if (x >= DISPLAY_WIDTH || y >= DISPLAY_HEIGHT) {
         return;
     }
@@ -226,18 +233,26 @@ void ud_display_draw_bitmap (uint8_t x, uint8_t y, const uint8_t *bitmap,
     return;
 }
 
-void ssd1306_SetContrast(const uint8_t value) {
-    const uint8_t kSetContrastControlRegister = 0x81;
-    ssd1306_write_command(&display_dev, kSetContrastControlRegister);
-    ssd1306_write_command(&display_dev, value);
+
+void ud_display_garfield(void) {
+    ud_display_draw_bitmap(0,0, garfield_128x64, 128, 64, UD_DISPLAY_WHITE);
+    ud_display_update();
 }
 
-void ssd1306_SetDisplayOn(const uint8_t on) {
-    uint8_t value;
-    if (on) {
-        value = 0xAF;   // Display on
-    } else {
-        value = 0xAE;   // Display off
-    }
-    ssd1306_write_command(&display_dev, value);
+void ud_rotate_fish(void) {
+    ud_display_draw_bitmap(0,0, fish1, 128, 64, UD_DISPLAY_WHITE);
+    ud_display_update();
+    delay_ms(500);
+
+    ud_display_draw_bitmap(0,0, fish2, 128, 64, UD_DISPLAY_WHITE);
+    ud_display_update();
+    delay_ms(500);
+
+    ud_display_draw_bitmap(0,0, fish3, 128, 64, UD_DISPLAY_WHITE);
+    ud_display_update();
+    delay_ms(500);
+
+    ud_display_draw_bitmap(0,0, fish4, 128, 64, UD_DISPLAY_WHITE);
+    ud_display_update();
+    delay_ms(500);
 }

@@ -29,7 +29,6 @@
 /* TWI  */
 #define TWI_TIMEOUT_US_DEFAULT 10000
 #define DISPLAY_ADDRESS 0x3c
-#define DISPLAY_COL_OFFSET 2
 // TWI 0
 // #define SCL PA4_PIO
 // #define SDA_PIO PA3_PIO
