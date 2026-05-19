@@ -36,5 +36,6 @@ void ud_display_draw_bitmap(uint8_t x, uint8_t y, const uint8_t *bitmap,
 void ud_display_garfield(void);
 void ud_rotate_fish(void);
 
+void ud_profile_display(void);
 
 #endif /* DISPLAY_H  */

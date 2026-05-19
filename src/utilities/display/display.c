@@ -249,18 +249,17 @@ void ud_display_init (void) {
 }
 
 void ud_display_update (void) {
-    // Write data to first page of RAM. Subsequent pages will be triggered
-	// automatically via interrupt callback when each page is completed.
-	// Number of pages depends on the screen height:
-    //
-    //  * 32px   ==  4 pages
-    //  * 64px   ==  8 pages  THIS ONE
-    //  * 128px  ==  16 pages
+    // Address the full screen and stream all bytes in one transfer.
+    ssd1306_write_command(&display_dev, 0x21); // Set column address
+    ssd1306_write_command(&display_dev, 0x00); // Column start
+    ssd1306_write_command(&display_dev, DISPLAY_WIDTH - 1U); // Column end
+    ssd1306_write_command(&display_dev, 0x22); // Set page address
+    ssd1306_write_command(&display_dev, 0x00); // Page start
+    ssd1306_write_command(&display_dev, DISPLAY_PAGES - 1U); // Page end
 
-    for (uint8_t page = 0; page < DISPLAY_PAGES; page++) {
-        ssd1306_UpdatePage(page);
-    }
+    ssd1306_WriteData(&display_dev, display_active_buffer, DISPLAY_BUFFER_SIZE);
 }
+
 
 
 /* Fill the whole screen with the given color */
@@ -304,4 +303,18 @@ void ud_rotate_fish(void) {
     ud_display_set_active_buffer(UD_DISPLAY_FRAME_FISH4);
     ud_display_update();
     delay_ms(500);
+}
+
+
+void ud_profile_display(void) {
+    pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_LOW);
+    pio_config_set (LED_ERROR_PIO, PIO_OUTPUT_LOW);
+
+    for (int i = 0; i < 50; i++) {
+        pio_config_set (PWMH3, PIO_OUTPUT_HIGH);
+        ud_display_garfield();
+        ud_display_update();
+        pio_config_set (PWMH3, PIO_OUTPUT_LOW);
+        delay_ms(20);
+    }
 }
