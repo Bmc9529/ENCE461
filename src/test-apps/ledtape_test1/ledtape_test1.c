@@ -9,7 +9,7 @@
 #include "pacer.h"
 #include "ledtape.h"
 
-#define NUM_LEDS 20
+#define NUM_LEDS 22
 
 /*
     This test app shows how to program the WS2318B LED tape.
@@ -46,7 +46,7 @@ main (void)
 {
     uint8_t leds[NUM_LEDS * 3];
     int i;
-
+    mcu_jtag_disable ();
     for (i = 0; i < NUM_LEDS; i++)
     {
         // Set full green  GRB order
@@ -61,6 +61,6 @@ main (void)
     {
         pacer_wait();
 
-        ledtape_write (LEDTAPE_PIO, leds, NUM_LEDS * 3);
+        ledtape_write (RGB_DATA, leds, NUM_LEDS * 3);
     }
 }

@@ -57,6 +57,8 @@
 #define LED_STATUS_G_PIO PA25_PIO
 
 #define LED_ACTIVE PIO_OUTPUT_HIGH
+
+
 /* Button  */
 #define SLEEP PA30_PIO
 
@@ -87,6 +89,7 @@
 
 /* LED tape  */
 #define RGB_DATA PB4_PIO 
+#define LEDTAPE_TPERIOD 0.5
 
 /* REGULATOR ENABLE */
 #define REG_EN_RADIO PA9_PIO

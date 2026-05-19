@@ -10,6 +10,7 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+#include <stddef.h>
 
 
 #include "motor_mix.h"  // Motor typedef
@@ -24,5 +25,10 @@ void racer_interface_init(void);
 void racer_interface_send(Motor controls);
 
 bool racer_interface_receive(uint16_t *packet_count_out);
+
+uint8_t uhi_generate_auth_tag(const uint8_t *data, size_t len);
+int uhi_verify_auth_tag(const uint8_t *data_with_tag, size_t len_with_tag);
+
+
 
 #endif /* RACER_INTERFACE_H */
