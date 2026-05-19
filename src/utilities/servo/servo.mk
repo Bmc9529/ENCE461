@@ -1,0 +1,6 @@
+SERVO_DIR = $(UTILITIES_DIR)/servo
+
+VPATH += $(SERVO_DIR)
+INCLUDES += -I$(SERVO_DIR)
+
+SRC += servo.c

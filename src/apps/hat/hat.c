@@ -7,6 +7,7 @@
 #include "motor_mix.h"
 #include "buzzer.h"
 #include "led_tape_drive.h"
+#include "servo.h"
 
 #include "imu_layer.h"
 #include "racer_interface.h"
@@ -16,7 +17,9 @@
 #define READ_RATE               500
 #define COMM_CHANNEL_CHECK_TICK (PACER_RATE * 5)
 #define LED_RATE                30
-#define MELODY_LOOPS            2
+#define SERVO_RATE              100     /* Update every 2ms; 180 ticks = 0.36s full sweep */
+#define SERVO_STEP              15          
+#define MELODY_LOOPS            10
 
 
 void init_hardware(void)
@@ -48,6 +51,10 @@ void init_hardware(void)
     pacer_init(PACER_RATE);
     printf("...success\r\n");
 
+    printf("Servo init...");
+    servo_init();
+    printf("...success\r\n");
+
     printf("Entering main loop...\r\n");
 }
 
@@ -57,15 +64,17 @@ int main(void)
     int write_ticks = 0;
     int read_ticks = 10;
     int led_ticks = 0;
+    int servo_ticks = 0;
     int scrolling = 0;
     static const uint16_t melody[] = {523, 523, 466, 523, 0, 392, 0, 392, 523, 698, 659, 523, 0, 0, 0, 0};
     static const int NOTE_COUNT = 16;
-    static const int note_duration = PACER_RATE / 4;  // ~167ms per note
+    static const int note_duration = PACER_RATE / 4;  // ~250ms per note
     int melody_ticks = 0;
     int melody_index = 0;
     int melody_loops = 0;
     int playing_melody = 0;
-
+    int servo_angle = 0;
+    int servo_dir = 1;
 
     ledtape_init();
     ledtape_solid(160, 32, 240);  // purple
@@ -79,6 +88,7 @@ int main(void)
         write_ticks++;
         read_ticks++;
         led_ticks++;
+        servo_ticks++;
 
         if (write_ticks >= PACER_RATE / WRITE_RATE)
         {
@@ -132,6 +142,26 @@ int main(void)
                     }
                 }
             }
+        }
+
+        if (servo_ticks >= PACER_RATE / SERVO_RATE)
+        {
+            servo_ticks = 0;
+        
+            servo_angle += servo_dir * SERVO_STEP;
+        
+            if (servo_angle >= 180)
+            {
+                servo_angle = 180;
+                servo_dir = -1;
+            }
+            else if (servo_angle <= 0)
+            {
+                servo_angle = 0;
+                servo_dir = 1;
+            }
+        
+            servo_angle_set(servo_angle);
         }
     }
 }
