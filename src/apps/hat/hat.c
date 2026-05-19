@@ -7,6 +7,7 @@
 #include "panic.h"
 #include "motor_mix.h"
 #include "buzzer.h"
+#include "adc.h"
 
 #include "imu_layer.h"
 #include "racer_interface.h"
