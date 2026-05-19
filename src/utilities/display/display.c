@@ -305,17 +305,3 @@ void ud_rotate_fish(void) {
     ud_display_update();
     delay_ms(500);
 }
-
-
-void ud_profile_display(void) {
-    pio_config_set (LED_STATUS_PIO, PIO_OUTPUT_LOW);
-    pio_config_set (LED_ERROR_PIO, PIO_OUTPUT_LOW);
-
-    for (int i = 0; i < 50; i++) {
-        pio_config_set (PWMH3, PIO_OUTPUT_HIGH);
-        ud_display_garfield();
-        ud_display_update();
-        pio_config_set (PWMH3, PIO_OUTPUT_LOW);
-        delay_ms(20);
-    }
-}
