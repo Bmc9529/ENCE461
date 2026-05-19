@@ -70,10 +70,10 @@
 #define NRF_NCS PA11_PIO
 #define NRF_CE PA10_PIO
 
-#define FRQ_SEL_1 PA6_PIO
-#define FRQ_SEL_2 PA5_PIO
-#define FRQ_SEL_3 PA27_PIO
-#define FRQ_SEL_4 PA26_PIO
+#define RADIO_FREQ_1 PA6_PIO
+#define RADIO_FREQ_2 PA5_PIO
+#define RADIO_FREQ_3 PA27_PIO
+#define RADIO_FREQ_4 PA26_PIO
 
 /* BUZZER */
 #define PWM_H_0 PA0_PIO

@@ -38,7 +38,7 @@ Motor imu_layer_read(void)
 {
     Motor zero = {0, 0};
 
-    pio_output_toggle(LED_STATUS_G_PIO);
+    //pio_output_toggle(LED_STATUS_G_PIO);
 
     if (!adxl345_is_ready(adxl345))
     {

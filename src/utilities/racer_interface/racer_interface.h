@@ -24,6 +24,8 @@ void racer_interface_init(void);
  */
 void racer_interface_send(Motor controls);
 
+uint8_t check_operating_channel(void);
+
 bool racer_interface_receive(uint16_t *packet_count_out);
 
 uint8_t uhi_generate_auth_tag(const uint8_t *data, size_t len);

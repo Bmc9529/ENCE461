@@ -8,6 +8,7 @@
 #include "buzzer.h"
 #include "led_tape_drive.h"
 #include "adc.h"
+#include "battery_light.h"
 
 #include "imu_layer.h"
 #include "racer_interface.h"
@@ -18,15 +19,9 @@
 #define COMM_CHANNEL_CHECK_TICK (PACER_RATE * 5)
 #define LED_RATE                30
 #define MELODY_LOOPS            2
+#define LED_2_RATE              4
 
-// test 
-static adc_t adc;
-#define VREF_MV       3300u
-#define THRESHOLD_MV  2000u
-#define ADC_BITS      12
-#define ADC_MAX       ((1u << ADC_BITS) - 1u)
-#define THRESHOLD_RAW (ADC_MAX * THRESHOLD_MV / VREF_MV)
-//
+
 
 
 void init_hardware(void)
@@ -58,20 +53,11 @@ void init_hardware(void)
     pacer_init(PACER_RATE);
     printf("...success\r\n");
 
+    bat_light_int();
+    
     printf("Entering main loop...\r\n");
     pio_config_set(LED_ERROR_R_PIO,  PIO_OUTPUT_HIGH);
-    // testing below for light read
-    const adc_cfg_t adc_cfg = {
-        .bits            = ADC_BITS,
-        .channel         = 0,
-        .channels        = 0,
-        .clock_speed_kHz = 1000,
-        .trigger         = ADC_TRIGGER_SW,
-    };
-    adc = adc_init (&adc_cfg);
-    pio_config_set (LED_ERROR_R_PIO, PIO_OUTPUT_HIGH);
-    static adc_t adc;
-    //
+    pio_config_set(LED_STATUS_G_PIO,  PIO_OUTPUT_HIGH);
 }
 
 
@@ -80,6 +66,7 @@ int main(void)
     int write_ticks = 0;
     int read_ticks = 10;
     int led_ticks = 0;
+    int led_2_ticks = 0;
     int scrolling = 0;
     static const uint16_t melody[] = {523, 523, 466, 523, 0, 392, 0, 392, 523, 698, 659, 523, 0, 0, 0, 0};
     static const int NOTE_COUNT = 16;
@@ -95,7 +82,7 @@ int main(void)
     //
 
     ledtape_init();
-    ledtape_solid(160, 32, 240);  // purple
+    ledtape_solid(170, 42, 250);  // purple
     ledtape_update();
 
     init_hardware();
@@ -108,6 +95,8 @@ int main(void)
         write_ticks++;
         read_ticks++;
         led_ticks++;
+        led_2_ticks++;
+        
 
         if (write_ticks >= PACER_RATE / WRITE_RATE)
         {
@@ -162,13 +151,12 @@ int main(void)
                 }
             }
         }
-        adc_read (adc, &sample, sizeof (sample));
-        voltage_mv = (sample * VREF_MV) / ADC_MAX;
-        printf ("ADC raw: %u  Voltage: %u mV\n", (unsigned)sample, (unsigned)voltage_mv);
-
-        if (voltage_mv < THRESHOLD_MV)
-            pio_output_low (LED_ERROR_R_PIO);
-        else
-            pio_output_high (LED_ERROR_R_PIO);
+        if (led_2_ticks >= PACER_RATE / LED_2_RATE)
+        {        
+            check_battery();
+            pio_output_toggle(LED_STATUS_G_PIO);
+            check_operating_channel();
+            led_2_ticks = 0;
+        }
     }
 }
