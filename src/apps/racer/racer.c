@@ -181,7 +181,7 @@ int main (void) {
         }
 
         // flashing at 1Hz, so toggles at 2Hz
-        if (flash_ticks >= PACER_RATE / (LED_FLASH_RATE * 2)) {
+        if (flash_ticks >= PACER_RATE / (LED_FLASH_RATE * 2) && !lp_button_pressed) {
             flash_ticks = 0;
 
             ugc_toggle_green_led();
@@ -213,6 +213,9 @@ int main (void) {
                     low_power_mode = false;
                     printf("Low Power Mode OFF (button)\r\n");
                 } else {
+                    ugc_set_green_led(false);
+                    ugc_set_red_led(false);
+
                     lp_button_pressed = true;
                     up_low_power_mode(true);
                     low_power_mode = true;
