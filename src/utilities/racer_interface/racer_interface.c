@@ -73,10 +73,10 @@ void racer_interface_init(void)
     delay_ms(10);
 #endif
 
-    //pio_config_set(RADIO_FREQ_1, PIO_PULLUP);
-    //pio_config_set(RADIO_FREQ_2, PIO_PULLUP);
-    //pio_config_set(RADIO_FREQ_3, PIO_PULLUP);
-    //pio_config_set(RADIO_FREQ_4, PIO_PULLUP);
+    pio_config_set(RADIO_FREQ_1, PIO_PULLUP);
+    pio_config_set(RADIO_FREQ_2, PIO_PULLUP);
+    pio_config_set(RADIO_FREQ_3, PIO_PULLUP);
+    pio_config_set(RADIO_FREQ_4, PIO_PULLUP);
 
     nrf = nrf24_init(&nrf24_cfg);
     if (!nrf) {

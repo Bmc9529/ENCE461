@@ -9,6 +9,8 @@
 #include "led_tape_drive.h"
 #include "adc.h"
 #include "battery_light.h"
+#include "mcu_sleep.h"
+
 
 #include "imu_layer.h"
 #include "racer_interface.h"
@@ -20,7 +22,7 @@
 #define LED_RATE                30
 #define MELODY_LOOPS            2
 #define LED_2_RATE              4
-
+#define SLEEP_DEBOUNCE          0x0 
 
 
 
@@ -58,6 +60,8 @@ void init_hardware(void)
     printf("Entering main loop...\r\n");
     pio_config_set(LED_ERROR_R_PIO,  PIO_OUTPUT_HIGH);
     pio_config_set(LED_STATUS_G_PIO,  PIO_OUTPUT_HIGH);
+    pio_config_set(PA30_PIO, PIO_PULLUP);
+
 }
 
 
@@ -86,17 +90,34 @@ int main(void)
     ledtape_update();
 
     init_hardware();
-
+    bool battery_is_low = 0;
+    static const mcu_sleep_wakeup_t sleep_wakeups[] = {
+        { .pio = PA30_PIO, .active_high = false }
+    };
+    
+    static const mcu_sleep_cfg_t sleep_cfg = {
+        .mode        = MCU_SLEEP_MODE_BACKUP,
+        .wakeups     = sleep_wakeups,
+        .num_wakeups = 1,
+        .debounce    = SLEEP_DEBOUNCE
+    };
 
 
     while (1)
     {
+        if (SUPC->SUPC_SR & SUPC_SR_WKUPIS11_EN)  // PA30 = WKUP11
+        {
+            // Woke from backup — skip startup lights or show different colour
+            ledtape_init();
+            ledtape_solid(0, 255, 0);  // green = woke from sleep
+            ledtape_update();
+        }
         pacer_wait();
         write_ticks++;
         read_ticks++;
         led_ticks++;
         led_2_ticks++;
-        
+        //printf("main loop %d\n", read_ticks);
 
         if (write_ticks >= PACER_RATE / WRITE_RATE)
         {
@@ -120,12 +141,15 @@ int main(void)
         }
 
         if (led_ticks >= PACER_RATE / LED_RATE)
-        {
+        {   
             led_ticks = 0;
-            if (scrolling)
-                ledtape_scroll();
-            else
-                ledtape_update();
+            if (!battery_is_low) {
+                
+                if (scrolling)
+                    ledtape_scroll();
+                else
+                    ledtape_update();
+            }
         }
 
         if (playing_melody)
@@ -152,11 +176,30 @@ int main(void)
             }
         }
         if (led_2_ticks >= PACER_RATE / LED_2_RATE)
-        {        
-            check_battery();
+        {       
+            battery_is_low = check_battery();
+            if (battery_is_low) {
+                ledtape_solid(0, 0, 0);   
+                ledtape_update();
+            } 
             pio_output_toggle(LED_STATUS_G_PIO);
             check_operating_channel();
             led_2_ticks = 0;
+
+            printf("PA30: %d\r\n", pio_input_get(PA30_PIO));
+
+            if (!pio_input_get(PA30_PIO))  // active low
+            {
+                pio_output_set(LED_ERROR_R_PIO,  !LED_ACTIVE);
+                pio_output_set(LED_STATUS_G_PIO, !LED_ACTIVE);
+                printf("Sleep triggered!\r\n");
+                buzzer_off();
+                ledtape_solid(0, 0, 0);   
+                ledtape_update();
+                delay_ms(500);            // debounce 
+                mcu_sleep(&sleep_cfg);
+            }
         }
+
     }
 }
