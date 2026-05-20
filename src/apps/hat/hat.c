@@ -104,6 +104,7 @@ int main(void)
 
     init_hardware();
     bool battery_is_low = 0;
+
     static const mcu_sleep_wakeup_t sleep_wakeups[] = {
         { .pio = PA30_PIO, .active_high = false }
     };
@@ -194,6 +195,9 @@ int main(void)
                         buzzer_off();
                         scrolling = 0;
                         ledtape_solid(160, 32, 240);
+                        servo_angle = 0;        // ADD THIS
+                        servo_angle_set(0);     // ADD THIS
+                        servo_dir = 1;          // ADD THIS
                     }
                 }
             }
@@ -228,7 +232,7 @@ int main(void)
             }
         }
 
-        if (servo_ticks >= PACER_RATE / SERVO_RATE)
+        if (servo_ticks >= PACER_RATE / SERVO_RATE && playing_melody)
         {
             servo_ticks = 0;
         
