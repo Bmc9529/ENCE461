@@ -53,35 +53,35 @@ void init_hardware(void) {
     delay_ms(500);
     ugc_set_red_led(false);
     ugc_set_green_led(false);
-    delay_ms(3000); // Delay for CDC enumeration.
+    delay_ms(2500); // Delay for CDC enumeration.
     printf("Starting racer...\r\n");
 
+    delay_ms(50);
     printf("Motors init...\r\n");
-    delay_ms(100);
     uml_motors_init(MOTOR_CONTROL_RATE);
     uml_motors_start();
 
+    delay_ms(50);
     printf("Comms Starting...\r\n");
     uhi_comms_init();
 
+    delay_ms(50);
     printf("Battery Voltage Detection Starting...\r\n");
     up_battery_detect_init();
 
+    delay_ms(50);
     pacer_init (PACER_RATE);
 #if USB_MOTOR_CONTROL
     udmc_prompt_command ();
 #endif
     panic_message("Racer initialized successfully", PANIC_LEVEL_INFO);
-    delay_ms(100);
+    delay_ms(50);
     ud_display_init();
-    delay_ms(100);
-    ud_display_garfield();
+    delay_ms(50);
     printf("Display Initialized\r\n");
 
-    // ud_profile_display();
-
     printf("Entering main loop...\r\n\n");
-    delay_ms(500);
+    delay_ms(200);
 }
 
 int main (void) {

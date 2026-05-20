@@ -242,10 +242,6 @@ void ud_display_init (void) {
     ud_display_update();
 
     delay_ms(50);
-    ud_display_garfield();
-    delay_ms(2000);
-
-    ud_rotate_fish();
 }
 
 void ud_display_update (void) {
