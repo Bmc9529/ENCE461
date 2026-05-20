@@ -24,7 +24,7 @@
 #define MELODY_LOOPS            2
 #define LED_2_RATE              4
 #define SLEEP_DEBOUNCE          0x0 
-#define SERVO_RATE              100     /* Update every 2ms; 180 ticks = 0.36s full sweep */
+#define SERVO_RATE              10     /* Update every 2ms; 180 ticks = 0.36s full sweep */
 #define SERVO_STEP              15    
 
 
@@ -232,24 +232,27 @@ int main(void)
             }
         }
 
-        if (servo_ticks >= PACER_RATE / SERVO_RATE && playing_melody)
+        if (servo_ticks >= PACER_RATE / SERVO_RATE)
         {
             servo_ticks = 0;
-        
-            servo_angle += servo_dir * SERVO_STEP;
-        
-            if (servo_angle >= 180)
+
+            if (!battery_is_low  && playing_melody)  // <-- add this gate
             {
-                servo_angle = 180;
-                servo_dir = -1;
+                servo_angle += servo_dir * SERVO_STEP;
+
+                if (servo_angle >= 180)
+                {
+                    servo_angle = 180;
+                    servo_dir = -1;
+                }
+                else if (servo_angle <= 0)
+                {
+                    servo_angle = 0;
+                    servo_dir = 1;
+                }
+
+                servo_angle_set(servo_angle);
             }
-            else if (servo_angle <= 0)
-            {
-                servo_angle = 0;
-                servo_dir = 1;
-            }
-        
-            servo_angle_set(servo_angle);
         }
 
 
