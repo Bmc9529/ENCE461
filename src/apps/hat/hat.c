@@ -111,6 +111,9 @@ int main(void)
             ledtape_init();
             ledtape_solid(0, 255, 0);  // green = woke from sleep
             ledtape_update();
+            pio_config_set(PA30_PIO, PIO_PULLUP);
+            while (!pio_input_get(PA30_PIO));  // wait for release
+            delay_ms(50);            
         }
         pacer_wait();
         write_ticks++;
@@ -185,18 +188,22 @@ int main(void)
             pio_output_toggle(LED_STATUS_G_PIO);
             check_operating_channel();
             led_2_ticks = 0;
-
-            printf("PA30: %d\r\n", pio_input_get(PA30_PIO));
-
-            if (!pio_input_get(PA30_PIO))  // active low
+        }
+        
+        if (!pio_input_get(PA30_PIO))
+        {
+            delay_ms(20);  // debounce
+            if (!pio_input_get(PA30_PIO))  // confirm still pressed
             {
-                pio_output_set(LED_ERROR_R_PIO,  !LED_ACTIVE);
-                pio_output_set(LED_STATUS_G_PIO, !LED_ACTIVE);
                 printf("Sleep triggered!\r\n");
                 buzzer_off();
+                pio_output_set(LED_ERROR_R_PIO,  !LED_ACTIVE);
+                pio_output_set(LED_STATUS_G_PIO, !LED_ACTIVE);
+                
+                while (!pio_input_get(PA30_PIO));  // wait for release
+                delay_ms(500);
                 ledtape_solid(0, 0, 0);   
                 ledtape_update();
-                delay_ms(500);            // debounce 
                 mcu_sleep(&sleep_cfg);
             }
         }
