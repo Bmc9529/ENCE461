@@ -8,8 +8,21 @@
 #ifndef POWER_H
 #define POWER_H
 
+#include <stdbool.h> 
+
+typedef enum {
+    LOW_POWER_MODE_OFF = 0,
+    LOW_POWER_MODE_ON
+} low_power_mode_t;
+
 void up_battery_detect_init(void);
 
-void up_battery_detect_task(void);
+low_power_mode_t up_battery_detect_task(void);
+
+void up_set_high_draw(bool on);
+
+void up_low_power_mode(bool on);
+
+
 
 #endif /* POWER_H  */

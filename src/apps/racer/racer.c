@@ -35,6 +35,11 @@ static const button_cfg_t button1_cfg =
     .pio = BUMPER_SW
 };
 
+static const button_cfg_t button1_lp_cfg =
+{
+    .pio = BUTTON_PIO
+};
+
 void init_hardware(void) {
     // Sets all pins to a safe active state, eg output low to save power and avoid floating inputs. 
     // Should be done before any other init. So that it can be overridden.
@@ -95,7 +100,11 @@ int main (void) {
     bool bumper_pause = false;
     int bumper_cooldown_ticks = 0;
 
+    bool low_power_mode = false;
+    bool lp_button_pressed = false;
+
     button_t button1;
+    button_t button1_lp;
     // Initialise hardware and peripherals. 
     //if you want any init add it in here or after this function as it sets pins to defaults states.
     init_hardware();
@@ -103,51 +112,71 @@ int main (void) {
     /* Initialise button.  */
     button1 = button_init (&button1_cfg);
     button_poll_count_set (BUTTON_POLL_COUNT (BUTTON_POLL_RATE));
+    button1_lp = button_init (&button1_lp_cfg);
+    button_poll_count_set (BUTTON_POLL_COUNT (BUTTON_POLL_RATE));
 
     while (1) {
         pacer_wait ();
-        comm_ticks++;
         flash_ticks++;
-        channel_check_ticks++;
         power_check_ticks++;
-        motor_control_ticks++;
-        led_tape_ticks++;
-
-        if (fish_animation_ticks >= PACER_RATE / FISH_ANIMATION_RATE) {
-            fish_animation_ticks = 0;
-            ud_step_fish_frame();
-        }
-
-        if (bumper_pause) {
-            bumper_cooldown_ticks++;
-            fish_animation_ticks++;
-            if (bumper_cooldown_ticks >= PACER_RATE * 5) {
-                bumper_cooldown_ticks = 0;
-                fish_animation_ticks = 0;
-                bumper_pause = false;
-                uml_motors_start();
-                ud_display_garfield();
-                led_tape_set_mode_rainbow();
-                printf("Resume Motor Ctrl\r\n");
-            }
-        }
-
-
-        if (comm_ticks >= PACER_RATE / COMM_RATE) {
-            comm_ticks = 0;
-            uhi_receive_task ();
-        }
-
-        if (led_tape_ticks >= PACER_RATE / LED_TAPE_TASK_RATE) {
-            led_tape_ticks = 0;
-            led_tape_task();
-        }
         
 
-        if (motor_control_ticks >= PACER_RATE / MOTOR_CONTROL_RATE) {
-            motor_control_ticks = 0;
-            if (!bumper_pause) {
-                uml_motor_task ();
+        if (!low_power_mode) {
+            motor_control_ticks++;
+            channel_check_ticks++;
+            comm_ticks++;
+            led_tape_ticks++;
+
+            if (fish_animation_ticks >= PACER_RATE / FISH_ANIMATION_RATE) {
+                fish_animation_ticks = 0;
+                ud_step_fish_frame();
+            }
+
+            if (bumper_pause) {
+                bumper_cooldown_ticks++;
+                fish_animation_ticks++;
+                if (bumper_cooldown_ticks >= PACER_RATE * 5) {
+                    bumper_cooldown_ticks = 0;
+                    fish_animation_ticks = 0;
+                    bumper_pause = false;
+                    uml_motors_start();
+                    ud_display_garfield();
+                    led_tape_set_mode_rainbow();
+                    printf("Resume Motor Ctrl\r\n");
+                }
+            }
+
+            if (comm_ticks >= PACER_RATE / COMM_RATE) {
+                comm_ticks = 0;
+                uhi_receive_task ();
+            }
+
+            if (led_tape_ticks >= PACER_RATE / LED_TAPE_TASK_RATE) {
+                led_tape_ticks = 0;
+                led_tape_task();
+            }
+
+            if (motor_control_ticks >= PACER_RATE / MOTOR_CONTROL_RATE) {
+                motor_control_ticks = 0;
+                if (!bumper_pause) {
+                    uml_motor_task ();
+                }
+            }
+
+            if (channel_check_ticks >= COMM_CHANNEL_CHECK_TICK) {
+                channel_check_ticks = 0;
+                printf("Checking radio channel...\r\n");
+                check_operating_channel();
+            }
+
+            button_poll (button1);
+            if (button_pushed_p (button1)) {
+                uhi_transmit_task();
+                uml_motors_stop();
+                led_tape_set_mode_red();
+                bumper_pause = true;
+                bumper_cooldown_ticks = 0;
+                printf("BUMPER PRESSED\r\n");
             }
         }
 
@@ -158,31 +187,38 @@ int main (void) {
             ugc_toggle_green_led();
 
 #if USB_MOTOR_CONTROL
-            udmc_process_command ();
+            if (!low_power_mode) {
+                udmc_process_command ();
+            }
 #endif
         }
         
-        if (power_check_ticks >= PACER_RATE / POWER_CHECK_RATE) {
+        if (power_check_ticks >= PACER_RATE / POWER_CHECK_RATE && !lp_button_pressed) {
             power_check_ticks = 0;
-            up_battery_detect_task();
+            if (up_battery_detect_task() == LOW_POWER_MODE_ON) {
+                low_power_mode = true;
+                printf("Low Power Mode ON\r\n");
+            } else {
+                low_power_mode = false;
+                printf("Low Power Mode OFF\r\n");
+            }
         }
 
-        if (channel_check_ticks >= COMM_CHANNEL_CHECK_TICK) {
-            channel_check_ticks = 0;
-            printf("Checking radio channel...\r\n");
-            check_operating_channel();
-        }
-
-        button_poll (button1);
-
-        if (button_pushed_p (button1))
-        {
-            uhi_transmit_task();
-            uml_motors_stop();
-            led_tape_set_mode_red();
-            bumper_pause = true;
-            bumper_cooldown_ticks = 0;
-            printf("BUMPER PRESSED\r\n");
+        if (!low_power_mode || lp_button_pressed) {
+            button_poll (button1_lp);
+            if (button_pushed_p (button1_lp)) {
+                if (low_power_mode) {
+                    lp_button_pressed = false;
+                    up_low_power_mode(false);
+                    low_power_mode = false;
+                    printf("Low Power Mode OFF (button)\r\n");
+                } else {
+                    lp_button_pressed = true;
+                    up_low_power_mode(true);
+                    low_power_mode = true;
+                    printf("Low Power Mode ON (button)\r\n");
+                }
+            }
         }
     }
 }

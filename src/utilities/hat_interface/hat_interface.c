@@ -93,7 +93,7 @@ void uhi_comms_init(void) {
 
 #ifdef RADIO_POWER_EN
     // Enable radio regulator if present.
-    pio_config_set (RADIO_POWER_EN, PIO_OUTPUT_HIGH);
+    ugc_set_power_radio(true);
     delay_ms (50);
 #endif
     nrf = nrf24_init (&nrf24_cfg);

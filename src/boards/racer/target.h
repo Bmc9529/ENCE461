@@ -11,7 +11,7 @@
 // define this to enable direct motor control from USB serial input, for testing without a radio transmitter.
 #define USB_MOTOR_CONTROL 0
 #define RADIO_DEBUG 0
-#define ON_BATTERY 0 // If 1, will enable battery low voltage protection, if not, will not turn off high draw components.
+#define ON_BATTERY 1 // If 1, will enable battery low voltage protection, if not, will not turn off high draw components.
 
 /* This is for the carhat (chart) board configured as a racer!  */
 
