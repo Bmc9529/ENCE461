@@ -84,6 +84,13 @@ void ugc_toggle_red_led(void) {
     pio_output_toggle(LED_ERROR_PIO);
 }
 
+void ugc_set_power_accessories(bool on) {
+    pio_config_set(ACC_POWER_EN, on ? PIO_OUTPUT_HIGH : PIO_OUTPUT_LOW);
+}
+
+void ugc_set_power_radio(bool on) {
+    pio_config_set(RADIO_POWER_EN, on ? PIO_OUTPUT_HIGH : PIO_OUTPUT_LOW);
+}
 
 static ledbuffer_t *leds;
 static led_mode_t led_mode = LED_MODE_RAINBOW;

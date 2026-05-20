@@ -16,6 +16,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
+#include "gpio_control.h"
 
 /* NOTE: you must define DISPLAY_ADDRESS in target.h for this to compile. */
 #ifndef DISPLAY_ADDRESS
@@ -227,7 +228,7 @@ static void ud_display_init_buffers(void)
 void ud_display_init (void) {
     twi_t display_twi;
 
-    pio_config_set (ACC_POWER_EN, PIO_OUTPUT_HIGH);
+    ugc_set_power_accessories(true);
     delay_ms (100);
     display_twi = twi_init (&display_twi_cfg);
 

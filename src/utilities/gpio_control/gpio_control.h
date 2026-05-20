@@ -24,8 +24,6 @@ void ugc_set_power_accessories(bool on);
 
 void ugc_set_power_radio(bool on);
 
-void ugc_set_power_motors(bool on);
-
 // LED tape control
 typedef enum {
     LED_MODE_RAINBOW = 0,

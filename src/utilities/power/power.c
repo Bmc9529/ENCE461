@@ -3,6 +3,7 @@
 #include "power.h"
 #include "adc.h"
 #include "panic.h"
+#include "motor_layer.h"
 
 // ~2460 5V, 2484 5.1V (5.05-5.06)
 #define SAMPLE_LOW 2484 // Think this is 5V
@@ -45,23 +46,21 @@ void up_battery_detect_task(void) {
 }
 
 void up_set_high_draw(bool on) {
-#if ON_BATTERY
-    // pio_config_set(RADIO_POWER_EN, on ? PIO_OUTPUT_HIGH : PIO_OUTPUT_LOW);
-    pio_config_set(ACC_POWER_EN, on ? PIO_OUTPUT_HIGH : PIO_OUTPUT_LOW);
-    // turn off led strip
-
-    uml_motors_sleep(on);
+#if ON_BATTERY    
+    ugc_set_power_accessories(on);
+    ugc_set_power_radio(on);
+    uml_motors_sleep(!on);
     if (on) {
-        led_tape_set_mode_off();
-    } else {
         led_tape_set_mode_rainbow();
+    } else {
+        led_tape_set_mode_off();
     }
 #else
     printf("Battery, High Draw %s\r\n", on ? "on" : "off");
 #endif
 }
 
-void low_power_mode(bool enter) {
-    return;
+void up_low_power_mode(bool on) {
+    up_set_high_draw(!on);
 }
 
