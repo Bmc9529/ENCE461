@@ -146,12 +146,18 @@ int main(void)
         if (led_ticks >= PACER_RATE / LED_RATE)
         {   
             led_ticks = 0;
-            if (!battery_is_low) {
-                
-                if (scrolling)
+            if (!battery_is_low  && !playing_melody) {
+                //uint8_t r, g, b;
+                //ledtape_get_colour(&r, &g, &b);
+                if (scrolling) {
                     ledtape_scroll();
-                else
+                    //ledtape_update();
+                }
+                else //if (r != 170 || g !=42 || b != 250)
+                {
+                    ledtape_solid(170, 42, 250);
                     ledtape_update();
+                }
             }
         }
 

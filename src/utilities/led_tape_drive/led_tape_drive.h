@@ -21,4 +21,6 @@ void ledtape_update (void);
 /* Scroll two dots around the tape — call once per LED tick */
 void ledtape_scroll (void);
 
+void ledtape_get_colour (uint8_t *r, uint8_t *g, uint8_t *b);
+
 #endif /* LED_TAPE_DRIVE_H */
