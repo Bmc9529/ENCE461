@@ -21,11 +21,11 @@
 #define READ_RATE               500
 #define COMM_CHANNEL_CHECK_TICK (PACER_RATE * 5)
 #define LED_RATE                30
-#define MELODY_LOOPS            2
+#define MELODY_LOOPS            1
 #define LED_2_RATE              4
 #define SLEEP_DEBOUNCE          0x0 
 #define SERVO_RATE              10     /* Update every 2ms; 180 ticks = 0.36s full sweep */
-#define SERVO_STEP              15    
+#define SERVO_STEP              5    
 
 
 
@@ -73,6 +73,20 @@ void init_hardware(void)
 
 }
 
+void play_startup_melody(void)
+{
+    // Windows XP startup: E5, B4, A4, E5, B4
+    static const uint16_t notes[] = {1244, 554, 932, 830, 1244, 932};
+    static const int durations_ms[] = {800, 150, 800, 1200, 500, 1500};
+
+    for (int i = 0; i < 6; i++)
+    {
+        buzzer_play_note(notes[i]);
+        delay_ms(durations_ms[i]);
+    }
+    buzzer_off();
+}
+
 
 int main(void)
 {
@@ -82,8 +96,8 @@ int main(void)
     int led_2_ticks = 0;
     int servo_ticks = 0;
     int scrolling = 0;
-    static const uint16_t melody[] = {523, 523, 466, 523, 0, 392, 0, 392, 523, 698, 659, 523, 0, 0, 0, 0};
-    static const int NOTE_COUNT = 16;
+    static const uint16_t melody[] = {523, 523, 466, 523, 0, 392, 0, 392, 523, 698, 659, 523, 0, 0, 0, 0, 523, 523, 466, 523, 0, 392, 0, 392, 523, 698, 659, 523, 0, 0, 0, 523, 0, 523, 523, 523, 659, 0, 659, 659, 783, 783, 0, 1318, 0, 1172, 1046, 0, 523, 523, 466, 523, 0, 392, 0, 392, 523, 698, 659, 523, 0, 0, 0, 523, 0, 523, 523, 523, 659, 659, 659, 659, 783, 783, 783, 783, 1318, 1172, 1046, 0, 523, 523, 466, 523, 0, 392, 0, 392, 523, 698, 659, 523, 0, 523, 0, 523, 587, 587, 587, 587, 523, 523, 523, 523, 493, 493, 493, 493, 440, 440, 440, 392, 392, 392, 349, 392, 0, 293, 0, 293, 392, 523, 493, 392, 0, 0, 0, 587, 0, 587, 587, 0, 523, 523, 523, 0, 493, 493, 493, 0, 493, 493, 493, 392};
+    static const int NOTE_COUNT = 143;
     static const int note_duration = PACER_RATE / 4;  // ~167ms per note
     int melody_ticks = 0;
     int melody_index = 0;
@@ -103,6 +117,8 @@ int main(void)
     ledtape_update();
 
     init_hardware();
+    play_startup_melody();
+    
     bool battery_is_low = 0;
 
     static const mcu_sleep_wakeup_t sleep_wakeups[] = {
@@ -161,14 +177,11 @@ int main(void)
         if (led_ticks >= PACER_RATE / LED_RATE)
         {   
             led_ticks = 0;
-            if (!battery_is_low  && !playing_melody) {
-                //uint8_t r, g, b;
-                //ledtape_get_colour(&r, &g, &b);
+            if (!battery_is_low) {
                 if (scrolling) {
                     ledtape_scroll();
-                    //ledtape_update();
                 }
-                else //if (r != 170 || g !=42 || b != 250)
+                else if (!playing_melody)
                 {
                     ledtape_solid(170, 42, 250);
                     ledtape_update();
