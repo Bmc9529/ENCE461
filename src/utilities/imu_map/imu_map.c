@@ -12,7 +12,7 @@ int16_t map_imu_duty_x(int16_t x_coord)
     } else if (x_coord > XAXIS_MAX) {
         result = 100;
     } else if (x_coord > XAXIS_HIGH_DEADZONE) {
-        result = -100 * (XAXIS_HIGH_DEADZONE - x_coord)
+        result = 100 * (x_coord - XAXIS_HIGH_DEADZONE)
                       / (XAXIS_MAX - XAXIS_HIGH_DEADZONE);
     }
 
@@ -24,14 +24,14 @@ int16_t map_imu_duty_y(int16_t y_coord)
     int16_t result = 0;
 
     if (y_coord < YAXIS_MIN) {
-        result = -100;
+        result = -35;
     } else if (y_coord < YAXIS_LOW_DEADZONE) {
-        result = -100 * (YAXIS_LOW_DEADZONE - y_coord)
+        result = -35 * (YAXIS_LOW_DEADZONE - y_coord)
                       / (YAXIS_LOW_DEADZONE - YAXIS_MIN);
     } else if (y_coord > YAXIS_MAX) {
-        result = 100;
+        result = 35;
     } else if (y_coord > YAXIS_HIGH_DEADZONE) {
-        result = -100 * (YAXIS_HIGH_DEADZONE - y_coord)
+        result = 35 * (y_coord - YAXIS_HIGH_DEADZONE)
                       / (YAXIS_MAX - YAXIS_HIGH_DEADZONE);
     }
 

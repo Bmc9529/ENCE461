@@ -117,7 +117,7 @@ int main(void)
     ledtape_update();
 
     init_hardware();
-    play_startup_melody();
+    //play_startup_melody();
     
     bool battery_is_low = 0;
 
